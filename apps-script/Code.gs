@@ -1,17 +1,17 @@
 /**
  * Hopwarts Check-in · Google Apps Script
- * Servește formularul (fișierul HTML „Index”) și scrie fiecare răspuns în tabul „Check-in” al foii Google.
- * Pașii de instalare sunt în CITESTE-MA.md.
+ * Primește răspunsurile de pe hopwarts.ionpeblog.ro (doPost) și le scrie în tabul „Check-in” al foii Google.
+ * Se pune în foaie (Extensii > Apps Script) și se implementează ca aplicație web: Execută ca Eu, acces Oricine.
  */
 const TAB = "Check-in";
 const COLOANE = ["trimis","nume","porecla","telefon","cu_cine","ora_sosire","bauturi","bautura_alta","mancare","alergii",
   "rugaminte","propozitie","costum","jocuri","mesaj","casa_palarie","scor_G","scor_S","scor_R","scor_H","raspunsuri_quiz"];
 
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile("Index")
-    .setTitle("Hopwarts Check-in · Revelion 2027")
-    .addMetaTag("viewport", "width=device-width, initial-scale=1")
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  // Formularul stă pe hopwarts.ionpeblog.ro; aici doar trimitem vizitatorii acolo.
+  return HtmlService.createHtmlOutput('<script>window.top.location.href="https://hopwarts.ionpeblog.ro";</script>' +
+    '<a href="https://hopwarts.ionpeblog.ro" target="_top">Hopwarts Check-in</a>')
+    .setTitle("Hopwarts Check-in · Revelion 2027");
 }
 
 // Apelat din formular prin google.script.run
@@ -38,7 +38,7 @@ function salveaza(data) {
   }
 }
 
-// Variantă pentru când formularul e găzduit în altă parte (CONFIG.SCRIPT_URL)
+// Formularul trimite aici (CONFIG.SCRIPT_URL din index.html)
 function doPost(e) {
   salveaza(JSON.parse(e.postData.contents));
   return ContentService.createTextOutput("ok");
