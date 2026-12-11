@@ -85,6 +85,15 @@ textarea{min-height:76px;resize:vertical}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);flex:0 0 auto}
 .btn.wax{background:radial-gradient(circle at 35% 30%,#b8322a,#7a1812);color:#fbe7c4;box-shadow:0 3px 0 #4d0e0a}
 .btn:disabled{opacity:.5;cursor:wait}
+.beer{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--gold);border-radius:10px;background:#fff7e480;font-size:16px}
+.beer .cz{font-weight:700;font-size:14px;letter-spacing:.06em;margin-bottom:6px}
+.beer .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px dotted #9c815055}
+.beer .row b{white-space:nowrap}
+.pay{margin:18px auto 6px;max-width:420px;text-align:left;padding:14px 16px;border-radius:12px;background:#2b1d10;color:var(--parch);font-size:16px}
+.pay .cz{color:var(--gold2);font-weight:700;font-size:15px;letter-spacing:.06em;margin-bottom:6px;text-align:center}
+.pay .big{font-family:Cinzel,serif;font-weight:900;font-size:30px;color:var(--gold2);text-align:center;margin:2px 0}
+.pay ul{margin:8px 0 0;padding-left:18px}.pay li{margin:4px 0}
+.pay button{font-family:inherit;font-size:15px;border:1px solid var(--gold2);background:transparent;color:var(--gold2);border-radius:999px;padding:3px 10px;margin-left:6px;cursor:pointer}
 .time-note{background:#2b1d100d;border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;font-size:16px;margin:8px 0 0}
 .done{text-align:center}
 .done .seal{width:110px;height:110px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;font-size:44px;
@@ -139,6 +148,12 @@ textarea{min-height:76px;resize:vertical}
     <h2>Ce poțiuni bei?</h2>
     <p class="hint">Bifează tot ce ți-ar plăcea în pahar. Ne ajută să umplem cazanele cât trebuie.</p>
     <div class="opts two" id="bauturi"></div>
+    <div class="beer">
+      <div class="cz">🍺 Berea se plătește separat</div>
+      <div class="row"><span>Berea casei</span><b>10 lei</b></div>
+      <div class="row"><span>Berea aniversară „2 ani de Hops” <i>(mai aromată)</i></span><b>15 lei</b></div>
+      <div class="row"><span>Restul berilor</span><b>prețul din bar</b></div>
+    </div>
     <div class="f"><label for="bautura_alta">Altceva? <small>(opțional, ex: gin doar cu tonic, fără gheață)</small></label>
       <input type="text" id="bautura_alta" name="bautura_alta"></div>
 
@@ -177,6 +192,15 @@ textarea{min-height:76px;resize:vertical}
     <h2 id="gataTitlu">Ispravă încheiată!</h2>
     <p id="gataText">Bufnița a ajuns la Biroul Directorului. Pălăria a început deja să se gândească la tine…<br>Ne vedem pe 31 decembrie la Hops Gallery.</p>
     <div class="house-card" id="houseCard"><div class="small" style="color:inherit;opacity:.8">Pălăria înclină spre</div><div class="nm" id="houseNm"></div><div id="houseTxt" style="font-style:italic"></div></div>
+    <div class="pay">
+      <div class="cz">TAXA DE ÎNSCRIERE LA HOPWARTS</div>
+      <div class="big">125 lei / persoană</div>
+      <div style="text-align:center;font-style:italic">include poțiunile și ospățul (mai puțin berea)</div>
+      <ul>
+        <li>Plătești la bar, la Hops Gallery, sau</li>
+        <li>pe Revolut: <b>numărul din formular</b><button type="button" id="copyRev">copiază</button></li>
+      </ul>
+    </div>
     <p class="small" id="demoNote"></p>
     <button type="button" class="btn ghost" id="altul" style="margin-top:10px">Completează pentru încă un vrăjitor</button>
   </section>
@@ -199,7 +223,7 @@ const CONFIG = {
   // true = invitatul vede la final spre ce casă înclină Pălăria. false = surpriză până la ceremonie.
   ARATA_CASA: false,
   ORE: ["19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","După miezul nopții"],
-  BAUTURI: ["Bere","Whiskey","Vodka","Gin","Rom","Doar fără alcool (sucuri, apă)"],
+  BAUTURI: ["Whiskey","Vodka","Gin","Rom","Doar fără alcool (sucuri, apă)"],
   MANCARE: ["Mănânc orice","Vegetarian","Vegan","Fără gluten","Fără lactoză","Fără porc"],
 };
 
@@ -353,6 +377,7 @@ $("#next").onclick=async()=>{ if(!validate(cur))return;
     show(nForm);
   }catch(e){$("#msg").textContent="Bufnița s-a rătăcit (eroare la trimitere). Mai încearcă o dată sau scrie-ne pe WhatsApp.";console.error(e)}
   finally{b.disabled=false;b.textContent="Jur solemn că plănuiesc numai năzbâtii ✦"}};
+$("#copyRev").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText("");e.target.textContent="copiat ✓"};
 $("#altul").onclick=()=>{$("#frm").reset();$("#houseCard").style.display="none";$("#demoNote").textContent="";
   $$("input[name=rugaminte]")[0].checked=true;show(0)};
 show(0);
