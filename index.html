@@ -43,7 +43,7 @@ h2{font-size:22px;margin:4px 0 4px}
 .f{margin:16px 0}
 .f>label,.q{display:block;font-family:Cinzel,serif;font-weight:700;font-size:15px;margin-bottom:6px}
 .q small,.f>label small{font-family:"IM Fell English",serif;font-weight:400;font-style:italic;font-size:15px;color:var(--ink2);letter-spacing:0}
-input[type=text],input[type=tel],select,textarea{width:100%;font-family:inherit;font-size:18px;padding:11px 12px;
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font-family:inherit;font-size:18px;padding:11px 12px;
   border:1px solid #9c8150;border-radius:8px;background:#fbf4e1;color:var(--ink);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b8892f33}
 textarea{min-height:76px;resize:vertical}
@@ -99,15 +99,15 @@ textarea{min-height:76px;resize:vertical}
   <!-- PAS 1 -->
   <section class="step" data-name="Înmatricularea">
     <p class="lead">Stimate vrăjitor, stimată vrăjitoare,</p>
-    <p class="hint">Biroul Directorului are nevoie de câteva informații înainte de marea seară. Durează cam 3 minute. Fiecare vrăjitor completează pentru el, inclusiv partenerii și prietenii aduși.</p>
+    <p class="hint">Biroul Directorului are nevoie de câteva informații înainte de marea seară. Durează cam 3 minute. Fiecare vrăjitor completează pentru el: și partenerii, și prietenii aduși își primesc fiecare locul la Pălărie.</p>
     <div class="f"><label for="nume">Nume complet</label>
       <input type="text" id="nume" name="nume" autocomplete="name" placeholder="ex: Ionuț Vlad" required></div>
     <div class="f"><label for="porecla">Cum să te strige Pălăria? <small>(opțional, prenume sau poreclă)</small></label>
       <input type="text" id="porecla" name="porecla" autocomplete="nickname" placeholder="ex: Ionuț"></div>
     <div class="f"><label for="telefon">Bufnița ta <small>(număr de telefon, ca să dăm de tine)</small></label>
       <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" placeholder="07xx xxx xxx" required></div>
-    <div class="f"><label for="cucine">Cu cine vii? <small>(opțional, ex: cu soția Elena, cu gașca D&amp;D)</small></label>
-      <input type="text" id="cucine" name="cucine" placeholder="Numele celor cu care vii"></div>
+    <div class="f"><label for="email">Adresa de e-mail <small>(pe aici îți trimite Biroul Directorului vești despre seară)</small></label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="nume@exemplu.ro" required></div>
   </section>
 
   <!-- PAS 2 -->
@@ -281,7 +281,8 @@ function val(n){const e=$(`[name=${n}]`);return e?e.value.trim():""}
 function checked(n){return $$(`input[name=${n}]:checked`).map(x=>x.value)}
 function validate(i){$$(".bad").forEach(e=>e.classList.remove("bad"));const s=steps[i];let err="";
   if(i===0){ if(val("nume").split(/\s+/).filter(Boolean).length<2){$("#nume").classList.add("bad");err="Scrie numele complet (prenume și nume)."}
-    else if(val("telefon").replace(/\D/g,"").length<9){$("#telefon").classList.add("bad");err="Bufnița are nevoie de un număr de telefon valid."} }
+    else if(val("telefon").replace(/\D/g,"").length<9){$("#telefon").classList.add("bad");err="Bufnița are nevoie de un număr de telefon valid."}
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))){$("#email").classList.add("bad");err="Scrie o adresă de e-mail validă."} }
   if(i===1&&!val("ora")){$("#ora").classList.add("bad");err="Alege ora la care ajungi."}
   if(i===2){ if(!checked("bauturi").length&&!val("bautura_alta")) err="Bifează măcar o poțiune (sau scrie ce bei).";
     else if(!checked("mancare").length&&!val("alergii")) err="Spune-ne ce mănânci (sau bifează „Mănânc orice”)."; }
@@ -302,7 +303,7 @@ function scor(){const s={G:0,S:0,R:0,H:0};
 
 function payload(){const sc=scor();
   return {
-    trimis:new Date().toISOString(), nume:val("nume"), porecla:val("porecla"), telefon:val("telefon"), cu_cine:val("cucine"),
+    trimis:new Date().toISOString(), nume:val("nume"), porecla:val("porecla"), telefon:val("telefon"), email:val("email"),
     ora_sosire:val("ora"), bauturi:checked("bauturi").join(", "), bautura_alta:val("bautura_alta"),
     mancare:checked("mancare").join(", "), alergii:val("alergii"),
     rugaminte:(RUGAMINTE.find(r=>(r[1]||"")===(checked("rugaminte")[0]||""))||[""])[0],

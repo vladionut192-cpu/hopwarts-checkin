@@ -4,7 +4,7 @@
  * Se pune în foaie (Extensii > Apps Script) și se implementează ca aplicație web: Execută ca Eu, acces Oricine.
  */
 const TAB = "Check-in";
-const COLOANE = ["trimis","nume","porecla","telefon","cu_cine","ora_sosire","bauturi","bautura_alta","mancare","alergii",
+const COLOANE = ["trimis","nume","porecla","telefon","email","ora_sosire","bauturi","bautura_alta","mancare","alergii",
   "rugaminte","propozitie","costum","jocuri","mesaj","casa_palarie","scor_G","scor_S","scor_R","scor_H","raspunsuri_quiz"];
 
 function doGet() {
