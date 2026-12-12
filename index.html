@@ -92,6 +92,8 @@ textarea{min-height:76px;resize:vertical}
 .pay{margin:18px auto 6px;max-width:420px;text-align:left;padding:14px 16px;border-radius:12px;background:#2b1d10;color:var(--parch);font-size:16px}
 .pay .cz{color:var(--gold2);font-weight:700;font-size:15px;letter-spacing:.06em;margin-bottom:6px;text-align:center}
 .pay .big{font-family:Cinzel,serif;font-weight:900;font-size:30px;color:var(--gold2);text-align:center;margin:2px 0}
+.revbtn{display:block;text-align:center;margin:12px 0 4px;padding:12px 14px;border-radius:10px;background:linear-gradient(180deg,#f3d48a,#d9a531);color:#1a1714;font-family:Cinzel,serif;font-weight:900;font-size:16px;letter-spacing:.04em;text-decoration:none;box-shadow:0 3px 0 #7a5a1a}
+.paynote{font-size:14px;opacity:.75;text-align:center;font-style:italic}
 .pay ul{margin:8px 0 0;padding-left:18px}.pay li{margin:4px 0}
 .pay button{font-family:inherit;font-size:15px;border:1px solid var(--gold2);background:transparent;color:var(--gold2);border-radius:999px;padding:3px 10px;margin-left:6px;cursor:pointer}
 .time-note{background:#2b1d100d;border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;font-size:16px;margin:8px 0 0}
@@ -198,9 +200,11 @@ textarea{min-height:76px;resize:vertical}
       <div class="cz">TAXA DE ÎNSCRIERE LA HOPWARTS</div>
       <div class="big">125 lei / persoană</div>
       <div style="text-align:center;font-style:italic">include poțiunile și ospățul (mai puțin berea)</div>
+      <a class="revbtn" id="revLink" href="https://revolut.me/ionubgsa?currency=RON&amount=12500" target="_blank" rel="noopener">Plătește 125 lei cu Revolut</a>
+      <div class="paynote">Se deschide aplicația Revolut, cu suma și numele tău deja completate. Merge și cu cardul sau Apple Pay.</div>
       <ul>
-        <li>Plătești la bar, la Hops Gallery, sau</li>
-        <li>pe Revolut: <b>numărul din formular</b><button type="button" id="copyRev">copiază</button></li>
+        <li>sau la bar, la Hops Gallery</li>
+        <li>sau pe Revolut, la numărul <b>numărul din formular</b><button type="button" id="copyRev">copiază</button></li>
       </ul>
     </div>
     <p class="small" id="demoNote"></p>
@@ -373,6 +377,8 @@ $("#next").onclick=async()=>{ if(!validate(cur))return;
   const b=$("#next");b.disabled=true;b.textContent="Bufnița zboară…";
   const data=payload();
   try{await send(data);
+    const nota=("Revelion Hopwarts - "+data.nume).slice(0,64);
+    $("#revLink").href="https://revolut.me/ionubgsa?currency=RON&amount=12500&note="+encodeURIComponent(nota);
     $("#gataTitlu").textContent=`Ispravă încheiată, ${data.porecla||data.nume.split(" ")[0]}!`;
     if(CONFIG.ARATA_CASA){const c=Object.values(CASE).find(c=>c.nume===data.casa_palarie);
       const hc=$("#houseCard");hc.className="house-card "+c.cls;hc.style.display="block";$("#houseNm").textContent=c.nume;$("#houseTxt").textContent=c.txt;}
