@@ -152,15 +152,15 @@ textarea{min-height:76px;resize:vertical}
   <!-- PAS 3 -->
   <section class="step" data-name="Poțiuni și ospăț">
     <h2>Ce poțiuni bei?</h2>
-    <p class="hint">Bifează tot ce ți-ar plăcea în pahar. Ne ajută să umplem cazanele cât trebuie.</p>
+    <p class="hint">Astea sunt poțiunile incluse în taxă. Bifează tot ce ți-ar plăcea în pahar, ca să umplem cazanele cât trebuie.</p>
     <div class="opts two" id="bauturi"></div>
     <div class="beer">
       <div class="cz">🍺 Berea se plătește separat</div>
-      <div class="row"><span>Berea casei</span><b>10 lei</b></div>
+      <div class="row"><span>Berea casei <i>(o bere normală)</i></span><b>10 lei</b></div>
       <div class="row"><span>Berea aniversară „2 ani de Hops” <i>(mai aromată)</i></span><b>15 lei</b></div>
       <div class="row"><span>Restul berilor</span><b>prețul din bar</b></div>
     </div>
-    <div class="f"><label for="bautura_alta">Altceva? <small>(opțional, ex: gin doar cu tonic, fără gheață)</small></label>
+    <div class="f"><label for="bautura_alta">Altceva? <small>(opțional, ex: Cuba Libre cu cola zero, fără gheață)</small></label>
       <input type="text" id="bautura_alta" name="bautura_alta"></div>
 
     <h2 style="margin-top:22px">Preferințe la ospăț</h2>
@@ -234,7 +234,7 @@ const CONFIG = {
   // true = invitatul vede la final spre ce casă înclină Pălăria. false = surpriză până la ceremonie.
   ARATA_CASA: false,
   ORE: ["19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","După miezul nopții"],
-  BAUTURI: ["Whiskey","Vodka","Gin","Rom","Doar fără alcool (sucuri, apă)"],
+  BAUTURI: ["Vin","Gin tonic","Cuba Libre","Blood Orange Vodka","Doar fără alcool (sucuri, apă)"],
   MANCARE: ["Mănânc orice","Vegetarian","Vegan","Fără gluten","Fără lactoză","Fără porc"],
 };
 
