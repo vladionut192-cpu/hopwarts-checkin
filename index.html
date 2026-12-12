@@ -206,7 +206,7 @@ textarea{min-height:76px;resize:vertical}
       <div class="paynote">Se deschide aplicația Revolut, cu suma și numele tău deja completate. Merge și cu cardul sau Apple Pay.</div>
       <ul>
         <li>sau la bar, la Hops Gallery</li>
-        <li>sau pe Revolut, la numărul <b>numărul din formular</b><button type="button" class="copy" data-copy="">copiază</button></li>
+        <li id="telLi" class="hidden">sau pe Revolut, la numărul <b id="telTxt"></b><button type="button" class="copy" id="telCopy">copiază</button></li>
         <li id="bankLi" class="hidden">sau prin transfer bancar (ING, RON), către <b>Vlad Ionut</b>:<br>
           <b class="iban" id="ibanTxt"></b><button type="button" class="copy" id="ibanCopy">copiază</button><br>
           <span class="paynote" style="text-align:left">La detalii scrie: <i id="detaliiPlata">Revelion Hopwarts</i></span></li>
@@ -385,6 +385,8 @@ $("#next").onclick=async()=>{ if(!validate(cur))return;
   try{const rasp=await send(data)||{};
     if(rasp.iban){const ib=String(rasp.iban).replace(/\s/g,"");$("#ibanTxt").textContent=ib.replace(/(.{4})/g,"$1 ").trim();
       $("#ibanCopy").dataset.copy=ib;$("#bankLi").classList.remove("hidden");}
+        if(rasp.telefon){const t=String(rasp.telefon).replace(/\s/g,"");$("#telTxt").textContent=t.replace(/^(\d{4})(\d{3})(\d{3})$/,"$1 $2 $3");
+          $("#telCopy").dataset.copy=t;$("#telLi").classList.remove("hidden");}
     const nota=("Revelion Hopwarts - "+data.nume).slice(0,64);
     $("#detaliiPlata").textContent=nota;
     $("#revLink").href="https://revolut.me/ionubgsa?currency=RON&amount=12500&note="+encodeURIComponent(nota);

@@ -42,7 +42,9 @@ function salveaza(data) {
 // Răspunde cu datele de plată ținute în Project Settings > Script properties (IBAN), ca să nu stea în cod.
 function doPost(e) {
   salveaza(JSON.parse(e.postData.contents));
-  const iban = PropertiesService.getScriptProperties().getProperty("IBAN") || "";
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, iban: iban }))
+  const props = PropertiesService.getScriptProperties();
+  const iban = props.getProperty("IBAN") || "";
+  const telefon = props.getProperty("TELEFON_REVOLUT") || "";
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, iban: iban, telefon: telefon }))
     .setMimeType(ContentService.MimeType.JSON);
 }
