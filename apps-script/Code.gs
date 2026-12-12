@@ -39,7 +39,10 @@ function salveaza(data) {
 }
 
 // Formularul trimite aici (CONFIG.SCRIPT_URL din index.html)
+// Răspunde cu datele de plată ținute în Project Settings > Script properties (IBAN), ca să nu stea în cod.
 function doPost(e) {
   salveaza(JSON.parse(e.postData.contents));
-  return ContentService.createTextOutput("ok");
+  const iban = PropertiesService.getScriptProperties().getProperty("IBAN") || "";
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, iban: iban }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
