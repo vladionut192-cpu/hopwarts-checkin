@@ -7,7 +7,7 @@ header{margin:8px auto 16px}h1{font-size:clamp(34px,6vw,54px);line-height:1.04;f
 .row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f7d8a52a;text-align:left}.row button,.row strong{margin-left:auto;width:auto}.row button{padding:7px 10px;font-size:15px}.qr{width:min(44vw,200px);border-radius:8px}#msg{color:#ffcb98;min-height:18px;font:15px system-ui}.ans{text-align:left;display:flex;align-items:center;gap:14px;min-height:62px}.ans i{font:700 15px system-ui;border:1px solid currentColor;border-radius:50%;padding:7px 0;min-width:36px;text-align:center}.ans:disabled{opacity:.87}#clock{font-size:48px;color:#ffdd97;font-variant-numeric:tabular-nums}progress{width:100%;accent-color:#e8bc78;height:10px}summary{cursor:pointer;color:#efc37d;margin:20px auto}.start{position:sticky;bottom:12px;background:#201812;border-radius:12px;padding:5px}a{color:#eac48d}.crest{height:120px}footer{margin-top:24px;font-size:14px;color:#c39b69}.quiet{border:0;background:none;color:#d4ae80;font-size:15px}.badge{display:inline-block;height:14px;width:14px;border-radius:50%;background:var(--bg);border:1px solid #ffedc555}
 #enter{max-width:350px;margin:32px auto}#enter input{margin:12px 0 8px}#msg:empty{min-height:0}#app:has(#enter){margin:8vh auto 12vh}.crest{height:clamp(110px,19vh,190px);filter:drop-shadow(0 6px 12px #1009)}body{font-size:clamp(17px,2.4vw,20px)}.qr{width:min(42vw,190px)}#names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px auto}#names button{overflow-wrap:anywhere;margin:0;font-size:17px}small{font-size:14px}#room{font-size:22px}#app:has(#enter) p{max-width:380px}#app:has(#enter) h1{color:#ffe2a1}#app:has(#enter) h1:after{content:"✦";display:block;font:18px Georgia;color:#d8aa61;margin:18px auto}
 </style>
-<main><header>Hopwarts ✦ Jocul 03</header><div id="msg" role="status"></div><section id="app">Se pregătește sala…</section><nav style="margin:22px 0"><a style="color:#eac181" href="/palaria/">Pălăria</a> · <a style="color:#eac181" href="/gringotts/">Gringotts</a> · <a style="color:#eac181" href="/clasament/">Toate jocurile</a></nav><footer>Hops Gallery · Revelion 2027</footer></main>
+<main><header>Hopwarts ✦ Jocul 03</header><div id="msg" role="status"></div><section id="app">Se pregătește sala…</section><section id="portrait" hidden></section><script src="/card/editor.js"></script><nav style="margin:22px 0"><a style="color:#eac181" href="/palaria/">Pălăria</a> · <a style="color:#eac181" href="/gringotts/">Gringotts</a> · <a style="color:#eac181" href="/clasament/">Toate jocurile</a></nav><footer>Hops Gallery · Revelion 2027</footer></main>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),msg=$('#msg'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const H=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'],colors=['#bc4146','#459364','#537cc9','#dca035'],badge=i=>'<span class="badge" style="--bg:'+colors[i]+'"></span> ';
@@ -21,18 +21,18 @@ if(admin){sessionStorage.hostKey=admin;history.replaceState(null,'',location.pat
 async function api(op,data={}){
  const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,room,...data}),signal:AbortSignal.timeout(15000)});let j=await r.json();if(j.gate)throw Error("Codul sălii nu este valid.");if(j.error)throw Error(j.error);return j
 }
-function gate(){
+function gate(){window.portraitEditor?.reset();
  listing=true;app.innerHTML='<img class="crest" src="/assets/icon-512.png"><h1>Quizul Caselor</h1><p>Scanează codul QR de la Hops Gallery sau introdu codul afișat de organizator.</p><form id="enter"><label for="room"><small>Codul sălii</small></label><input id="room" required minlength="8" maxlength="8" placeholder="8 caractere" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:4px;text-transform:uppercase"><button class="go">Intră în sală</button></form>';
  $('#enter').onsubmit=e=>{e.preventDefault();room=$('#room').value.trim().toUpperCase();sessionStorage.quizRoom=room;listing=false;msg.textContent=''}
 }
 function warn(e){msg.textContent=e.message||'Verifică rețeaua.'}
-async function selectProfile(){
+async function selectProfile(){window.portraitEditor?.reset();
  listing=true;const j=await api('list');if(!j.open){app.innerHTML='<h1>Quiz în desfășurare</h1><p>Înscrierile s-au închis.</p><button onclick="location.reload()">Verifică din nou</button>';return}
  app.innerHTML='<img class="crest" src="/assets/icon-512.png"><h1>Quizul Caselor</h1><p>Alege porecla din formularul de check-in.</p><input id="filter" type="search" placeholder="Caută porecla ta" aria-label="Caută porecla"><div id="names"></div><button class="quiet" onclick="location.reload()">Reîncarcă profilurile</button>';
  const names=j.profiles.sort((a,b)=>a[1].localeCompare(b[1],'ro'));
  const render=()=>{$('#names').innerHTML=names.filter(v=>v[1].toLowerCase().includes($('#filter').value.toLowerCase())).map(v=>'<button data-id="'+v[0]+'" '+(v[2]?'disabled':'')+'>'+esc(v[1])+(v[2]?' · ocupat':'')+'</button>').join('')||'<p>Cere ajutorul organizatorului.</p>'};
  $('#filter').oninput=render;render();
- $('#names').onclick=async e=>{const v=names.find(v=>v[0]===e.target.dataset.id);if(!v||busy||!confirm('Acesta este profilul tău? '+v[1]))return;busy=true;try{token=(await api('join',{code:v[0]})).token;localStorage.playerKey=token;listing=false;last='';msg.textContent='';app.innerHTML='Ai intrat în joc.'}catch(e){warn(e);listing=false}finally{busy=false}}
+ $('#names').onclick=async e=>{const v=names.find(v=>v[0]===e.target.dataset.id);if(!v||busy||!confirm('Acesta este profilul tău? '+v[1]))return;busy=true;try{token=(await api('join',{code:v[0]})).token;localStorage.playerKey=token;localStorage.cardNumber=String(Number(v[0])+1).padStart(3,"0");listing=false;last='';msg.textContent='';app.innerHTML='Ai intrat în joc.'}catch(e){warn(e);listing=false}finally{busy=false}}
 }
 function results(s){return [0,1,2,3].sort((a,b)=>s.points[b]-s.points[a]).map(i=>'<div class="row">'+badge(i)+H[i]+'<strong>'+s.points[i]+' / 150</strong></div>').join('')}
 function controls(s){return '<div class="start"><select id="sec" aria-label="Secunde per întrebare">'+[6,8,10,12,15].map(t=>'<option '+(s.sec===t?'selected':'')+' value="'+t+'">'+t+' secunde</option>').join('')+'</select><button id="go" class="go" onclick="start()" '+(s.count?'':'disabled')+'>'+(s.i===-1?'Pornește quizul':'Întrebarea următoare')+'</button></div>'}
@@ -44,14 +44,14 @@ function release(id){if(confirm('Deblochezi profilul pentru un alt telefon?'))ac
 function answer(a){if(busy||state.chosen!==undefined)return;msg.textContent='Se trimite răspunsul…';document.querySelectorAll('.ans').forEach(n=>n.disabled=true);act('answer',{i:state.i,a});last=''}
 function draw(s){
  state=s;const done=s.stage==='done',end=s.i+1===s.total,identity=admin?'Organizator':esc(s.label)+' · '+s.house;
- const key=[s.id,s.stage,s.i,s.chosen,s.stage==='lobby'?s.count:'',s.stage==='lobby'&&admin?JSON.stringify(s.codes):''].join('/');
+ const key=[s.id,s.house,s.stage,s.i,s.chosen,s.stage==='lobby'?s.count:'',s.stage==='lobby'&&admin?JSON.stringify(s.codes):''].join('/');
  if(last===key){if($('#received'))$('#received').textContent=s.received+' / '+s.count+' răspunsuri';return}
  const old=$('#sec')?.value,opened=$('details')?.open;
  last=key;let html='<small>'+identity+'</small>';
  if(s.stage==='lobby'){
  html+='<h1>Quizul Caselor</h1><p>'+s.count+(s.count===1?' participant înscris':' participanți înscriși')+'</p>';
  if(admin){html+='<img class="qr" src="data:image/png;base64,'+s.qr+'" alt="QR"><p>Codul sălii · <b>'+esc(s.room)+'</b></p>'+s.counts.map((v,i)=>'<div class="row">'+badge(i)+H[i]+'<strong>'+v+'</strong></div>').join('')+controls(s)+'<details '+(opened?'open':'')+'><summary>Profiluri · '+s.codes.length+'</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?'<button onclick="release('+id+')">Deblochează</button>':'')+'</div>').join('')+'</details>'+resetBtn()}
- else html+='<img class="crest" src="/assets/icon-512.png"><h2>Ești în joc!</h2><p>Ține ecranul deschis. Prima întrebare apare automat când organizatorul dă startul.</p><p>'+s.total+' întrebări · Un singur răspuns la fiecare</p>'
+ else html+='<h2>Ești în joc!</h2><p>Ține ecranul deschis. Prima întrebare apare automat când organizatorul dă startul.</p><p>'+s.total+' întrebări · Un singur răspuns la fiecare</p>'
  }else{
  html+='<p>Întrebarea '+(s.i+1)+' din '+s.total+'</p>';
  if(!done)html+='<div id="clock"></div><progress max="'+(s.stage==='wait'?3:s.sec)+'" value="0"></progress>';
@@ -65,7 +65,10 @@ function draw(s){
  html+='<h2>'+(end?'Rezultate finale':'Punctele caselor')+'</h2>'+results(s);
  if(admin)html+=(end?'<p>Aceste puncte se adaugă manual în Cupa Caselor.</p>':controls(s))+resetBtn();else if(!end)html+='<p>Așteaptă următoarea întrebare.</p>'}
  }}
- app.innerHTML=html;if(old&&$('#sec'))$('#sec').value=old;tick()
+ app.innerHTML=html;
+ if(!admin&&(s.stage==='lobby'||(done&&end)))window.portraitEditor?.show(s.label,s.house,localStorage.cardNumber||'',s.id+'-'+(localStorage.cardNumber||s.label))
+ else window.portraitEditor?.hide()
+ if(old&&$('#sec'))$('#sec').value=old;tick()
 }
 function tick(){if(!$('#clock'))return;let left=Math.max(0,((state.stage==='wait'?state.start:state.end)-Date.now()-offset)/1000);$('#clock').textContent=Math.ceil(left);$('progress').value=left;if(!left)document.querySelectorAll('.ans').forEach(n=>n.disabled=true)}
 setInterval(tick,80);
