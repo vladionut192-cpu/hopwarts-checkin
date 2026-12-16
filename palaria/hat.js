@@ -6,6 +6,7 @@ function leaveCeremony(){
  location.replace('/quiz/')
 }
 function accessError(e){
+ if(e.message==='Sesiune expirată.'){sessionStorage.removeItem('hostKey');sessionStorage.removeItem('testNight');location.replace('/director/?expirat');return}
  if(e.message==='Acces rezervat organizatorului.'){
   sessionStorage.removeItem('hostKey')
   leaveCeremony()

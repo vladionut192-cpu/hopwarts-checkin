@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Panoul Directorului · Hopwarts</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/letter.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;color:#ffefcf;background:radial-gradient(ellipse at 50% 20%,#493018,#1c130e 65%,#110e0c);font:16px/1.5 system-ui}
+main{width:min(100%,410px);text-align:center;border:1px solid #ba9252;outline:1px solid #aa844e66;outline-offset:5px;background:#1a110ca6;padding:clamp(22px,6vw,42px);box-shadow:0 12px 50px #10090599}
+img{width:75%;max-width:230px}
+small{display:block;color:#dbb67a;font:600 11px system-ui;letter-spacing:2px;margin:12px auto 28px}
+h1{font:400 clamp(29px,7vw,39px)/1.1 Caslon,Georgia;margin:0 0 24px}
+label{text-align:left;display:block;margin-bottom:6px;font-size:15px}
+.field{display:flex;border:1px solid #b99458;border-radius:6px;background:#120d09}
+.field:focus-within{outline:2px solid #e6bf78}
+input{flex:1;min-width:0;background:transparent;color:inherit;font:inherit;border:0;padding:13px;outline:none}
+#toggle{color:#ebc784;background:none;border:0;padding:0 13px;font:600 14px system-ui}
+button{cursor:pointer}
+button.entry{width:100%;margin-bottom:0}
+button:disabled{opacity:.6}
+p{color:#dfc8a9;font-size:14px;margin:16px 0 0}
+#status{color:#ffb898}
+#status:empty,[hidden]{display:none}
+</style>
+<main>
+<img src="/assets/hopwarts.svg" alt="Hopwarts">
+<small>HOPS GALLERY ✦ REVELION 2027</small>
+<h1>Panoul Directorului</h1>
+<form method="post" hidden>
+<label for="password">Parola organizatorului</label>
+<div class="field"><input id="password" type="password" autocomplete="current-password" maxlength="128" autocapitalize="none" spellcheck="false" required><button type="button" id="toggle" aria-controls="password">Arată</button></div>
+<button type="submit" class="entry">Intră în panou</button>
+<p>Sesiunea este valabilă 12 ore.</p>
+</form>
+<p id="status" role="status">Se verifică sesiunea…</p>
+</main>
+<script src="/night.js"></script>
+<script>
+const form=document.querySelector('form'),pass=document.querySelector('#password'),note=document.querySelector('#status'),toggle=document.querySelector('#toggle')
+function enter(){location.replace('/quiz/')}
+toggle.onclick=()=>{
+ pass.type=pass.type==='password'?'text':'password'
+ toggle.textContent=pass.type==='password'?'Arată':'Ascunde'
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const submit=form.querySelector('[type=submit]')
+ if(submit.disabled)return
+ submit.disabled=true
+ note.textContent='Se verifică parola…'
+ try{
+  const result=await night.ask('directorLogin',{password:pass.value.trim()})
+  if(!result.token)throw Error('Autentificare indisponibilă.')
+  pass.value=''
+  sessionStorage.removeItem('testNight')
+  sessionStorage.hostKey=result.token
+  enter()
+ }catch(err){
+  note.textContent=err.message.startsWith('Parolă')||err.message.startsWith('Prea multe')?err.message:'Conexiune întreruptă. Încearcă din nou.'
+  submit.disabled=false
+  pass.select()
+ }
+}
+if(sessionStorage.hostKey)enter()
+else{form.hidden=false;note.textContent=location.search==='?expirat'?'Sesiunea a expirat. Intră din nou.':''}
+</script>
+</html>

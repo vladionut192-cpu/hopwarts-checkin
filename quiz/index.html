@@ -19,7 +19,29 @@ if(location.hash)history.replaceState(null,"",location.pathname);
 function jump(name){$('#more').hidden=true;document.querySelector('[data-tab='+name+']').click();$(name==='pass'?'#passport':'#tabs').scrollIntoView()}
 const storePlayer=night.demo?sessionStorage:localStorage,playerField=night.demo?'testPlayer':'playerKey'
 let admin=params.get("gazda")||sessionStorage.hostKey||'',token=admin?'':storePlayer[playerField]||'',last='',state,offset=0,busy=false,listing=false,waiting=false;
-if(admin){sessionStorage.hostKey=admin;history.replaceState(null,'',location.pathname)}
+function leaveDirector(expired=false){
+ sessionStorage.removeItem('hostKey')
+ sessionStorage.removeItem('testNight')
+ document.querySelector('main').hidden=true
+ location.replace('/director/'+(expired?'?expirat':''))
+}
+if(admin){
+ sessionStorage.hostKey=admin
+ history.replaceState(null,'','/director/')
+ document.title='Panoul Directorului · Hopwarts'
+ const logout=document.createElement('button')
+ logout.textContent='Deconectare'
+ logout.style.cssText='font:14px system-ui;width:auto;margin:0 0 10px;padding:10px 16px'
+ $('header').after(logout)
+ logout.onclick=async()=>{
+  logout.disabled=true
+  try{
+   if(admin.startsWith('dir_'))await night.ask('directorLogout',{admin})
+   leaveDirector()
+  }catch(e){logout.disabled=false;alert('Deconectarea nu a fost confirmată. Încearcă din nou.')}
+ }
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
 async function api(op,data={}){
  const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,demo:night.demo,...data}),signal:AbortSignal.timeout(15000)});let j=await r.json();if(j.error)throw Error(j.error);return j
 }
@@ -80,7 +102,7 @@ setInterval(tick,80);
 async function poll(){let delay=1450;
  try{if(!admin&&!token){if(!listing)await selectProfile();delay=250}
  else{let t=Date.now();const s=await api('state');offset=s.now-(t+Date.now())/2;msg.textContent='';draw(s);if(!admin&&!s.house)delay=s.event.phase==='hat'?1300:3000;else if(s.stage==='wait'||s.stage==='open')delay=Math.min(1100,Math.max(45,(s.stage==='wait'?s.start:s.end)-s.now+10))}}
- catch(e){if(e.message==='Alege profilul tău.'){if(admin){sessionStorage.removeItem('hostKey');admin=''}else{storePlayer.removeItem(playerField);token=''}listing=false;last=''}else{warn(e);if(!token&&!admin)listing=false}delay=1300}
+ catch(e){if(admin&&['Sesiune expirată.','Alege profilul tău.'].includes(e.message))return leaveDirector(true);if(e.message==='Alege profilul tău.'){storePlayer.removeItem(playerField);token='';listing=false;last=''}else{warn(e);if(!token&&!admin)listing=false}delay=1300}
  setTimeout(poll,delay)}
 poll()
 </script></html>
