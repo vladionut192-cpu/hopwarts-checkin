@@ -1,4 +1,4 @@
-@import url("/assets/letter.css");
+@import url("/assets/letter.css?v=5");
 #evening[hidden],#evening [hidden],#passport[hidden]{display:none!important}
 #evening{max-width:660px;margin:12px auto}
 #evening button{width:auto;margin:4px;font-size:16px;min-height:44px}
@@ -83,3 +83,24 @@ main{max-width:580px}header{font:600 11px system-ui;letter-spacing:.26em;margin:
 #evening #mission #changeTask{color:#502110;background:#fff2cd80}
 #evening #mission button:disabled{opacity:1;background:#34522a;border-color:#263e20}
 #mission :focus-visible{outline-color:#782313}
+#evening #mission #complete:enabled{padding:12px 23px;font-size:19px;min-height:48px}
+#evening #mission #changeTask{padding:10px 12px;border:1px solid #884e25;box-shadow:inset 0 0 0 2px #fae3b4,inset 0 0 0 3px #a8733f88}
+#evening #mission #complete:disabled{
+ display:block;margin:10px auto 0;border:none;background:none;box-shadow:none;
+ color:#6b2112;padding:0;cursor:default;font:22px Caslon,Georgia,serif
+}
+#complete:disabled::before{
+ content:"";display:block;width:70px;height:70px;margin:0 auto 6px;
+ background:url('/assets/sigiliu.webp') center/contain no-repeat;filter:drop-shadow(0 3px 2px #48150166)
+}
+@media(prefers-reduced-motion:no-preference){
+ #mission details[open] #task{animation:inkIn .42s ease-out}
+ #mission.stamped #complete:disabled::before{animation:stamp .48s both}
+}
+@keyframes inkIn{from{opacity:0;filter:blur(3px);transform:translateY(5px)}}
+@keyframes stamp{
+ 0%{opacity:0;transform:scale(1.8) rotate(-17deg)}
+ 47%{opacity:1;transform:scale(.88) rotate(3deg)}
+ 72%{transform:scale(1.08) rotate(-2deg)}
+ 100%{transform:none}
+}

@@ -48,7 +48,7 @@ window.evening=(()=>{
  root.innerHTML=`
  <div id="tabs"><button data-tab="pass">Pașaport</button><button data-tab="map">Hartă</button><button data-tab="post">Owl Post</button></div>
  <div role="status" id="eventMsg"></div>
- <div id="passPane"><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
+ <div id="passPane"><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
  <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>Momentele serii se deschid la semnul gazdei.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
  <div id="postPane" hidden><h2>Owl Post</h2><div class="postForm">
  <label>Trimite către<select id="recipient" aria-label="Destinatar"></select></label>
@@ -74,13 +74,16 @@ window.evening=(()=>{
  function task(){
   by('task').textContent=missions[missionIndex]
   const finished=localStorage[stampKey+'done']==='1'
-  by('complete').textContent=finished?'✓ Misiune îndeplinită':'Am reușit'
+  by('complete').textContent=finished?'Misiune îndeplinită':'Am reușit'
   by('changeTask').hidden=finished
   by('complete').disabled=finished
   by('stamps').innerHTML='<span>✓ Check-in</span>'+(Number.isFinite(scores[H.indexOf(user.house)])?'<span>Casa · '+scores[H.indexOf(user.house)]+' puncte</span>':'')+(finished?'<span>✓ Misiune</span>':'')+(user?.correct!=null?'<span>Quiz · '+user.correct+' / '+user.total+'</span>':'')
  }
- by('changeTask').onclick=()=>{missionIndex=(missionIndex+1)%missions.length;localStorage[stampKey]=missionIndex;task()}
- by('complete').onclick=()=>{localStorage[stampKey+'done']='1';task()}
+ by('changeTask').onclick=()=>{missionIndex=(missionIndex+1)%missions.length;localStorage[stampKey]=missionIndex;task()
+  if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+   by('task').animate?.([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'})
+ }
+ by('complete').onclick=()=>{by('mission').classList.add('stamped');localStorage[stampKey+'done']='1';task()}
  function renderMap(v){
   const [title,hint,url]=route[v.current]
   by('moment').innerHTML='<small>Acum la Hopwarts</small><b>'+title+'</b>'+hint+(url?'<a href="'+url+'">'+(url==='/clasament/'?'Vezi regulile':'Deschide')+' →</a>':'')
@@ -160,7 +163,7 @@ window.evening=(()=>{
   if(!allowed){window.eveningHide();return}
   const key=s.id+'-'+(admin?'host':s.label)
   if(key!==resetKey){
-   resetKey=key;tab=admin?'map':'pass';map=null
+   by('mission').classList.remove('stamped');resetKey=key;tab=admin?'map':'pass';map=null
    stampKey='party-'+s.id+'-'+(localStorage.cardNumber||s.label)
    lastSeen=Number(localStorage[stampKey+'read']||0)
    missionIndex=Number(localStorage[stampKey]??((Number(localStorage.cardNumber)||1)*17%missions.length))

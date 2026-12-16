@@ -9,3 +9,56 @@ button,.entry{transition:background-color .2s,box-shadow .2s,transform .15s}
 button:enabled:hover,.entry:hover{box-shadow:0 0 0 1px #e6b461,0 3px 18px #ffbd4920}
 button:enabled:active,.entry:active{transform:scale(.97)}
 }
+
+/* Acțiuni principale. Fundalul are margini transparente sus și jos. */
+body :is(.entry,.games .game a,#moment a,#evening #mission #complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request){
+ position:relative;isolation:isolate;box-sizing:border-box;
+ color:#ffedc1;background:transparent;border:0;border-radius:6px;
+ text-shadow:0 1px 3px #240803;text-decoration:none;text-align:center;
+ font:21px/1.12 Caslon,Georgia,serif;
+ min-height:54px;padding:14px 31px;max-width:100%;
+ box-shadow:none;filter:drop-shadow(0 3px 3px #0e060766);
+ touch-action:manipulation
+}
+body :is(.entry,.games .game a,#moment a,#evening #mission #complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(#641812,#450907) center/92% 78% no-repeat;
+ clip-path:polygon(5% 0,95% 0,100% 20%,100% 80%,95% 100%,5% 100%,0 80%,0 20%)
+}
+body :is(.entry,.games .game a,#moment a,#evening #mission #complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:url("/assets/buton.webp") center 47%/100% 160% no-repeat
+}
+.games .game>div{min-width:0}
+.games .game a{min-width:min(100%,210px)}
+.game summary,#mission summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:44px}
+.game summary::-webkit-details-marker,#mission summary::-webkit-details-marker{display:none}
+#mission summary{justify-content:center}
+.game summary::before,#mission summary::before{
+ content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;
+ transform:rotate(-45deg);margin:0 3px
+}
+:is(.game,#mission) details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+@media(prefers-reduced-motion:no-preference){
+ .game summary::before,#mission summary::before{transition:transform .23s ease}
+ .game details[open] ul{animation:unfold .32s ease-out both;transform-origin:top}
+ body :is(.entry,.game a,#moment a,#complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request){
+  transition:filter .22s ease,transform .15s ease
+ }
+ body :is(.entry,.game a,#moment a,#complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request):not(:disabled):active{
+  transform:translateY(2px) scale(.96);filter:brightness(1.3)
+ }
+ #tabs button[aria-selected=true]{animation:lightTab .38s ease-out}
+ @media(hover:hover){
+  body :is(.entry,.game a,#moment a,#complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request):not(:disabled):hover{
+   filter:brightness(1.13) drop-shadow(0 1px 7px #ffbd5166)
+  }
+ }
+ body :is(.entry,.game a,#moment a,#complete:enabled,#sendOwl,#portrait .gold,button.primary:not(#next),#request):not(:disabled):is(:hover,:focus-visible,:active)::after{
+  background-image:linear-gradient(112deg,transparent 42%,#ffe8a350 49%,transparent 56%),url('/assets/buton.webp');
+  background-size:300% 91%,100% 160%;animation:gild .65s ease-out both
+ }
+}
+@keyframes gild{from{background-position:100% 50%,center 47%}to{background-position:0 50%,center 47%}}
+@keyframes unfold{from{opacity:0;transform:perspective(550px) rotateX(-22deg) translateY(-4px)}}
+@keyframes lightTab{from{box-shadow:0 0 16px #f7ce79;filter:brightness(1.45)}}
