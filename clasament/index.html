@@ -88,6 +88,12 @@ body:before{z-index:3}
 <div><small>05 ✦ 3 runde</small><h3>Wingardium Leviosa</h3><p>Câte un reprezentant din fiecare casă ține o pană în aer doar suflând. Rămâi pe loc și ține mâinile la spate. Ultima pană care atinge podeaua câștigă.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Schimbați jucătorii după fiecare rundă. Fiecare primește propria pană.</li><li>În fiecare rundă, locurile I–IV primesc 50, 30, 20 și 10 puncte. La egalitate, repetați duelul.</li></ul></details></div></div>
 <div class="game">
+<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path stroke-width="2" d="M52 14L25 49 56 43 35 74M17 29h12m-6-6v12M59 60h14m-7-7v14M57 30h12m-6-6v12"/></svg>
+<div><small>06 ✦ Toți invitații · 5 simboluri</small><h3>Atelierul de vrăji</h3>
+<p>Transformă degetul în baghetă. Pornește de la punctul auriu și trasează simbolul dintr-o singură mișcare. Exersează înainte de start!</p>
+<details><summary>Reguli și punctaj</summary><ul><li>Alege profilul în quiz înainte de start și ține jocul deschis. Ai 10 secunde și două încercări pentru fiecare vrajă.</li><li>Precizia valorează până la 30 de puncte. Se păstrează cea mai bună încercare.</li><li>Casa primește automat media rotunjită a scorurilor celor înscriși la start, inclusiv scorurile zero. Maximum 150 de puncte.</li></ul></details>
+<a href="/vraji/">Încearcă o vrajă</a></div></div>
+<div class="game">
 <svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M27 8h24v30L27 56Q9 63 8 45Q8 40 14 36L27 27ZM27 16h24M16 35Q27 39 27 56M51 27Q37 27 39 47"/></svg>
 <div><small>08 ✦ 45 de secunde</small><h3>Dobby’s Laundry · Rufe fermecate</h3><p>Cu mănuși de cuptor pe mâini, caută perechile de șosete din coș. Atenție la șosetele fără pereche strecurate de gazdă!</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Pregătiți 15 perechi și câteva șosete desperecheate. Amestecați același coș înaintea fiecărei case.</li><li>10 puncte pentru fiecare pereche corectă pusă deoparte. Maximum 150.</li></ul></details></div></div>
@@ -101,7 +107,7 @@ body:before{z-index:3}
 <details><summary>Reguli și punctaj</summary><ul><li>Folosiți același telefon pentru toate casele. Porniți cronometrul și treceți la următoarea frică după fiecare răspuns corect.</li><li>30 de puncte pentru fiecare frică ghicită, maximum 5 pe rundă. Puteți sări peste un bilet fără puncte.</li></ul></details><a href="/boggart/">Extrage bilete</a></div></div>
 </section>
 <footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
-<script>
+<script src="/vraji/scor.js"></script><script>
 const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'], colors=['#85222b','#15523e','#203f69','#9b640e'];
 const main=document.querySelector('main'),note=document.querySelector('#time');
 let last='';
@@ -110,6 +116,7 @@ function draw(data){
  if(!Array.isArray(s)||s.length!==4||!s.every(Number.isSafeInteger))throw Error();
  const key=JSON.stringify(data);
  note.textContent=data.updated?'Actualizat la '+new Date(data.updated).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'31 decembrie 2026';
+ if(data.offline)note.textContent+=' · Vrăji în curs de sincronizare';else if(data.bonus?.some(Boolean))note.textContent+=' · Vrăji incluse';
  if(last===key)return;
  last=key;
  const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=!data.updated&&s.every(x=>!x);
@@ -119,7 +126,7 @@ function draw(data){
  return '<article style="--c:'+colors[i]+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><figure><img alt="" src="'+'GSRH'[i]+'.png"></figure><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
  }).join('')
 }
-async function refresh(){try{const r=await fetch('scor.json?t='+Math.floor(Date.now()/15000),{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();draw(await r.json())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,15000)}}
+async function refresh(){try{draw(await cupaScores())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,15000)}}
 refresh()
 </script>
 </html>

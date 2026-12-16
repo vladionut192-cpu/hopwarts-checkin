@@ -13,7 +13,8 @@ window.evening=(()=>{
  ['Jaful secolului','Descifrează codul seifului.','/gringotts/'],
  ['Boggart','Trage un bilet și mimează.','/boggart/'],
  ['Miezul nopții','La mulți ani, Hopwarts!'],
- ['Scrisoare către viitor','Deschide capsula timpului.','/capsula/']]
+ ['Scrisoare către viitor','Deschide capsula timpului.','/capsula/'],
+ ['Atelierul de vrăji','Deschide jocul și așteaptă startul după antrenament.','/vraji/']]
  const missions=[
  'Convinge trei oameni să ți se adreseze cu „Domnule Profesor” sau „Doamnă Profesoară”.',
  'Află câte o tradiție de Revelion de la doi invitați din case diferite.',
@@ -82,9 +83,11 @@ window.evening=(()=>{
  by('complete').onclick=()=>{localStorage[stampKey+'done']='1';task()}
  function renderMap(v){
   by('moment').textContent='Acum · '+route[v.current][0]
-  by('route').innerHTML=route.map(([name,desc,link],i)=>{
+  if(v.current===12)by('moment').insertAdjacentHTML('beforeend','<br><a href="/vraji/">Intră în atelier →</a>')
+  by('route').innerHTML=[0,1,2,3,4,5,6,12,7,8,9,10,11].map((i,position)=>{
+   const [name,desc,link]=route[i]
    const open=v.opened.includes(i),live=v.current===i
-   return '<article class="'+(live?'active':'')+'"><i>'+String(i+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&open?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
+   return '<article class="'+(live?'active':'')+'"><i>'+String(position+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&open?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
   }).join('')
  }
  async function sync(){
@@ -94,7 +97,7 @@ window.evening=(()=>{
    const v=await api('map',{after:lastSeen})
    if(!admin&&user&&Date.now()-scoresAt>30000){
     scoresAt=Date.now()
-    fetch('/clasament/scor.json?t='+Math.floor(scoresAt/30000)).then(r=>r.json()).then(data=>{
+    window.cupaScores().then(data=>{
      scores=data.scores
      task()
     }).catch(()=>{})
