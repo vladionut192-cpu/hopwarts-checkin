@@ -11,7 +11,7 @@ async function api(op,data={}){
  if(v.error)throw Error(v.error)
  return v
 }
-function connect(operation,render){
+function connect(operation,render,options={}){
  let queued
  async function refresh(op,data){
   if(op&&busy){queued??=[op,data];return}
@@ -19,11 +19,11 @@ function connect(operation,render){
   busy=true
   try{
    const result=op?await api(op,data):null
-   const t=Date.now(),v=await api(operation)
+   const t=Date.now(),v=await api(operation,options.fields)
    offset=v.now-(t+Date.now())/2
    $('live').hidden=false;$('msg').textContent=''
    state=v;render(v,result)
-  }catch(e){$('msg').textContent=e.message}
+  }catch(e){$('msg').textContent=e.message;options.onError?.(e)}
   finally{busy=false;if(queued){const next=queued;queued=null;refresh(...next)}}
  }
  refresh()

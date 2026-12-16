@@ -62,3 +62,24 @@ main{max-width:580px}header{font:600 11px system-ui;letter-spacing:.26em;margin:
 .standards,.welcome,#passPane,#postPane,#mapPane,details[open]>p{animation:arrive .4s both}
 .word{animation:shimmer 2.8s alternate infinite}
 }
+
+/* Foaia își păstrează colțurile când se deschide misiunea. */
+#mission{
+ position:relative;isolation:isolate;margin:16px auto;padding:24px 7%;
+ border:0;background:none;color:#351e10;filter:drop-shadow(0 5px 5px #09050373)
+}
+#mission::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ border:clamp(22px,6vw,34px) solid transparent;
+ border-image:url('/assets/pergament.webp') 14% 8% fill stretch
+}
+#mission::after{content:"";position:absolute;inset:12px;z-index:-2;background:#f6dfa6;border-radius:20px}
+#mission small{font-size:12px;letter-spacing:.18em;color:#762c1a}
+#evening #mission details{padding:0}
+#mission summary{margin:2px auto 0;color:#532217;padding:9px 0}
+#mission #task{font-size:clamp(21px,4.7vw,25px);line-height:1.2;color:#2d190d;margin:8px auto 16px}
+#mission p:last-child{font-size:17px;color:#59351a;margin:12px auto 3px}
+#evening #mission button{background:#762c1a;border:1px solid #6b2917;color:#fff4d6;padding:10px 14px;border-radius:6px;max-width:100%}
+#evening #mission #changeTask{color:#502110;background:#fff2cd80}
+#evening #mission button:disabled{opacity:1;background:#34522a;border-color:#263e20}
+#mission :focus-visible{outline-color:#782313}

@@ -3,7 +3,7 @@ window.evening=(()=>{
  const root=by('evening')
  const route=[
  ['Porțile Hopwarts','Pregătește-ți portretul sau descoperă harta serii.'],
- ['Pălăria magică','Află casa care te-a ales.','/palaria/'],
+ ['Repartizarea pe case','Privește ecranul din sală. Casa ta va apărea în pașaport.'],
  ['Free Dobby','Țintește cercul cu șosetele rulate.','/clasament/'],
  ['Pin the Nose','Ascultă îndrumările casei tale.','/clasament/'],
  ['Quizul Caselor','Rămâi pe pagina aceasta pentru prima întrebare.'],

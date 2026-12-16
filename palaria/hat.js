@@ -1,3 +1,15 @@
+const projection=params.has('proiectie')
+if(projection)window.opener=null
+function leaveCeremony(){
+ document.querySelector('main').hidden=true
+ location.replace('/quiz/')
+}
+function accessError(e){
+ if(e.message==='Acces rezervat organizatorului.'){
+  sessionStorage.removeItem('hostKey')
+  leaveCeremony()
+ }else $('access').textContent='Conexiune întreruptă. Reîncercăm…'
+}
 const tones=['#b63c38','#2b925a','#426bb3','#cc8b28']
 let ctx,clips,enabled=false,sources=[],revision=-1,first=true,lastHouse=0,lastLine=0
 function stop(){
@@ -28,13 +40,18 @@ $('intro').onclick=()=>{stop();play(12)}
 $('replay').onclick=()=>{stop();play(state.h)}
 $('full').onclick=()=>document.documentElement.requestFullscreen()
 function draw(v){
+ if(first){
+  $('access').hidden=true
+  document.title=projection?'Proiecție · Hopwarts':'Pălăria magică · Hopwarts'
+  document.querySelector('main').hidden=false
+  document.querySelector('nav').hidden=projection
+ }
  if(v.rev!==revision){
   revision=v.rev
   lastHouse=lastLine=0
   stop()
-  if(admin){
+  if(!projection){
    $('host').hidden=false
-   $('screen').href='/palaria/#public'
    $('setup').hidden=v.locked||v.total>0
    $('lock').hidden=!v.locked
    $('call').hidden=v.locked||v.n>=v.total
@@ -84,7 +101,8 @@ function tick(){
   else if(elapsed<3000)play(5)
  }
 }
-const act=connect('hat',draw)
+if(!admin)leaveCeremony()
+const act=admin&&connect('hat',draw,{fields:{projection},onError:accessError})
 setInterval(tick,100)
 for(const name of ['all','none'])$(name).onclick=()=>document.querySelectorAll('#list input').forEach(b=>b.checked=name==='all')
 $('plan').onclick=()=>{

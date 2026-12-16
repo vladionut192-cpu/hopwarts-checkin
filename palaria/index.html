@@ -1,4 +1,4 @@
-<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pălăria magică · Hopwarts</title>
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Hopwarts</title>
 <link rel="stylesheet" href="/event.css">
 <style>
 body{--glow:#a34c0c;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--glow) 46%,#120e0c),#100b09 68%) fixed}
@@ -21,7 +21,8 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 :fullscreen .tools,:fullscreen nav{display:none}
 @media(max-width:560px){#totals{grid-template-columns:1fr 1fr}}
 </style>
-<main><header>Hopwarts ✦ Revelion 2027</header>
+<p id="access" role="status">Verificăm accesul…</p>
+<main hidden><header>Hopwarts ✦ Revelion 2027</header>
 <div id="figure"><img src="hat.png" alt="Pălăria magică cu hamei"><img id="crest" hidden alt=""></div>
 <h1 id="name">Pălăria magică</h1>
 <h2 id="verdict" aria-live="polite"></h2>
@@ -32,12 +33,12 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 <div class="tools">
 <button id="sound">Activează vocea</button><button id="intro" hidden>Introducere</button><button id="replay" hidden>Repetă anunțul</button><button id="full">Ecran complet</button>
 <section class="panel" id="host" hidden>
-<small>Organizator</small><p><a id="screen" target="_blank" rel="noopener">Deschide ecranul pentru public ↗</a></p>
+<small>Organizator</small><p><a id="screen" href="/palaria/#proiectie" target="_blank" rel="opener">Deschide proiecția ↗</a></p>
 <p id="lock" hidden>Quizul este în curs. Repartizarea este blocată.</p>
 <div id="setup"><p>Bifează doar invitații prezenți. Selectează lista finală înainte de primul anunț.</p>
 <button id="all">Toți</button><button id="none">Niciunul</button><div id="list"></div><button id="plan" class="primary">Pregătește casele</button></div>
 <div id="call" hidden><select id="pick" aria-label="Invitat"></select><button class="primary" id="announce">Cheamă invitatul</button></div>
 <details id="settings" hidden><summary>Refă lista</summary><button id="clear">Șterge întreaga repartizare</button></details>
 </section></div></section>
-<nav><a href="/clasament/">Cupa Caselor</a> · <a href="/quiz/">Pașaport</a></nav></main>
-<script src="/event.js?v=3"></script><script src="hat.js"></script></html>
+<nav><a href="/clasament/">Cupa Caselor</a> · <a href="/quiz/">Panoul gazdei</a></nav></main>
+<script src="/event.js?v=4"></script><script src="hat.js?v=4"></script></html>
