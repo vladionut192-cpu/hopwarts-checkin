@@ -1,0 +1,64 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Capsula timpului • Hopwarts</title>
+<link rel="stylesheet" href="/event.css">
+<style>textarea,input{font:18px Georgia;max-width:100%;margin:8px 0;padding:12px;width:100%}textarea{background:#ffedc5;color:#34211a;line-height:1.55;border-radius:4px}label{text-align:left;display:block;font-size:18px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle}img{width:min(36vw,135px)}#msg{white-space:pre-line}#fingerprint{font:14px monospace}#setup{text-align:left}code{font-size:15px}</style>
+<main><header>Hops Gallery ✦ Galați</header><img src="/assets/icon-512.png" alt="Hopwarts"><h1>Capsula timpului</h1>
+<small>De deschis pe 31 decembrie 2027</small>
+<p role="status" id="msg">Se verifică expeditorul…</p>
+<section id="organizer" hidden><div id="setup" hidden>
+<ol><li>Deschide <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Google Apps Script</a> din Gmail-ul expeditorului.</li>
+<li><button id="copy">Copiază scriptul</button> Înlocuiește codul din proiect, salvează și rulează <code>instaleaza</code>. Autorizează Google să trimită codurile și capsulele.</li>
+<li>Lipește amprenta publică din jurnalul de execuție.</li></ol>
+<input id="fingerprint" placeholder="Amprenta de 64 de caractere" autocomplete="off"><button id="pair">Conectează expeditorul</button></div>
+<p>Sunt două etape. Invitații primesc acum coduri de verificare, apoi scrisorile pleacă pe 31 decembrie 2027, începând cu ora 10 a României. Păstrează proiectul și permisiunile active.</p></section>
+<section id="compose" hidden>
+<p>Ce ai vrea să îți amintești peste un an? Poate o promisiune, o glumă de la masă sau numele omului care te-a făcut să râzi.</p>
+<label>Adresa ta de email<input type="email" id="email" autocomplete="email" maxlength="160" required></label>
+<button id="request">Cere codul pe email</button>
+<p id="info" role="status"></p>
+<label>Codul din email<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 cifre"></label>
+<label>Scrisoarea ta<textarea id="message" rows="8" maxlength="1200" placeholder="Dragă eu din viitor, în noaptea asta…"></textarea></label>
+<label><input id="accept" type="checkbox"> Accept ca Hops Gallery să păstreze adresa și mesajul criptate până la expedierea prin Gmail din 31 decembrie 2027. Datele se șterg din capsulă după confirmarea expedierii. Mesajul trece prin contul de email al organizatorului.</label>
+<button id="seal" class="primary">Sigilează scrisoarea</button></section>
+<button id="cancel" hidden>Șterge capsula</button>
+<nav><a href="/quiz/">Pașaport și quiz</a></nav></main>
+<script src="/event.js"></script><script>
+const note=t=>$('msg').textContent=t
+let lock=false
+async function action(fn){
+ if(lock)return
+ lock=true
+ try{await fn()}catch(e){if(!$('compose').hidden)$('info').textContent=e.message;note(e.message)}
+ finally{lock=false}
+}
+async function statusCheck(){
+ if(admin){
+  const v=await api('mailHealth')
+  $('organizer').hidden=false;$('setup').hidden=v.paired
+  note((v.active?'Curier activ':v.paired?'Curier conectat. Așteptăm sincronizarea.':'Curier neconectat')+' · '+v.count+' scrisori sigilate')
+  return
+ }
+ if(!token){note('Intră mai întâi în pașaport de pe telefonul pe care ai ales profilul.'.trim());return}
+ const v=await api('mailStatus')
+ const sealed=v.state==='sealed'
+ $('compose').hidden=sealed||v.closed||!v.active
+ $('cancel').hidden=!sealed
+ note(sealed?'Scrisoarea ta este sigilată pentru 31 decembrie 2027. O poți șterge de pe acest dispozitiv înainte de expediere.':v.closed?'Perioada de înscriere s-a încheiat.':!v.active?'Curierul nu este activ încă. Revino după anunțul organizatorului.':'Scrie-ți un email pentru ultima zi din 2027.')
+ if(v.state==='verify'||v.state==='queued')$('info').textContent='Verifică emailul și folderul Spam. Codul este valabil 30 de minute.'
+}
+$('copy').onclick=()=>action(async()=>{const r=await fetch('Curier.gs');if(!r.ok)throw Error('Fișier indisponibil.');await navigator.clipboard.writeText(await r.text());$('copy').textContent='Script copiat'})
+$('pair').onclick=()=>action(async()=>{await api('mailPair',{fingerprint:$('fingerprint').value.trim()});await statusCheck()})
+$('request').onclick=()=>action(async()=>{
+ if(!$('email').reportValidity())return
+ await api('mailRequest',{email:$('email').value.trim()})
+ $('info').textContent='Cod solicitat. Așteaptă câteva minute și verifică și Spam. Codul expiră după 30 de minute.'
+})
+$('seal').onclick=()=>action(async()=>{
+ if(!$('accept').checked||!$('message').value.trim()||!/^\d{6}$/.test($('code').value))throw Error('Completează codul și mesajul și bifează acordul.')
+ await api('mailSeal',{code:$('code').value,message:$('message').value,accept:true})
+ $('code').value=$('message').value=$('email').value='';$('accept').checked=false
+ await statusCheck()
+})
+$('cancel').onclick=()=>action(async()=>{if(confirm('Ștergi definitiv mesajul din capsulă?')){await api('mailCancel');await statusCheck()}})
+action(statusCheck)
+if(admin)setInterval(()=>action(statusCheck),20000)
+</script></html>

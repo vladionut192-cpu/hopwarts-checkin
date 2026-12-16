@@ -20,7 +20,7 @@ window.portraitEditor=(()=>{
  <input id="camera" type="file" accept="image/*" capture="user" hidden>
  <input id="gallery" type="file" accept="image/*" hidden>
  <button class="gold" id="take">Fă un selfie</button><button id="choose">Alege o poză</button>
- <p>Fotografia originală rămâne pe dispozitiv. Descarcă portretul înainte să închizi pagina.</p>
+ <p>Selfie-ul rămâne pe dispozitiv în această filă. Descarcă portretul înainte să închizi pagina.</p>
  <button id="erase" hidden>Șterge poza</button>
  </div>
  <button id="download" class="gold" hidden>Descarcă PNG</button>
@@ -74,6 +74,16 @@ window.portraitEditor=(()=>{
    ctx.fillText('Portretul tău',625,630)
   }
  }
+
+ function remember(){
+  if(demo||!profile||!photo)return
+  try{
+   const a=document.createElement('canvas'),k=Math.min(1,1450/Math.max(photo.width,photo.height))
+   a.width=Math.max(1,Math.round(photo.width*k));a.height=Math.max(1,Math.round(photo.height*k))
+   a.getContext('2d').drawImage(photo,0,0,a.width,a.height)
+   sessionStorage.hopSelfie=JSON.stringify({profile,src:a.toDataURL('image/jpeg',.9),x,y,z:zoom.value})
+  }catch{status.textContent='Păstrează pagina deschisă pentru a păstra fotografia.'}
+ }
  function clear(){
   photoRev++;photo=null;drag=null;zoom.value=1;x=y=0;paint()
  }
@@ -81,6 +91,13 @@ window.portraitEditor=(()=>{
   if(!houses.includes(team))return
   if(profile!==key){
    profile=key;editing=demo||localStorage.cardSeen!==key;clear()
+   if(!demo&&sessionStorage.hopSelfie){
+    const memo=JSON.parse(sessionStorage.hopSelfie),seq=photoRev
+    if(memo.profile===key)image(memo.src).then(img=>{
+     if(seq!==photoRev)return
+     photo=img;x=memo.x;y=memo.y;zoom.value=memo.z;paint()
+    }).catch(()=>sessionStorage.removeItem('hopSelfie'))
+   }
   }
   root.hidden=false
   label=name;number=no
@@ -109,11 +126,11 @@ window.portraitEditor=(()=>{
    photo=document.createElement('canvas')
    photo.width=Math.max(1,Math.round(img.naturalWidth*scale));photo.height=Math.max(1,Math.round(img.naturalHeight*scale))
    photo.getContext('2d').drawImage(img,0,0,photo.width,photo.height)
-   zoom.value=1;x=y=0;editing=true;if(frame)status.textContent='';paint()
+   zoom.value=1;x=y=0;editing=true;if(frame)status.textContent='';paint();remember()
   }catch{status.textContent='Încearcă o altă fotografie JPG sau PNG.'}
   finally{URL.revokeObjectURL(url)}
  }
- zoom.oninput=paint
+ zoom.oninput=paint;zoom.onchange=remember
  c.onpointerdown=e=>{
   if(!photo||!editing)return
   c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y,e.pointerId]
@@ -123,8 +140,8 @@ window.portraitEditor=(()=>{
   const k=1254/c.getBoundingClientRect().width
   x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;paint()
  }
- c.onlostpointercapture=()=>drag=null
- el('#erase').onclick=clear
+ c.onlostpointercapture=()=>{drag=null;remember()}
+ el('#erase').onclick=()=>{if(!demo)sessionStorage.removeItem('hopSelfie');clear()}
  el('#finish').onclick=()=>{localStorage.cardSeen=profile;editing=false;paint();window.scrollTo(0,0)}
  el('#edit').onclick=()=>{editing=true;paint()}
  el('#download').onclick=()=>{

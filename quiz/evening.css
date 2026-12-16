@@ -1,0 +1,29 @@
+#evening[hidden],#evening [hidden],#passport[hidden]{display:none!important}
+#evening{max-width:660px;margin:12px auto}
+#evening button{width:auto;margin:4px;font-size:16px;min-height:44px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0}
+#tabs button{padding:9px 3px;margin:2px}
+#tabs [aria-selected=true],#evening .gold{background:#eac37c;color:#26180b}
+#evening h2{font-size:clamp(20px,5vw,28px);margin:8px 0}
+#evening a{color:#ffdc94}
+#evening textarea,#evening select{width:100%;font:18px Georgia;background:#281a12;color:#fff4d9;border:1px solid #b68e4d;border-radius:4px;padding:12px}
+#route{color:#37240f;background:radial-gradient(ellipse,#f8e6bb,#e6c691 74%,#c99762);padding:16px 8px;outline:1px solid #815732;outline-offset:-6px;margin:12px auto}
+#route article{display:grid;grid-template-columns:45px 1fr;align-items:center;text-align:left;gap:12px;margin:0 6%;padding:10px 0;position:relative}
+#route article:not(:last-child):before{content:'';position:absolute;top:50%;height:100%;left:21px;border-left:2px dashed #95612c}
+#route i{width:44px;height:44px;display:grid;place-items:center;z-index:1;border:1px solid #916335;background:#e6cc98;border-radius:50%;font:bold 17px Georgia}
+#route a{color:#64231c}
+#route article.active i{color:#ffe7ba;background:#80261b;box-shadow:0 0 0 3px #ffd984}
+#route article.active b{color:#80261b}
+#route small{color:#5d4434;letter-spacing:.08em;font-size:12px;display:block}
+#route button{margin:5px 0}
+#mission,#inbox article,#passport,.postForm{padding:14px 12px;border:1px solid #ba90495e;background:#07030024;margin:14px auto;border-radius:6px}
+#passport{outline:1px solid #ba904958;outline-offset:-6px}
+#inbox p{white-space:pre-wrap;overflow-wrap:anywhere}
+#postSigned{width:21px;height:21px;vertical-align:middle}
+#postMsg,#eventMsg{color:#ffd27f}
+#evening details{padding:10px}
+#evening summary{cursor:pointer}
+#evening small,#passport small{letter-spacing:.08em;font-size:14px}
+#stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0}
+#stamps span{border:1px solid #be9047;padding:5px 9px;border-radius:14px;font-size:15px;color:#ffda93}
+#passport h2{margin-bottom:5px;overflow-wrap:anywhere}

@@ -1,0 +1,177 @@
+window.evening=(()=>{
+ const by=id=>document.getElementById(id)
+ const root=by('evening')
+ const route=[
+ ['Porțile Hopwarts','Ridică biletul și alege-ți numele.'],
+ ['Pălăria magică','Află casa care te-a ales.','/palaria/'],
+ ['Free Dobby','Țintește cercul cu șosetele rulate.','/clasament/'],
+ ['Pin the Nose','Ascultă îndrumările casei tale.','/clasament/'],
+ ['Quizul Caselor','Rămâi pe pagina aceasta pentru prima întrebare.'],
+ ['Poțiunea Polisucc','Citește expresiile adversarilor.','/clasament/'],
+ ['Wingardium Leviosa','Ține pana în aer.','/clasament/'],
+ ['Rufe fermecate','Adună perechile de șosete.','/clasament/'],
+ ['Jaful secolului','Descifrează codul seifului.','/gringotts/'],
+ ['Boggart','Trage un bilet și mimează.','/boggart/'],
+ ['Miezul nopții','La mulți ani, Hopwarts!'],
+ ['Scrisoare către viitor','Deschide capsula timpului.','/capsula/']]
+ const missions=[
+ 'Convinge trei oameni să ți se adreseze cu „Domnule Profesor” sau „Doamnă Profesoară”.',
+ 'Află câte o tradiție de Revelion de la doi invitați din case diferite.',
+ 'Strecoară cuvântul „mandragoră” în trei conversații.',
+ 'Inventează împreună cu altcineva o vrajă pentru găsirea cheilor.',
+ 'Găsește pe cineva cu aceeași lună de naștere ca tine.',
+ 'Convinge un rival să inventeze un motto pentru casa ta.',
+ 'Învață un pas de dans de la cineva pe care tocmai l-ai cunoscut.',
+ 'Fă un toast în care să apară un dragon, o bufniță și Galațiul.',
+ 'Organizează o fotografie cu toate cele patru case, cu acordul tuturor.',
+ 'Găsește două persoane cu același animal preferat.',
+ 'Convinge trei colegi să salute simultan cu o reverență.',
+ 'Află ce superputere ar alege trei invitați.',
+ 'Compune un refren de două versuri pentru casa ta.',
+ 'Oferă un compliment sincer unui membru din fiecare casă.',
+ 'Învață să spui „La mulți ani” în două limbi noi.',
+ 'Convinge un grup să mimeze o fotografie mișcătoare.',
+ 'Găsește pe cineva care îți poate spune o glumă cu un vrăjitor.',
+ 'Inventează un nume de poțiune pornind de la melodia care se aude.',
+ 'Fă cunoștință cu doi invitați și prezintă-i unul altuia.',
+ 'Descoperă cine a călătorit cel mai mult ca să ajungă aici.'
+ ]
+ const objects=['o bufniță răgușită','un pahar fermecat','o șosetă pierdută','un bilet de tren','o baghetă ruptă','un castel plutitor','un dragon somnoros','o mătură de curse','o hartă invizibilă','un ceas care merge invers']
+ for(const object of objects)missions.push(
+  'Mimează '+object+' până când cineva ghicește.',
+  'Compune alături de cineva o poveste de trei propoziții despre '+object+'.',
+  'Desenează pe un șervețel '+object+' și roagă un coleg să-i dea un nume.',
+  'Găsește pe cineva care să inventeze un slogan publicitar pentru '+object+'.',
+  'Întreabă doi invitați ce ar face dacă ar primi în dar '+object+'.')
+ let user,tab='pass',map,lastSeen=0,stampKey='',missionIndex=0,resetKey='',loading=false
+ root.innerHTML=`
+ <div id="tabs"><button data-tab="pass">Pașaport</button><button data-tab="map">Hartă</button><button data-tab="post">Owl Post</button></div>
+ <div role="status" id="eventMsg"></div>
+ <div id="passPane"><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
+ <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>Momentele serii se deschid la semnul gazdei.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
+ <div id="postPane" hidden><h2>Owl Post</h2><div class="postForm">
+ <label>Trimite către<select id="recipient" aria-label="Destinatar"></select></label>
+ <textarea id="letter" rows="3" maxlength="240" placeholder="O urare sau un gând bun…" aria-label="Mesaj"></textarea>
+ <label><input id="postSigned" type="checkbox" checked> Semnează cu numele meu</label>
+ <p>Fără semnătură, numele e ascuns destinatarului. Mesajele se șterg la resetarea quizului. Nu trimite date sensibile.</p>
+ <button class="gold" id="sendOwl">Trimite bufnița</button><p role="status" id="postMsg"></p></div>
+ <button id="refreshBox">Verifică poșta</button><div id="inbox"></div></div>
+ <nav><a href="/meniu/">Meniul de poțiuni</a> · <a href="/capsula/">Capsula timpului</a></nav>`
+ function warn(e){by('eventMsg').textContent=e.message}
+ function switchTo(name){
+  tab=name
+  for(const btn of root.querySelectorAll('[data-tab]')){
+   btn.setAttribute('aria-selected',String(name===btn.dataset.tab))
+   by(btn.dataset.tab+'Pane').hidden=name!==btn.dataset.tab
+  }
+  by('passport').hidden=!!admin||tab!=='pass'||root.hidden
+  if(name==='post')inbox()
+  if(name==='map')sync()
+ }
+ for(const btn of root.querySelectorAll('[data-tab]'))btn.onclick=()=>switchTo(btn.dataset.tab)
+ let scoresAt=0,scores=[]
+ function task(){
+  by('task').textContent=missions[missionIndex]
+  const finished=localStorage[stampKey+'done']==='1'
+  by('complete').textContent=finished?'✓ Misiune îndeplinită':'Am reușit'
+  by('changeTask').hidden=finished
+  by('complete').disabled=finished
+  by('stamps').innerHTML='<span>✓ Check-in</span>'+(Number.isFinite(scores[H.indexOf(user.house)])?'<span>Casa · '+scores[H.indexOf(user.house)]+' puncte</span>':'')+(finished?'<span>✓ Misiune</span>':'')+(user?.correct!=null?'<span>Quiz · '+user.correct+' / '+user.total+'</span>':'')
+ }
+ by('changeTask').onclick=()=>{missionIndex=(missionIndex+1)%missions.length;localStorage[stampKey]=missionIndex;task()}
+ by('complete').onclick=()=>{localStorage[stampKey+'done']='1';task()}
+ function renderMap(v){
+  by('moment').textContent='Acum · '+route[v.current][0]
+  by('route').innerHTML=route.map(([name,desc,link],i)=>{
+   const open=v.opened.includes(i),live=v.current===i
+   return '<article class="'+(live?'active':'')+'"><i>'+String(i+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&open?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
+  }).join('')
+ }
+ async function sync(){
+  if(loading||root.hidden||document.hidden)return
+  loading=true
+  try{
+   const v=await api('map',{after:lastSeen})
+   if(!admin&&user&&Date.now()-scoresAt>30000){
+    scoresAt=Date.now()
+    fetch('/clasament/scor.json?t='+Math.floor(scoresAt/30000)).then(r=>r.json()).then(data=>{
+     scores=data.scores
+     task()
+    }).catch(()=>{})
+   }
+   if(root.hidden)return
+   if(!map||map.rev!==v.rev)renderMap(v)
+   map=v
+   by('eventMsg').textContent=''
+   root.querySelector('[data-tab=post]').textContent='Owl Post'+(v.unread?' ('+v.unread+')':'')
+   if(tab==='post'&&v.unread)await inbox()
+  }catch(e){warn(e)}finally{loading=false}
+ }
+ async function advance(step,restart=false){
+  if(!admin||!map||!confirm(restart?'Resetezi doar harta?':'Deschizi „'+route[step][0]+'” pentru toată sala?'))return
+  try{await api('mapSet',{step,rev:map.rev,restart});await sync()}catch(e){warn(e)}
+ }
+ by('route').onclick=e=>{if(e.target.dataset.step!=null)advance(Number(e.target.dataset.step))}
+ by('restart').onclick=()=>advance(0,true)
+ let reading=false
+ async function inbox(){
+  if(reading||admin)return
+  reading=true
+  try{
+   const v=await api('owlInbox')
+   if(tab!=='post'||root.hidden)return
+   const dest=by('recipient'),selected=dest.value
+   dest.replaceChildren(new Option(v.people.length?'Alege un invitat':'Încă nu sunt colegi conectați',''))
+   for(const [id,name] of v.people.sort((a,b)=>a[1].localeCompare(b[1],'ro')))dest.add(new Option(name,id))
+   dest.value=selected
+   by('inbox').replaceChildren()
+   if(!v.letters.length)by('inbox').textContent='Nu ai primit încă nicio scrisoare.'
+   for(const m of v.letters){
+    const box=document.createElement('article')
+    box.innerHTML='<small></small><p></p><button>Șterge</button><button>Blochează expeditorul</button>'
+    box.querySelector('small').textContent=m.from+' · '+new Date(m.sent).toLocaleTimeString('ro',{hour:'2-digit',minute:'2-digit'})
+    box.querySelector('p').textContent=m.body
+    box.querySelectorAll('button').forEach((btn,i)=>btn.onclick=async()=>{
+     if(!confirm(i?'Blochezi expeditorul și ștergi mesajul?':'Ștergi mesajul?'))return
+     try{await api(i?'owlBlock':'owlDelete',{id:m.id});box.remove()}catch(e){warn(e)}
+    })
+    by('inbox').append(box)
+   }
+   if(v.letters.length)lastSeen=Number(localStorage[stampKey+'read']=v.letters[0].sent)
+  }catch(e){warn(e)}finally{reading=false}
+ }
+ by('refreshBox').onclick=inbox
+ by('sendOwl').onclick=async()=>{
+  const to=by('recipient').value,body=by('letter').value.trim(),signed=by('postSigned').checked
+  if(!to||!body){by('postMsg').textContent='Alege destinatarul și scrie un mesaj.';return}
+  by('sendOwl').disabled=true
+  try{await api('owlSend',{to:Number(to),body,signed});by('postMsg').textContent='Bufnița a livrat mesajul.';by('letter').value=''}
+  catch(e){by('postMsg').textContent=e.message}
+  finally{by('sendOwl').disabled=false}
+ }
+ setInterval(sync,8000)
+ window.eveningHide=()=>{root.hidden=true;by('passport').hidden=true}
+ return s=>{
+  user=s
+  const allowed=s.stage==='lobby'||s.stage==='done'
+  if(!allowed){window.eveningHide();return}
+  const key=s.id+'-'+(admin?'host':s.label)
+  if(key!==resetKey){
+   resetKey=key;tab=admin?'map':'pass';map=null
+   stampKey='party-'+s.id+'-'+(localStorage.cardNumber||s.label)
+   lastSeen=Number(localStorage[stampKey+'read']||0)
+   missionIndex=Number(localStorage[stampKey]??((Number(localStorage.cardNumber)||1)*17%missions.length))
+   by('letter').value='';by('inbox').replaceChildren();by('postMsg').textContent=''
+  }
+  const wasHidden=root.hidden
+  root.hidden=false
+  by('tabs').hidden=!!admin
+  by('restart').hidden=!admin
+  if(!admin){
+   by('guestTitle').textContent=s.label
+   by('guestHouse').textContent=s.house
+   task()
+  }
+  if(wasHidden||!map){switchTo(tab);sync()}
+ }
+})()
