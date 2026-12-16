@@ -14,7 +14,9 @@ async function api(op,data={}){
 }
 function connect(operation,render){
  $('gate').onsubmit=e=>{e.preventDefault();room=sessionStorage.quizRoom=$('room').value.trim().toUpperCase();refresh()}
+ let queued
  async function refresh(op,data){
+  if(op&&busy){queued??=[op,data];return}
   if(busy||(!op&&!$('gate').hidden&&!room&&!admin))return
   busy=true
   try{
@@ -24,7 +26,7 @@ function connect(operation,render){
    $('gate').hidden=true;$('live').hidden=false;$('msg').textContent=''
    state=v;render(v,result)
   }catch(e){$('msg').textContent=e.message}
-  finally{busy=false}
+  finally{busy=false;if(queued){const next=queued;queued=null;refresh(...next)}}
  }
  if(!room&&!admin)$('gate').hidden=false
  else refresh()
