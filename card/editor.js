@@ -20,7 +20,7 @@ window.portraitEditor=(()=>{
  <input id="camera" type="file" accept="image/*" capture="user" hidden>
  <input id="gallery" type="file" accept="image/*" hidden>
  <button class="gold" id="take">Fă un selfie</button><button id="choose">Alege o poză</button>
- <p>Fotografia rămâne pe dispozitiv. Descarcă portretul înainte să închizi pagina.</p>
+ <p>Fotografia originală rămâne pe dispozitiv. Descarcă portretul înainte să închizi pagina.</p>
  <button id="erase" hidden>Șterge poza</button>
  </div>
  <button id="download" class="gold" hidden>Descarcă PNG</button>
@@ -44,6 +44,7 @@ window.portraitEditor=(()=>{
   el('#cardHouse').hidden=c.hidden
  }
  function paint(){
+  window.resetCardConsent?.()
   buttons()
   ctx.clearRect(0,0,1254,1254)
   if(!frame)return
@@ -84,7 +85,7 @@ window.portraitEditor=(()=>{
   root.hidden=false
   label=name;number=no
   el('#cardHouse').textContent=team+(no?' · Nr. '+no+'/070':'')+' · Hopwarts 2027'
-  if(house===team&&frame){paint();return}
+  if(house===team&&frame){if(demo||c.hidden)paint();return}
   if(house===team&&status.textContent==='Se încarcă rama…')return
   house=team;frame=mask=null;paint()
   const current=++revision

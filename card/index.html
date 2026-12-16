@@ -4,8 +4,8 @@
 <input id="nickname" aria-label="Nume pe card" maxlength="48" placeholder="Numele tău">
 <select id="team" aria-label="Casa"><option>Gryffindraft</option><option>SlytherIPA</option><option>Ravenclager</option><option>Hufflepint</option></select>
 <section id="portrait"></section>
-<nav><a href="/quiz/">Intră în quiz</a> · <a href="/clasament/">Cupa Caselor</a></nav></main>
-<script src="/card/editor.js"></script><script>
+<p>Pentru postarea de grup, creează cardul după ce îți alegi profilul în quiz.</p><nav><a href="/quiz/">Intră în quiz</a> · <a href="/clasament/">Cupa Caselor</a></nav></main>
+<script src="/card/editor.js"></script><script src="/card/consent.js"></script><script>
 const updateCard=()=>portraitEditor.show(document.querySelector('#nickname').value.trim()||'Hopwarts',document.querySelector('#team').value)
 document.querySelector('#nickname').oninput=updateCard
 document.querySelector('#team').onchange=updateCard
