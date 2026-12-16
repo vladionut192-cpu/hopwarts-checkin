@@ -4,7 +4,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cupa Caselor · Hopwarts 2027</title><link rel="stylesheet" href="/night.css"><script src="/night.js"></script>
 <link rel="icon" href="/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#ffedc5;background:radial-gradient(ellipse at 50% 20%,#392718 0%,#181312 51%,#0d0b0b 100%);min-height:100svh;text-align:center;font-family:'EB Garamond',Georgia,serif;display:grid;align-content:center;padding:3vh 4vw}
@@ -48,7 +47,7 @@ body:before{z-index:3}
 .game :focus-visible{outline:2px solid #ffdfa3;outline-offset:4px}
 :fullscreen .games{display:none}
 @media(max-width:600px){.game{grid-template-columns:72px minmax(0,1fr);padding:20px 0;gap:15px}.game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game details[open] ul{margin-left:-80px}.game a{padding:12px 16px}}
-</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css">
+</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css"><link rel="stylesheet" href="/assets/midnight.css">
 <header>Hopwarts ✦ Revelion 2027</header>
 <button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
 <h1><img src="/assets/cupa.svg" alt="Cupa Caselor"></h1>
@@ -58,14 +57,14 @@ body:before{z-index:3}
 <section class="games" aria-labelledby="games-title">
 <p style="text-align:center"><a style="color:#edc783" href="/quiz/">Pașaport și hartă</a> · <a style="color:#edc783" href="/meniu/">Poțiuni</a></p><h2 id="games-title">Jocurile serii</h2>
 <div class="game">
-<img src="dobby.jpg" alt="Panoul cu Dobby și ținta rotundă">
+<img src="/clasament/dobby.jpg" alt="Panoul cu Dobby și ținta rotundă">
 <div><small>01 ✦ 3 jucători pe casă</small>
 <h3>Free Dobby · Sock Toss</h3>
 <p>Ajută-l pe Dobby să devină liber! Aruncă șosetele rulate prin cerc, de la 2 metri. Ai trei încercări.</p>
 <details><summary>Cum se acordă punctele</summary><ul><li>10 puncte pentru fiecare șosetă trecută prin cerc.</li><li>Încă 20 de puncte dacă nimerești toate cele trei aruncări.</li><li>Maximum 150 de puncte pentru fiecare casă.</li></ul></details></div>
 </div>
 <div class="game">
-<img src="voldemort.jpg" alt="Panoul cu portretul lui Voldemort">
+<img src="/clasament/voldemort.jpg" alt="Panoul cu portretul lui Voldemort">
 <div><small>02 ✦ 3 jucători pe casă</small>
 <h3>Pin the Nose on Voldemort</h3>
 <p>Cu ochii acoperiți, încearcă să fixezi nasul la locul lui. Colegii te pot ghida doar prin voce. Fiecare jucător are o încercare.</p>
@@ -75,7 +74,7 @@ body:before{z-index:3}
 <img src="/assets/icon-512.png" alt="Blazonul Hopwarts">
 <div><small>03 ✦ Toți invitații</small>
 <h3>Quizul Caselor</h3>
-<p>Deschide pașaportul, alege-ți porecla și așteaptă startul. Ai 15 întrebări contra cronometru.</p>
+<p>Deschide pașaportul și așteaptă prima întrebare. Ai 15 întrebări contra cronometru.</p>
 <details><summary>Cum se acordă punctele</summary><ul><li>Primul răspuns este definitiv. După expirarea timpului apare soluția.</li><li>Casa primește până la 150 de puncte, în funcție de procentul răspunsurilor corecte ale tuturor jucătorilor înscriși în echipă. Întrebările fără răspuns valorează zero.</li></ul></details>
 <a href="/quiz/">Intră în quiz</a></div>
 </div>
@@ -95,15 +94,15 @@ body:before{z-index:3}
 <a href="/vraji/">Încearcă o vrajă</a></div></div>
 <div class="game">
 <svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M27 8h24v30L27 56Q9 63 8 45Q8 40 14 36L27 27ZM27 16h24M16 35Q27 39 27 56M51 27Q37 27 39 47"/></svg>
-<div><small>08 ✦ 45 de secunde</small><h3>Dobby’s Laundry · Rufe fermecate</h3><p>Cu mănuși de cuptor pe mâini, caută perechile de șosete din coș. Atenție la șosetele fără pereche strecurate de gazdă!</p>
+<div><small>07 ✦ 45 de secunde</small><h3>Dobby’s Laundry · Rufe fermecate</h3><p>Cu mănuși de cuptor pe mâini, caută perechile de șosete din coș. Atenție la șosetele fără pereche strecurate de gazdă!</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Pregătiți 15 perechi și câteva șosete desperecheate. Amestecați același coș înaintea fiecărei case.</li><li>10 puncte pentru fiecare pereche corectă pusă deoparte. Maximum 150.</li></ul></details></div></div>
 <div class="game">
 <svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 7h52v50H6ZM6 16h5v9H6m0 15h5v9H6M49 32a17 17 0 1 1-34 0 17 17 0 1 1 34 0M32 16v11m0 10v11M16 32h11m10 0h11M37 32a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>
-<div><small>09 ✦ Seif digital · 120 de secunde</small><h3>Gringotts · Jaful secolului</h3><p>Cinci indicii și trei cifre distincte. Deschideți pașaportul înainte de start, apoi deschideți seiful. Discutați în echipă și trimiteți codul.</p>
+<div><small>08 ✦ Seif digital · 120 de secunde</small><h3>Gringotts · Jaful secolului</h3><p>Cinci indicii și trei cifre distincte. Deschideți pașaportul înainte de start, apoi deschideți seiful. Discutați în echipă și trimiteți codul.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Toate casele primesc aceleași indicii. După o încercare greșită, întreaga casă așteaptă 5 secunde.</li><li>Prima casă care descifrează codul câștigă 150 de puncte. La expirarea timpului, seiful își dezvăluie secretul.</li></ul></details><a href="/gringotts/">Intră în seif</a></div></div>
 <div class="game">
 <svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 10Q32 21 56 10Q57 50 32 57Q7 49 8 10ZM16 23l10 4q-9 5-10-4ZM48 23l-10 4q9 5 10-4ZM21 45q11-15 22 0Q32 39 21 45Z"/></svg>
-<div><small>12 ✦ Mimă · 60 de secunde</small><h3>Boggart · Frica cea mai mare</h3><p>Un jucător citește în secret o frică pe telefon și o mimează fără cuvinte. Colegii ghicesc situația. Doar mimul privește ecranul!</p>
+<div><small>09 ✦ Mimă · 60 de secunde</small><h3>Boggart · Frica cea mai mare</h3><p>Un jucător citește în secret o frică pe telefon și o mimează fără cuvinte. Colegii ghicesc situația. Doar mimul privește ecranul!</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Folosiți același telefon pentru toate casele. Porniți cronometrul și treceți la următoarea frică după fiecare răspuns corect.</li><li>30 de puncte pentru fiecare frică ghicită, maximum 5 pe rundă. Puteți sări peste un bilet fără puncte.</li></ul></details><a href="/boggart/">Extrage bilete</a></div></div>
 </section>
 <footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
@@ -124,6 +123,17 @@ for(const [idx,item] of list.entries()){
  const tag=document.createElement('span');tag.className='statusTag';item.querySelector('small').append(tag)
 }
 
+function openRules(){
+ const match=/^#proba-([0-9]+)$/.exec(location.hash)
+ if(!match)return
+ const item=document.getElementById(match[0].slice(1))
+ if(!item)return
+ const rules=item.querySelector('details')
+ if(rules)rules.open=true
+ item.scrollIntoView({block:'start'})
+}
+window.addEventListener('hashchange',openRules)
+window.addEventListener('load',openRules)
 function draw(data){
  const s=data.scores;
  if(!Array.isArray(s)||s.length!==4||!s.every(Number.isSafeInteger))throw Error();
@@ -153,6 +163,7 @@ function draw(data){
  const rank=1+s.filter(n=>n>s[i]).length;
  return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
  }).join('')
+ if(!previous&&location.hash.startsWith('#proba-'))requestAnimationFrame(openRules)
  if(previous){
   for(const node of main.children){
    const k=+node.dataset.house,diff=s[k]-previous[k]

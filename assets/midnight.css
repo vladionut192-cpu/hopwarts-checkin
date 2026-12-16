@@ -1,0 +1,23 @@
+:root{--ink:#0b1220;--gold:#eac48a;--paper:#fff1d2;--house:#334a68;--line:#cfa66761;--book:Caslon,Georgia,serif}
+body[data-house="0"]{--house:#8f2f37}
+body[data-house="1"]{--house:#19614f}
+body[data-house="2"]{--house:#34589b}
+body[data-house="3"]{--house:#95631b}
+html body{
+ color:var(--paper);background-color:var(--ink);
+ background-image:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--house) 64%,transparent),transparent 560px),radial-gradient(1px 1px at 23px 42px,#efd59588,transparent),radial-gradient(1.6px 1.6px at 87px 26px,#f9df9477,transparent),radial-gradient(1px 1px at 75px 90px,#c3dfffa6,transparent);
+ background-size:auto,113px 137px,189px 223px,149px 157px;background-repeat:no-repeat,repeat,repeat,repeat
+}
+body h1,body h2,body h3{font-family:var(--book);font-weight:400;text-wrap:balance}
+body header{color:var(--gold);font:600 11px/1.5 system-ui;letter-spacing:.18em;text-transform:uppercase}
+body a{color:#ffda93;text-underline-offset:4px}
+body button,body a,body summary{touch-action:manipulation}
+body :is(button,input,select,textarea):focus-visible,body a:focus-visible,body summary:focus-visible{outline:3px solid #ffdc8c;outline-offset:3px}
+body :is(input,textarea,select){max-width:100%}
+body .skyline{position:relative;width:min(100%,550px);margin:auto}
+.skyline:before{content:'';display:block;background:url('/assets/castel.svg') center/contain no-repeat;aspect-ratio:480/185;mask-image:linear-gradient(to right,transparent,#000 17% 83%,transparent);margin-bottom:-11%;pointer-events:none}
+.skyline img{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .skyline:after{content:'✦';position:absolute;top:21%;left:29%;font:15px Georgia;color:#ffe0a2;text-shadow:0 0 8px #fc6;animation:twinkle 3s ease-in-out infinite alternate;pointer-events:none}
+ @keyframes twinkle{from{opacity:.25;transform:scale(.6)}to{opacity:1;transform:scale(1.1)}}
+}

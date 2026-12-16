@@ -4,6 +4,7 @@ function director(s){
  const key=JSON.stringify([e,s.codes,s.assigned,s.scores,s.eligible])
  if(panelKey===key)return
  panelKey=key
+ const draft=['step','team','delta'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
  const box=$('#director'),keep=[...box.querySelectorAll('details[open]')].map(n=>n.id)
  const btn=(action,text)=>'<button data-command="'+action+'">'+text+'</button>'
  const path=night.routes[game]
@@ -22,16 +23,23 @@ function director(s){
    }
    actions+=btn(phase==='games'?'pause':'resume',phase==='games'?'Pauză':'Reia competiția')+'<br><a href="/palaria/">Repartizează un întârziat</a><br>'
    if(!e.midnight)actions+=btn('midnight','Numărătoare de Anul Nou')
-   actions+=btn('final','Închide Cupa și decernează premiile')
+   actions+='<details id="awards"><summary>Premiere și închiderea Cupei</summary><p>După premiere, punctajul rămâne definitiv.</p>'+btn('final','Blochează scorurile și începe premierea')+'</details>'
   }
  }
- const scores=night.houses.map((h,k)=>'<b>'+h+' · '+s.scores[k]+'</b>').join('')
+ const scores=night.houses.map((h,k)=>'<b><i></i>'+h+' <strong>'+s.scores[k]+'</strong></b>').join('')
  const ledger=s.ledger.slice().reverse().map(v=>'<p>'+(v.step?night.names[v.step]:'Corecție')+' · '+(v.auto?'Validare':'Manual')+'<br>'+v.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')+'</p>').join('')
  const test=night.demo?'<a target="_blank" rel="noopener" href="/quiz/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția')+btn('exit','Revino la seara reală'):btn('demo','Intră în repetiție')
- box.innerHTML='<h1>Panoul Directorului</h1><a id="tv" target="_blank" rel="opener" href="/palaria/#proiectie">Deschide televizorul ↗</a><p>'+s.count+' / '+s.codes.length+' profiluri conectate · '+s.assigned+' repartizate</p><div class="panel"><small>'+night.phases[phase]+'</small>'+(live?'<h2>'+night.names[game]+'</h2>':'<br>')+actions+'</div><div class="scores">'+scores+'</div>'+
+ box.innerHTML='<h1>Panoul Directorului</h1><a id="tv" target="_blank" rel="opener" href="/palaria/#proiectie">Deschide televizorul ↗</a><div class="roll"><span><strong>'+s.count+' / '+s.codes.length+'</strong> conectați</span><span><strong>'+s.assigned+'</strong> repartizați</span></div><div class="panel"><small>'+night.phases[phase]+'</small>'+(live?'<h2>'+night.names[game]+'</h2>':'<br>')+actions+'</div><div class="scores">'+scores+'</div>'+
  (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful și vrăjile se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
  '<details id="history"><summary>Ultimele scoruri</summary>'+ledger+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
- (!night.demo?'<a href="/capsula/">Expeditorul capsulei</a> · <a href="/card/organizator/">Portrete aprobate</a>':'')+'<div class="panel">'+test+'</div>'
+ (!night.demo?'<a href="/capsula/">Expeditorul capsulei</a> · <a href="/card/organizator/">Portrete aprobate</a>':'')+'<div class="panel practice">'+test+'</div>'
+ for(const [id,value,focused] of draft){
+  const field=$('#'+id)
+  if(!field||value==null)continue
+  if(field.options&&![...field.options].some(o=>o.value===value))continue
+  field.value=value
+  if(focused)field.focus({preventScroll:true})
+ }
  for(const id of keep)if($('#'+id))$('#'+id).open=true
  box.onclick=async ev=>{
   const action=ev.target.dataset.command
@@ -62,17 +70,20 @@ function director(s){
  }
 }
 function nightView(s){
+ if(s.house&&!admin)document.body.dataset.house=H.indexOf(s.house)
+ else delete document.body.dataset.house
  const e=s.event,waiting=!admin&&!s.house,quiz=e.current===4&&!waiting
  const blocked=waiting||!!admin&&!quiz
  $('#director').hidden=!admin
  if(admin)director(s)
  $('#waiting').hidden=!waiting
  $('#app').hidden=blocked
- $('#dock').hidden=!!admin||waiting||s.stage==='wait'||s.stage==='open'
- if($('#dock').hidden)$('#more').hidden=true
+ $('#dock').hidden=!!admin||waiting||!['lobby','done'].includes(s.stage)
+ if($('#dock').hidden)menu(false)
  if(waiting){
-  if(!$('#waiting iframe'))$('#waiting').innerHTML='<p></p><iframe title="Cupa și probele" src="/clasament/?asteptare"></iframe>'
-  $('#waiting p').textContent='Salut, '+s.label+'! '+(e.phase==='hat'?'Urmărește Pălăria pe televizor.':e.phase==='arrival'?'Așteaptă ceremonia Pălăriei.':'Cere gazdei repartizarea.')
+  if(!$('#waiting iframe'))$('#waiting').innerHTML='<p role="status"></p><iframe title="Cupa și probele" src="/clasament/?asteptare"></iframe>'
+  const note='Bun venit, '+s.label+'! '+(e.phase==='hat'?'Privește Pălăria pe televizor. Casa ta va apărea aici.':e.phase==='arrival'?'După ceremonie, casa ta va apărea aici.':'Cere gazdei să te repartizeze.')
+  if($('#waiting p').textContent!==note)$('#waiting p').textContent=note
  }else if($('#waiting iframe'))$('#waiting').replaceChildren()
  if(blocked){
   window.eveningHide();window.portraitEditor?.hide()
@@ -96,7 +107,7 @@ function nightView(s){
    noticeKey=key
    const dest=night.routes[e.current]
    if(night.games.includes(e.current)&&!document.hidden)window.scrollTo(0,0)
-   $('#alert').innerHTML=enabled&&!night.demo&&!night.games.includes(e.current)&&e.phase!=='final'?'<a href="/capsula/">Scrie-ți pentru 2027 →</a>':e.phase==='pause'?'Pauză · revenim în curând':e.phase==='final'?'<a href="/clasament/">Vezi clasamentul final →</a>':night.games.includes(e.current)?'<small>Acum în sală</small><br>'+night.names[e.current]+(dest&&e.current!==4?'<a class="entry" href="'+dest+'">Participă →</a>':e.current===4?' · întrebările apar aici':'<a href="/clasament/#games-title">Regulament →</a>'):''
+   $('#alert').innerHTML=enabled&&!night.demo&&!night.games.includes(e.current)&&!['pause','final'].includes(e.phase)?'<a href="/capsula/">Scrie-ți pentru 2027 →</a>':e.phase==='pause'?'Pauză · revenim în curând':e.phase==='final'?'<a href="/clasament/">Vezi clasamentul final →</a>':night.games.includes(e.current)?'<small>Acum în sală</small><br>'+night.names[e.current]+(dest&&e.current!==4?'<a class="entry" href="'+dest+'">Participă →</a>':e.current===4?' · întrebările apar aici':'<a href="/clasament/#proba-'+e.current+'">Regulament →</a>'):''
   }
   night.update(e,s.now,s.scores)
  }

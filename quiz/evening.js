@@ -57,10 +57,14 @@ window.evening=(()=>{
  <p>Fără semnătură, numele e ascuns destinatarului. Nu trimite date sensibile.</p>
  <button class="gold" id="sendOwl">Trimite bufnița</button><p role="status" id="postMsg"></p></div>
  <button id="refreshBox">Verifică poșta</button><div id="inbox"></div></div>
- <nav><a href="/meniu/">Poțiuni</a> · <a href="/clasament/#games-title">Jocuri</a></nav>`
+`
  function warn(e){by('eventMsg').textContent=e.message}
  function switchTo(name){
   tab=name
+  for(const button of document.querySelectorAll('#dock [data-page]')){
+   if(button.dataset.page===name)button.setAttribute('aria-current','page')
+   else button.removeAttribute('aria-current')
+  }
   for(const btn of root.querySelectorAll('[data-tab]')){
    btn.setAttribute('aria-selected',String(name===btn.dataset.tab))
    by(btn.dataset.tab+'Pane').hidden=name!==btn.dataset.tab
@@ -88,7 +92,7 @@ window.evening=(()=>{
 
   by('moment').hidden=true
   by('route').innerHTML=[0,1,2,3,4,5,6,12,7,8,9,10,11].map((i,position)=>{
-   const [name,desc,link]=route[i]
+   const [name,desc,dest]=route[i],link=dest==='/clasament/'?dest+'#proba-'+i:dest
    const open=v.opened.includes(i),live=v.current===i&&i!==0
    return '<article class="'+(live?'active':'')+'"><i>'+String(position+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':v.done?.includes(i)?'Finalizat':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&live?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
   }).join('')
@@ -109,6 +113,10 @@ window.evening=(()=>{
    if(!map||map.rev!==v.rev)renderMap(v)
    map=v
    by('eventMsg').textContent=''
+   const post=document.querySelector('#dock [data-page=post]')
+   if(v.unread)post.dataset.unread=v.unread
+   else delete post.dataset.unread
+   post.setAttribute('aria-label',v.unread?'Poștă · mesaje necitite '+v.unread:'Poștă')
    root.querySelector('[data-tab=post]').textContent='Owl Post'+(v.unread?' ('+v.unread+')':'')
    if(tab==='post'&&v.unread)await inbox()
   }catch(e){warn(e)}finally{loading=false}
