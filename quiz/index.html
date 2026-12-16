@@ -19,7 +19,7 @@ if(location.hash)history.replaceState(null,"",location.pathname);
 let admin=params.get("gazda")||sessionStorage.hostKey||'',token=admin?'':localStorage.playerKey||'',last='',state,offset=0,busy=false,listing=false,waiting=false;
 if(admin){sessionStorage.hostKey=admin;history.replaceState(null,'',location.pathname)}
 async function api(op,data={}){
- const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,room,...data}),signal:AbortSignal.timeout(5000)});let j=await r.json();if(j.gate)throw Error("Codul sălii nu este valid.");if(j.error)throw Error(j.error);return j
+ const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,room,...data}),signal:AbortSignal.timeout(15000)});let j=await r.json();if(j.gate)throw Error("Codul sălii nu este valid.");if(j.error)throw Error(j.error);return j
 }
 function gate(){
  listing=true;app.innerHTML='<img class="crest" src="/assets/icon-512.png"><h1>Quizul Caselor</h1><p>Scanează codul QR de la Hops Gallery sau introdu codul afișat de organizator.</p><form id="enter"><label for="room"><small>Codul sălii</small></label><input id="room" required minlength="8" maxlength="8" placeholder="8 caractere" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:4px;text-transform:uppercase"><button class="go">Intră în sală</button></form>';
@@ -41,7 +41,7 @@ async function act(op,data){if(busy)return;busy=true;try{await api(op,data);last
 function start(){if(state.i===-1&&!confirm('Închizi înscrierile și începi cu '+state.count+' jucători?'))return;act('start',{i:state.i,sec:Number($('#sec').value)})}
 function resetGame(){if(confirm('Ștergi punctajele quizului și redeschizi toate profilurile?'))act('reset',{round:state.id})}
 function release(id){if(confirm('Deblochezi profilul pentru un alt telefon?'))act('release',{id})}
-function answer(a){if(busy||state.chosen!==undefined)return;document.querySelectorAll('.ans').forEach(n=>n.disabled=true);act('answer',{i:state.i,a});last=''}
+function answer(a){if(busy||state.chosen!==undefined)return;msg.textContent='Se trimite răspunsul…';document.querySelectorAll('.ans').forEach(n=>n.disabled=true);act('answer',{i:state.i,a});last=''}
 function draw(s){
  state=s;const done=s.stage==='done',end=s.i+1===s.total,identity=admin?'Organizator':esc(s.label)+' · '+s.house;
  const key=[s.id,s.stage,s.i,s.chosen,s.stage==='lobby'?s.count:'',s.stage==='lobby'&&admin?JSON.stringify(s.codes):''].join('/');
@@ -50,7 +50,7 @@ function draw(s){
  last=key;let html='<small>'+identity+'</small>';
  if(s.stage==='lobby'){
  html+='<h1>Quizul Caselor</h1><p>'+s.count+(s.count===1?' participant înscris':' participanți înscriși')+'</p>';
- if(admin){html+='<img class="qr" src="data:image/png;base64,'+s.qr+'" alt="QR"><p>Codul sălii · <b>'+esc(s.room)+'</b></p>'+s.counts.map((v,i)=>'<div class="row">'+badge(i)+H[i]+'<strong>'+v+'</strong></div>').join('')+controls(s)+'<details '+(opened?'open':'')+'><summary>Profiluri · '+s.codes.length+'</summary>'+s.codes.map(([id,h,n,on])=>'<div class="row">'+badge(h)+esc(n)+(on?'<button onclick="release('+id+')">Deblochează</button>':'')+'</div>').join('')+'</details>'+resetBtn()}
+ if(admin){html+='<img class="qr" src="data:image/png;base64,'+s.qr+'" alt="QR"><p>Codul sălii · <b>'+esc(s.room)+'</b></p>'+s.counts.map((v,i)=>'<div class="row">'+badge(i)+H[i]+'<strong>'+v+'</strong></div>').join('')+controls(s)+'<details '+(opened?'open':'')+'><summary>Profiluri · '+s.codes.length+'</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?'<button onclick="release('+id+')">Deblochează</button>':'')+'</div>').join('')+'</details>'+resetBtn()}
  else html+='<img class="crest" src="/assets/icon-512.png"><h2>Ești în joc!</h2><p>Ține ecranul deschis. Prima întrebare apare automat când organizatorul dă startul.</p><p>'+s.total+' întrebări · Un singur răspuns la fiecare</p>'
  }else{
  html+='<p>Întrebarea '+(s.i+1)+' din '+s.total+'</p>';
