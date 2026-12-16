@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:wght@400;600&display=swap');
+*{box-sizing:border-box}
+body{margin:0;color:#ffedcb;background:radial-gradient(ellipse at 50% 25%,#412817,transparent 58%),#100c0b;background-attachment:fixed;text-align:center;font:21px/1.3 "EB Garamond",Georgia,serif;min-height:100svh}
+body:before{content:"";position:fixed;inset:10px;border:1px solid #b98c5355;outline:1px solid #b98c5322;outline-offset:4px;pointer-events:none}
+main{width:min(94%,680px);margin:auto;padding:36px 12px}
+header,small,button,h1,h2,nav{font-family:Cinzel,Georgia,serif}
+header,small,nav{font-size:14px;letter-spacing:.11em;color:#e3ba78}
+h1,h2{font-size:clamp(28px,6vw,48px);margin:14px auto;line-height:1.16}
+h2{font-size:clamp(23px,5vw,36px)}
+p{margin:12px auto}
+a{color:#ebc484}
+nav{margin:24px auto}
+button,input,select{margin:5px;border:1px solid #bb9459;border-radius:5px;padding:12px;color:#ffebc5;background:#21150f;font:inherit;max-width:95%}
+button{font:700 15px Cinzel,Georgia;cursor:pointer}
+button.primary{color:#281705;background:linear-gradient(125deg,#ffe2a3,#d19a4f)}
+button:hover{border-color:white}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+#msg{color:#ffc795}
+.panel{padding:18px 8px;border-block:1px solid #bf905955;margin:20px auto;background:#0d08064a}
+time{font:600 36px Georgia;color:#ffcd7d;font-variant-numeric:tabular-nums}
