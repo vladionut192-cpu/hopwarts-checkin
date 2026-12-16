@@ -1,0 +1,23 @@
+;(()=>{
+ const page=location.pathname.split('/')[1]
+ const step={gringotts:8,vraji:12,boggart:9}[page]
+ document.documentElement.classList.add('checking')
+ let checking=false
+ async function guard(){
+  if(checking)return
+  checking=true
+  try{
+   const v=await night.ask('state',{admin:sessionStorage.hostKey||'',token:night.player()})
+   const e=v.event
+   const host=!!v.codes
+   if((!host&&!v.house)||(step&&e.current!==step)||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo))){
+    location.replace('/quiz/');return
+   }
+   document.documentElement.classList.remove('checking')
+   if(!host)night.update(e,v.now,v.scores)
+  }catch{location.replace('/quiz/')}
+  finally{checking=false}
+ }
+ guard()
+ setInterval(()=>{if(!document.hidden)guard()},4000)
+})()

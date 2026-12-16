@@ -54,10 +54,10 @@ window.evening=(()=>{
  <label>Trimite către<select id="recipient" aria-label="Destinatar"></select></label>
  <textarea id="letter" rows="3" maxlength="240" placeholder="O urare sau un gând bun…" aria-label="Mesaj"></textarea>
  <label><input id="postSigned" type="checkbox" checked> Semnează cu numele meu</label>
- <p>Fără semnătură, numele e ascuns destinatarului. Mesajele se șterg la resetarea quizului. Nu trimite date sensibile.</p>
+ <p>Fără semnătură, numele e ascuns destinatarului. Nu trimite date sensibile.</p>
  <button class="gold" id="sendOwl">Trimite bufnița</button><p role="status" id="postMsg"></p></div>
  <button id="refreshBox">Verifică poșta</button><div id="inbox"></div></div>
- <nav><a href="/meniu/">Poțiuni</a> · <a href="/clasament/#games-title">Jocuri</a> · <a href="/capsula/">Capsula timpului</a></nav>`
+ <nav><a href="/meniu/">Poțiuni</a> · <a href="/clasament/#games-title">Jocuri</a></nav>`
  function warn(e){by('eventMsg').textContent=e.message}
  function switchTo(name){
   tab=name
@@ -85,12 +85,12 @@ window.evening=(()=>{
  }
  by('complete').onclick=()=>{by('mission').classList.add('stamped');localStorage[stampKey+'done']='1';task()}
  function renderMap(v){
-  const [title,hint,url]=route[v.current]
-  by('moment').innerHTML='<small>Acum la Hopwarts</small><b>'+title+'</b>'+hint+(url?'<a href="'+url+'">'+(url==='/clasament/'?'Vezi regulile':'Deschide')+' →</a>':'')
+
+  by('moment').hidden=true
   by('route').innerHTML=[0,1,2,3,4,5,6,12,7,8,9,10,11].map((i,position)=>{
    const [name,desc,link]=route[i]
-   const open=v.opened.includes(i),live=v.current===i
-   return '<article class="'+(live?'active':'')+'"><i>'+String(position+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&open?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
+   const open=v.opened.includes(i),live=v.current===i&&i!==0
+   return '<article class="'+(live?'active':'')+'"><i>'+String(position+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':v.done?.includes(i)?'Finalizat':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&live?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
   }).join('')
  }
  async function sync(){
@@ -164,9 +164,9 @@ window.evening=(()=>{
   const key=s.id+'-'+(admin?'host':s.label)
   if(key!==resetKey){
    by('mission').classList.remove('stamped');resetKey=key;tab=admin?'map':'pass';map=null
-   stampKey='party-'+s.id+'-'+(localStorage.cardNumber||s.label)
+   stampKey='party-'+s.id+'-'+(storePlayer.cardNumber||s.label)
    lastSeen=Number(localStorage[stampKey+'read']||0)
-   missionIndex=Number(localStorage[stampKey]??((Number(localStorage.cardNumber)||1)*17%missions.length))
+   missionIndex=Number(localStorage[stampKey]??((Number(storePlayer.cardNumber)||1)*17%missions.length))
    by('letter').value='';by('inbox').replaceChildren();by('postMsg').textContent=''
   }
   const wasHidden=root.hidden

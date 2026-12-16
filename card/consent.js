@@ -1,5 +1,6 @@
 (()=>{
  const $=id=>document.getElementById(id)
+ if(window.night?.demo)return
  const quiz=!!$('app'),version='hopwarts-group-2027-v1'
  const area=document.createElement('section')
  area.id='sharing'

@@ -1,11 +1,11 @@
 const $=id=>document.getElementById(id),pad=$('pad'),ctx=pad.getContext('2d')
 const H=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint']
-const admin=sessionStorage.hostKey||'',token=admin?'':localStorage.playerKey||''
+const admin=sessionStorage.hostKey||'',token=admin?'':night.player()||''
 let offset=0,data=null,rune=0,mode='practice',signature='',path=[],guide,ptr=null,particles=[],practicePoints=0,mark=0,waiting=false,fetching=false,lastRequest=0
 const starfield=Array.from({length:105},()=>[Math.random()*100,Math.random()*100,Math.random()*.23+.04])
 const now=()=>Date.now()+offset
 async function ask(op,fields={}){
- const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,...fields}),signal:AbortSignal.timeout(10000)})
+ const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,demo:night.demo,...fields}),signal:AbortSignal.timeout(10000)})
  const v=await r.json()
 
  if(v.error)throw Error(v.error)

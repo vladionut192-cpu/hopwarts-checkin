@@ -2,7 +2,7 @@
 <html lang="ro">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cupa Caselor · Hopwarts 2027</title>
+<title>Cupa Caselor · Hopwarts 2027</title><link rel="stylesheet" href="/night.css"><script src="/night.js"></script>
 <link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +99,7 @@ body:before{z-index:3}
 <details><summary>Reguli și punctaj</summary><ul><li>Pregătiți 15 perechi și câteva șosete desperecheate. Amestecați același coș înaintea fiecărei case.</li><li>10 puncte pentru fiecare pereche corectă pusă deoparte. Maximum 150.</li></ul></details></div></div>
 <div class="game">
 <svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 7h52v50H6ZM6 16h5v9H6m0 15h5v9H6M49 32a17 17 0 1 1-34 0 17 17 0 1 1 34 0M32 16v11m0 10v11M16 32h11m10 0h11M37 32a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>
-<div><small>09 ✦ Seif digital · 120 de secunde</small><h3>Gringotts · Jaful secolului</h3><p>Cinci indicii și trei cifre distincte. Alegeți-vă profilul în quiz înainte de start, apoi deschideți seiful. Discutați în echipă și trimiteți codul.</p>
+<div><small>09 ✦ Seif digital · 120 de secunde</small><h3>Gringotts · Jaful secolului</h3><p>Cinci indicii și trei cifre distincte. Deschideți pașaportul înainte de start, apoi deschideți seiful. Discutați în echipă și trimiteți codul.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Toate casele primesc aceleași indicii. După o încercare greșită, întreaga casă așteaptă 5 secunde.</li><li>Prima casă care descifrează codul câștigă 150 de puncte. La expirarea timpului, seiful își dezvăluie secretul.</li></ul></details><a href="/gringotts/">Intră în seif</a></div></div>
 <div class="game">
 <svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 10Q32 21 56 10Q57 50 32 57Q7 49 8 10ZM16 23l10 4q-9 5-10-4ZM48 23l-10 4q9 5 10-4ZM21 45q11-15 22 0Q32 39 21 45Z"/></svg>
@@ -107,26 +107,65 @@ body:before{z-index:3}
 <details><summary>Reguli și punctaj</summary><ul><li>Folosiți același telefon pentru toate casele. Porniți cronometrul și treceți la următoarea frică după fiecare răspuns corect.</li><li>30 de puncte pentru fiecare frică ghicită, maximum 5 pe rundă. Puteți sări peste un bilet fără puncte.</li></ul></details><a href="/boggart/">Extrage bilete</a></div></div>
 </section>
 <footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
-<script src="/vraji/scor.js"></script><script>
+<script src="/vraji/scor.js?v=6"></script><script>
 const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'], colors=['#85222b','#15523e','#203f69','#9b640e'];
 const main=document.querySelector('main'),note=document.querySelector('#time');
-let last='';
+let last='',previous
+const boardMode=new URLSearchParams(location.search)
+const preview=boardMode.has('asteptare'),tvMode=boardMode.has('tv')
+const list=document.querySelectorAll('.game')
+document.querySelector('.games>p').hidden=true
+document.querySelector('.games').hidden=tvMode
+if(preview||tvMode)document.querySelector('body>button').hidden=true
+if(tvMode)document.querySelector('footer').hidden=true
+for(const [idx,item] of list.entries()){
+ item.id='proba-'+night.games[idx]
+ item.querySelectorAll('a').forEach(a=>a.hidden=true)
+ const tag=document.createElement('span');tag.className='statusTag';item.querySelector('small').append(tag)
+}
+
 function draw(data){
  const s=data.scores;
  if(!Array.isArray(s)||s.length!==4||!s.every(Number.isSafeInteger))throw Error();
- const key=JSON.stringify(data);
+ const key=JSON.stringify([s,data.phase,data.current,data.done,data.midnight,data.finalAt])
+ if(!tvMode)night.update(data,data.now,s)
+ if(!preview&&!tvMode){
+  const nav=document.querySelector('.games>p')
+  nav.hidden=false
+  nav.querySelector('a:last-child').hidden=['arrival','closed'].includes(data.phase)
+ }
+ for(const [idx,item] of list.entries()){
+  const step=night.games[idx],on=data.current===step
+  item.querySelector('.statusTag').textContent=' · '+night.status(data,step)
+  item.classList.toggle('now',on)
+  item.querySelectorAll('a').forEach(a=>a.hidden=!on||preview)
+ }
+
  note.textContent=data.updated?'Actualizat la '+new Date(data.updated).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'31 decembrie 2026';
- if(data.offline)note.textContent+=' · Vrăji în curs de sincronizare';else if(data.bonus?.some(Boolean))note.textContent+=' · Vrăji incluse';
+
  if(last===key)return;
  last=key;
  const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=!data.updated&&s.every(x=>!x);
  document.getElementById('state').textContent=start?'Cele patru case așteaptă prima probă':winners.length===4?'Egalitate între cele patru case':winners.length>1?'La egalitate pe primul loc · '+winners.join(' · '):winners[0]+' conduce competiția';
+ if(!['arrival','closed','final'].includes(data.phase))document.getElementById('state').textContent=night.label(data)
+ if(data.phase==='final')document.getElementById('state').textContent='Rezultat final · '+winners.join(' · ')
  main.innerHTML=[0,1,2,3].sort((a,b)=>s[b]-s[a]).map(i=>{
  const rank=1+s.filter(n=>n>s[i]).length;
  return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
  }).join('')
+ if(previous){
+  for(const node of main.children){
+   const k=+node.dataset.house,diff=s[k]-previous[k]
+   if(diff){
+    const tag=document.createElement('b');tag.className='gain';tag.textContent=(diff>0?'+':'')+diff
+    node.append(tag);setTimeout(()=>tag.remove(),3200)
+   }
+  }
+ }
+ previous=s
+
 }
-async function refresh(){try{draw(await cupaScores())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,15000)}}
+async function refresh(){try{draw(await cupaScores())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,preview?6000:2500)}}
 refresh()
 </script>
 </html>

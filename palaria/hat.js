@@ -1,4 +1,5 @@
-const projection=params.has('proiectie')
+if(params.has('proiectie'))history.replaceState(null,'','?tv')
+const projection=params.has('proiectie')||location.search==='?tv'
 if(projection)window.opener=null
 function leaveCeremony(){
  document.querySelector('main').hidden=true
@@ -46,8 +47,23 @@ function draw(v){
   document.querySelector('main').hidden=false
   document.querySelector('nav').hidden=projection
  }
- if(v.rev!==revision){
-  revision=v.rev
+ const showHat=v.event.phase==='hat'||(v.at>0&&v.now-v.at<12500)
+ if(projection){
+  document.body.classList.toggle('television',!showHat)
+  if(!$('cupTV').dataset.ready){$('cupTV').src='/clasament/?tv';$('cupTV').dataset.ready='1'}
+  $('cupTV').hidden=!!showHat||!!v.question
+  $('quizTV').hidden=!v.question
+  if(v.question){
+   const q=v.question
+   $('quizTV').innerHTML='<small>Quiz · '+(q.i+1)+' / 15</small><h1></h1><h2></h2>'
+   $('quizTV').querySelector('h1').textContent=q.text
+   $('quizTV').querySelector('h2').textContent=q.answer||''
+  }
+  night.update(v.event,v.now,v.scores)
+ }
+ const version=v.rev+'-'+v.event.rev
+ if(version!==revision){
+  revision=version
   lastHouse=lastLine=0
   stop()
   if(!projection){
@@ -55,14 +71,19 @@ function draw(v){
    $('setup').hidden=v.locked||v.total>0
    $('lock').hidden=!v.locked
    $('call').hidden=v.locked||v.n>=v.total
-   $('settings').hidden=v.locked||!v.total
+   $('settings').hidden=v.locked||!v.total||v.n>0
+   $('extra').replaceChildren()
+   const late=['games','pause'].includes(v.event.phase)&&!v.event.current
+   $('late').hidden=!late||v.ids.length===v.names.length
+   $('lock').hidden=!v.locked||late
    $('list').replaceChildren()
    $('pick').replaceChildren()
    const ids=v.names.map((_,k)=>k).sort((a,b)=>v.names[a].localeCompare(v.names[b],'ro'))
    for(const k of ids){
+    if(!v.ids.includes(k))$('extra').add(new Option(v.names[k],k))
     if(!v.total){
      const label=document.createElement('label'),box=document.createElement('input')
-     box.type='checkbox';box.value=k;box.checked=true
+     box.type='checkbox';box.value=k;box.checked=v.connected.includes(k)
      label.append(box,v.names[k]);$('list').append(label)
     }else if(v.ids.includes(k)&&!v.seen.includes(k))$('pick').add(new Option(v.names[k],k))
    }
@@ -111,4 +132,7 @@ $('plan').onclick=()=>{
  if(confirm('Pregătesc casele pentru '+ids.length+' invitați?'))act('hatPlan',{ids,rev:state.rev})
 }
 $('announce').onclick=()=>act('hatCall',{rev:state.rev,k:Number($('pick').value)})
-$('clear').onclick=()=>{if(confirm('Ștergi toate casele anunțate și refaci lista de la zero?'))act('hatClear',{rev:state.rev})}
+$('clear').onclick=()=>{if(confirm('Refaci lista invitaților?'))act('hatClear',{rev:state.rev})}
+
+$('addLate').onclick=()=>{if(confirm('Anunți casa pentru '+$('extra').selectedOptions[0].text+'?'))act('hatLate',{rev:state.rev,k:Number($('extra').value)})}
+$('absent').onclick=()=>{if(confirm('Scoți persoana din listă? O vei putea repartiza după ceremonie.'))act('hatAbsent',{rev:state.rev,k:Number($('pick').value)})}

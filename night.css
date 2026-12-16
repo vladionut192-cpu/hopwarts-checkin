@@ -1,0 +1,55 @@
+[hidden]{display:none!important}
+.rehearsal body{padding-top:40px}
+.rehearsal body:after{content:"REPETIȚIE · DATE FICTIVE";position:fixed;inset:0 0 auto;z-index:5000;background:#683359;color:white;font:700 12px system-ui;letter-spacing:2px;text-align:center;padding:6px;pointer-events:none}
+#celebrate{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#ffedc8;background:radial-gradient(ellipse,#462613,#100c0b 75%);z-index:1000;overflow:hidden;padding:15px;pointer-events:none}
+#celebrate h1{font:clamp(34px,7vw,100px)/1.1 Caslon,Georgia;margin:14px auto;animation:openNight .42s both}
+#celebrate small,#celebrate p{font:clamp(19px,3vw,56px) Caslon,Georgia;color:#ffc974}
+#celebrate i{position:absolute;top:50%;left:50%;width:5px;height:7px;opacity:0;animation:burst 2s infinite ease-out}
+@keyframes burst{15%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(330deg);opacity:0}}
+.winners{display:flex;justify-content:center;gap:6px}
+.flag{width:min(21vw,23vh);aspect-ratio:444/874;background:url('/assets/case.webp') var(--pos) center/400% 100% no-repeat}
+@keyframes openNight{from{opacity:0;transform:scale(.88)}}
+#director a,#waiting a,#alert a{color:#ffdc94;display:inline-block;padding:10px}
+#director{padding-bottom:60px}
+#director summary{min-height:44px}
+#director button{font-size:19px;width:auto;min-height:46px}
+#director .panel{border:1px solid #97704270;padding:12px;margin:12px auto;border-radius:8px;background:#100b0955}
+#director select,#director input{font:16px system-ui}
+#director .scores{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#director .scores b{font-size:20px;padding:8px;background:#ffffff0b}
+#director .row{justify-content:space-between}
+#waiting iframe{border:0;width:100%;height:100svh}
+body:has(#waiting:not([hidden])){padding:0}
+body:has(#waiting:not([hidden])) main{max-width:none}
+body:has(#waiting:not([hidden])) main>header{display:none}
+#waiting p{padding:10px;margin:0;font-size:18px}
+#alert:not(:empty){border:1px solid #c89b56;background:#341b11;padding:9px;margin:10px auto}
+#alert a{display:block}
+#dock{display:flex;align-items:center;justify-content:space-around;position:fixed;inset:auto 0 0;background:#1f1512fa;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid #b98d52;z-index:30}
+#dock a,#dock button{font:600 clamp(12px,3.4vw,16px) system-ui;color:#ffe1a3;background:none;margin:0;border:none;text-decoration:none;padding:14px 5px;width:auto}
+body:has(#dock:not([hidden])){padding-bottom:105px}
+#more a{display:block;padding:12px;color:#ffda90}
+#unveil{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;padding:24px;background:radial-gradient(ellipse,#50351f,#120d0afc);animation:openNight .42s both}
+#unveil .flag{width:min(44vw,24vh);animation:arrive .65s both}
+#unveil button{width:auto}
+#unveil h1{font-size:clamp(34px,7vw,66px)}
+#unveil p{max-width:380px}
+@media(prefers-reduced-motion:reduce){#celebrate h1,#unveil,#unveil .flag{animation:none}}
+#more{position:fixed;bottom:calc(65px + env(safe-area-inset-bottom));right:12px;z-index:31;background:#25180f;border:1px solid #b88d50;padding:12px;border-radius:8px}
+.checking body{visibility:hidden}
+.television main{width:100%;max-width:none;padding:0}
+.television main>header,.television #figure,.television #name,.television #verdict,.television #totals,.television #count{display:none}
+#cupTV{width:100%;height:100svh;border:0;display:block}
+.television .tools{position:fixed;bottom:10px;left:0;right:0}
+.game.now{background:#d9a44112;border-inline-start:2px solid #e8c378}
+.game.now .statusTag{color:#92e6a3}
+main article b.gain{top:40%;left:18%;width:64%;padding:6px;color:#ffe29e;font-size:15cqw;background:#251203eb;border:1px solid #efcd87;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.gain{animation:winPoints 3.2s both}}
+@keyframes winPoints{from{transform:translateY(25px);opacity:0}20%,80%{opacity:1;transform:none;box-shadow:0 0 30px #fad565aa}to{opacity:0;transform:translateY(-28px)}}
+
+#quizTV{height:100svh;display:grid;align-content:center;padding:6vw}
+#quizTV h2{color:#ffd27c}
+#director:not([hidden])~#app:not([hidden]){padding-bottom:50px}
+main:has(#director:not([hidden])){display:flex;flex-direction:column}
+main:has(#director:not([hidden])) #app{order:-1}
+main:has(#director:not([hidden])) #msg{order:-2}
