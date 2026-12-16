@@ -29,12 +29,57 @@ footer{color:#d2b88e;font-size:clamp(15px,1.15vw,26px);margin-top:3vh;flex-wrap:
 b{color:#daa458}
 @media(max-width:800px) and (orientation:portrait){
 body{padding:38px 6vw}main{grid-template-columns:1fr 1fr;width:100%;gap:14px 10px}h2{font-size:3.35vw;margin-top:12px}strong{font-size:10vw}figure{width:min(22vw,13vh);margin:10px auto}article{padding:11px 0 32px}button{display:none}header{font-size:11px;gap:6px;letter-spacing:.14em}footer{gap:5px;font-size:14px}h1{font-size:9vw}#state{margin-bottom:16px}}
+
+body:before{z-index:3}
+.games{width:min(100%,1040px);min-width:0;margin:clamp(36px,6vh,72px) auto 0;text-align:left}
+.games h2{display:flex;gap:18px;align-items:center;text-align:center;justify-content:center;margin:0 auto 24px;font:600 clamp(24px,3vw,40px) Cinzel,Georgia}
+.games h2:before,.games h2:after{content:"";flex:1;height:1px;background:#a77b4280}
+.game{display:grid;grid-template-columns:104px 1fr;gap:clamp(16px,3vw,36px);padding:24px clamp(4px,2vw,24px);align-items:start;border-bottom:1px solid #b68b4c55}
+.game img{border-radius:3px;mix-blend-mode:normal;box-shadow:0 6px 20px #0006;transform:rotate(-3deg)}
+.game:nth-of-type(2) img{transform:rotate(3deg)}
+.game:last-child img{transform:none;box-shadow:none;margin-top:8px}
+.game small{color:#dfb879;font:600 13px/1.5 Cinzel,Georgia;letter-spacing:.08em}
+.game h3{margin:5px 0 8px;font:600 clamp(19px,2.4vw,29px)/1.25 Cinzel,Georgia}
+.game p,.game li{margin:6px 0;color:#eadac0;font-size:clamp(18px,1.6vw,22px);line-height:1.35}
+.game summary{cursor:pointer;color:#efc480;padding:10px 0;font-size:18px}
+.game ul{margin:0;padding-left:22px}
+.game a{display:inline-block;background:#ebc47e;color:#26180d;padding:13px 22px;margin-top:10px;font:800 15px Cinzel,Georgia;text-decoration:none;border-radius:4px}
+.game a:hover{background:#ffdfa3}
+.game :focus-visible{outline:2px solid #ffdfa3;outline-offset:4px}
+:fullscreen .games{display:none}
+@media(max-width:600px){.game{grid-template-columns:72px minmax(0,1fr);padding:20px 0;gap:15px}.game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game details[open] ul{margin-left:-80px}.game a{padding:12px 16px}}
 </style>
 <header>Hopwarts ✦ Revelion 2027</header>
 <button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
 <h1>Cupa Caselor</h1>
 <p id="state" aria-live="polite">Se încarcă punctajul…</p>
 <main></main>
+
+<section class="games" aria-labelledby="games-title">
+<h2 id="games-title">Jocurile serii</h2>
+<div class="game">
+<img src="dobby.jpg" alt="Panoul cu Dobby și ținta rotundă">
+<div><small>01 ✦ 3 jucători pe casă</small>
+<h3>Free Dobby · Sock Toss</h3>
+<p>Ajută-l pe Dobby să devină liber! Aruncă șosetele rulate prin cerc, de la 2 metri. Ai trei încercări.</p>
+<details><summary>Cum se acordă punctele</summary><ul><li>10 puncte pentru fiecare șosetă trecută prin cerc.</li><li>Încă 20 de puncte dacă nimerești toate cele trei aruncări.</li><li>Maximum 150 de puncte pentru fiecare casă.</li></ul></details></div>
+</div>
+<div class="game">
+<img src="voldemort.jpg" alt="Panoul cu portretul lui Voldemort">
+<div><small>02 ✦ 3 jucători pe casă</small>
+<h3>Pin the Nose on Voldemort</h3>
+<p>Cu ochii acoperiți, încearcă să fixezi nasul la locul lui. Colegii te pot ghida doar prin voce. Fiecare jucător are o încercare.</p>
+<details><summary>Cum se acordă punctele</summary><ul><li>50 de puncte dacă ești la cel mult 2 cm de țintă.</li><li>30 de puncte pentru o distanță de peste 2 cm și până la 5 cm inclusiv.</li><li>10 puncte dacă depășești 5 cm, dar rămâi la cel mult 10 cm.</li><li>Peste 10 cm nu primești puncte. Maximum 150 de puncte pe casă.</li></ul></details></div>
+</div>
+<div class="game">
+<img src="/assets/icon-512.png" alt="Blazonul Hopwarts">
+<div><small>03 ✦ Toți invitații</small>
+<h3>Quizul Caselor</h3>
+<p>Introdu codul afișat în sală sau scanează codul QR. Alege-ți porecla de la check-in și așteaptă startul. Ai 15 întrebări contra cronometru.</p>
+<details><summary>Cum se acordă punctele</summary><ul><li>Primul răspuns este definitiv. După expirarea timpului apare soluția.</li><li>Casa primește până la 150 de puncte, în funcție de procentul răspunsurilor corecte ale tuturor jucătorilor înscriși în echipă. Întrebările fără răspuns valorează zero.</li></ul></details>
+<a href="/quiz/">Intră în quiz</a></div>
+</div>
+</section>
 <footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
 <script>
 const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'], colors=['#85222b','#15523e','#203f69','#9b640e'];
