@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cupa Caselor · Hopwarts 2027</title>
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ffedc5;background:radial-gradient(ellipse at 50% 20%,#392718 0%,#181312 51%,#0d0b0b 100%);min-height:100svh;text-align:center;font-family:'EB Garamond',Georgia,serif;display:grid;align-content:center;padding:3vh 4vw}
+body:before{content:'';position:fixed;inset:10px;pointer-events:none;border:1px solid #a87d424d;outline:1px solid #a87d4226;outline-offset:4px}
+button{color:#e8c78b;background:none;border:1px solid #917243;border-radius:50%;width:42px;height:42px;cursor:pointer;position:absolute;right:26px;top:24px;font-size:23px}
+header,footer{display:flex;align-items:center;justify-content:center;gap:14px}
+header{color:#e5bc7b;text-transform:uppercase;letter-spacing:.25em;font:600 clamp(12px,1vw,20px) Cinzel,Georgia}
+header:before,header:after{content:'';width:7vw;height:1px;background:#986d39}
+h1{font:600 clamp(42px,min(5.5vw,9vh),145px)/1.2 Cinzel,Georgia;margin:1.6vh 0 .4vh;letter-spacing:-.03em}
+#state{font-size:clamp(18px,1.65vw,38px);font-style:italic;color:#e5cbaa;margin:0 0 3vh}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;width:min(90vw,158vh);margin:auto}
+article{position:relative;isolation:isolate;padding:1.7vh 0 5vh;background:linear-gradient(110deg,#ffffff10,transparent 35%,#0002),linear-gradient(var(--c),color-mix(in srgb,var(--c),black 48%));clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);border-top:5px solid #c59c5e}
+article:before{content:'';inset:0 6px 11%;border-inline:1px solid #efcf8466;position:absolute;z-index:-1}
+.lead{border-color:#ffe8a6;box-shadow:inset 0 0 36px #ffdb7350}
+small{font:600 clamp(12px,1vw,22px) Cinzel,Georgia;letter-spacing:.16em}
+figure{margin:1.3vh auto;width:min(13vw,22vh);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#fff1bc,#d9aa58 55%,#fff3be);outline:1px solid #f3cb7c;outline-offset:3px;box-shadow:0 6px 19px #0006}
+img{width:100%;display:block;mix-blend-mode:multiply;border-radius:50%}
+h2{font:600 min(1.69vw,2.95vh) Cinzel,Georgia;margin:2vh 0 0}
+strong{font:normal min(6vw,10vh)/1.1 Georgia;display:block;font-variant-numeric:tabular-nums}
+article span{font-size:clamp(16px,1.3vw,34px);font-style:italic}
+footer{color:#d2b88e;font-size:clamp(15px,1.15vw,26px);margin-top:3vh;flex-wrap:wrap}
+b{color:#daa458}
+@media(max-width:800px) and (orientation:portrait){
+body{padding:38px 6vw}main{grid-template-columns:1fr 1fr;width:100%;gap:14px 10px}h2{font-size:3.35vw;margin-top:12px}strong{font-size:10vw}figure{width:min(22vw,13vh);margin:10px auto}article{padding:11px 0 32px}button{display:none}header{font-size:11px;gap:6px;letter-spacing:.14em}footer{gap:5px;font-size:14px}h1{font-size:9vw}#state{margin-bottom:16px}}
+</style>
+<header>Hopwarts ✦ Revelion 2027</header>
+<button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
+<h1>Cupa Caselor</h1>
+<p id="state" aria-live="polite">Se încarcă punctajul…</p>
+<main></main>
+<footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
+<script>
+const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'], colors=['#85222b','#15523e','#203f69','#9b640e'];
+const main=document.querySelector('main'),note=document.querySelector('#time');
+let last='';
+function draw(data){
+ const s=data.scores;
+ if(!Array.isArray(s)||s.length!==4||!s.every(Number.isSafeInteger))throw Error();
+ const key=JSON.stringify(data);
+ note.textContent=data.updated?'Actualizat la '+new Date(data.updated).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'31 decembrie 2026';
+ if(last===key)return;
+ last=key;
+ const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=!data.updated&&s.every(x=>!x);
+ document.getElementById('state').textContent=start?'Cele patru case așteaptă prima probă':winners.length===4?'Egalitate între cele patru case':winners.length>1?'La egalitate pe primul loc · '+winners.join(' · '):winners[0]+' conduce competiția';
+ main.innerHTML=[0,1,2,3].sort((a,b)=>s[b]-s[a]).map(i=>{
+ const rank=1+s.filter(n=>n>s[i]).length;
+ return '<article style="--c:'+colors[i]+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><figure><img alt="" src="'+'GSRH'[i]+'.png"></figure><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
+ }).join('')
+}
+async function refresh(){try{const r=await fetch('scor.json?t='+Math.floor(Date.now()/15000),{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();draw(await r.json())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,15000)}}
+refresh()
+</script>
+</html>
