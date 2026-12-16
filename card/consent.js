@@ -74,8 +74,8 @@
  new MutationObserver(sync).observe($('portrait'),{attributes:true,subtree:true,attributeFilter:['hidden']})
  $('submitCard').onclick=async()=>{
   if(sending||!$('allow').checked||$('invite').hidden||!quiz)return
-  const token=localStorage.playerKey,room=sessionStorage.quizRoom
-  if(!token||!room){say('Intră din nou în quiz.');return}
+  const token=localStorage.playerKey
+  if(!token){say('Intră din nou în quiz.');return}
   sending=true;sync();refresh();say('Se trimite cardul…')
   const number=localStorage.cardNumber||''
   try{
@@ -85,7 +85,7 @@
    const card=await blob
    if(!card)throw Error()
    save(receipt,{number,pending:true})
-   const result=await request('send',{token,room,receipt,card,consent:version})
+   const result=await request('send',{token,receipt,card,consent:version})
    if(!result.ok)throw Error()
    save(receipt,{number})
    say('Card primit! Dacă îl modifici, trimite-l din nou pentru a înlocui copia.')

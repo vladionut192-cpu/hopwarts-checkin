@@ -1,0 +1,20 @@
+body{font-family:Caslon,Georgia,serif;grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 50% 0,#452d19,transparent 58vh),#100e10}
+h1 img{display:block;width:min(62vw,39vh);margin:auto;border-radius:0;mix-blend-mode:normal}
+#state{margin:1vh 0 2vh;font-style:normal;font-size:clamp(18px,2.4vh,36px)}
+main{width:min(90vw,132vh);gap:1vw}
+main article{aspect-ratio:444/874;min-width:0;clip-path:none;padding:0;border:0;box-shadow:none;background:url('/assets/case.webp') var(--pos) center/400% 100% no-repeat;container-type:inline-size;text-shadow:0 2px 5px #000,0 0 8px #000;color:#fff4d6}
+main article:before{display:none}
+main article[data-house="3"]{color:#281404;text-shadow:0 1px 3px #ffda7e}
+main article>*{position:absolute;width:100%;left:0;line-height:1;margin:0;font-family:Caslon,Georgia,serif}
+main article small{top:54%;font-size:8cqw;letter-spacing:.04em;color:inherit}
+main article h2{top:60%;font-size:12cqw;letter-spacing:0}
+main article strong{top:67%;font-size:24cqw}
+main article span{top:80%;font-size:8cqw;font-style:normal}
+main article.lead{filter:drop-shadow(0 0 10px #ffc35877)}
+.games a{display:inline-block;padding:10px 4px}
+.games h2,.games h3{font-family:Caslon,Georgia,serif}
+@media(max-width:800px) and (orientation:portrait){main{width:min(100%,72vh);gap:6px}body{padding:24px 5vw}header{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){
+main article{animation:arrive .55s both}main article:nth-child(2){animation-delay:.08s}main article:nth-child(3){animation-delay:.16s}main article:nth-child(4){animation-delay:.24s}
+main article.lead{animation:arrive .4s both,shimmer 2s .5s alternate infinite}
+}

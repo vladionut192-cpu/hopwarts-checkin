@@ -34,7 +34,7 @@ function draw(v){
   stop()
   if(admin){
    $('host').hidden=false
-   $('screen').href='/palaria/#sala='+encodeURIComponent(v.room)
+   $('screen').href='/palaria/#public'
    $('setup').hidden=v.locked||v.total>0
    $('lock').hidden=!v.locked
    $('call').hidden=v.locked||v.n>=v.total

@@ -2,7 +2,7 @@ window.evening=(()=>{
  const by=id=>document.getElementById(id)
  const root=by('evening')
  const route=[
- ['Porțile Hopwarts','Ridică biletul și alege-ți numele.'],
+ ['Porțile Hopwarts','Pregătește-ți portretul sau descoperă harta serii.'],
  ['Pălăria magică','Află casa care te-a ales.','/palaria/'],
  ['Free Dobby','Țintește cercul cu șosetele rulate.','/clasament/'],
  ['Pin the Nose','Ascultă îndrumările casei tale.','/clasament/'],
@@ -57,7 +57,7 @@ window.evening=(()=>{
  <p>Fără semnătură, numele e ascuns destinatarului. Mesajele se șterg la resetarea quizului. Nu trimite date sensibile.</p>
  <button class="gold" id="sendOwl">Trimite bufnița</button><p role="status" id="postMsg"></p></div>
  <button id="refreshBox">Verifică poșta</button><div id="inbox"></div></div>
- <nav><a href="/meniu/">Meniul de poțiuni</a> · <a href="/capsula/">Capsula timpului</a></nav>`
+ <nav><a href="/meniu/">Poțiuni</a> · <a href="/clasament/#games-title">Jocuri</a> · <a href="/capsula/">Capsula timpului</a></nav>`
  function warn(e){by('eventMsg').textContent=e.message}
  function switchTo(name){
   tab=name
@@ -82,8 +82,8 @@ window.evening=(()=>{
  by('changeTask').onclick=()=>{missionIndex=(missionIndex+1)%missions.length;localStorage[stampKey]=missionIndex;task()}
  by('complete').onclick=()=>{localStorage[stampKey+'done']='1';task()}
  function renderMap(v){
-  by('moment').textContent='Acum · '+route[v.current][0]
-  if(v.current===12)by('moment').insertAdjacentHTML('beforeend','<br><a href="/vraji/">Intră în atelier →</a>')
+  const [title,hint,url]=route[v.current]
+  by('moment').innerHTML='<small>Acum la Hopwarts</small><b>'+title+'</b>'+hint+(url?'<a href="'+url+'">'+(url==='/clasament/'?'Vezi regulile':'Deschide')+' →</a>':'')
   by('route').innerHTML=[0,1,2,3,4,5,6,12,7,8,9,10,11].map((i,position)=>{
    const [name,desc,link]=route[i]
    const open=v.opened.includes(i),live=v.current===i

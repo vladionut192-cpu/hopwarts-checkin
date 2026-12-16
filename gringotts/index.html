@@ -3,15 +3,15 @@
 <style>.hint{display:flex;align-items:center;text-align:left;gap:20px;margin:12px auto;width:min(100%,470px);line-height:1.13}.hint b,input{font:700 26px Georgia;letter-spacing:.18em;color:#ffcf80;text-align:center}#code{width:125px}</style>
 <main><header>Hopwarts ✦ Jocul 09</header><h1>Gringotts</h1><small>Jaful secolului</small>
 <p role="status" id="msg"></p>
-<form id="gate" hidden><input id="room" placeholder="Codul sălii" required><button>Intră</button></form>
-<section id="live" hidden><p id="account"></p><a id="login" hidden href="/quiz/">Alege profilul în quiz, apoi revino aici</a>
+
+<section id="live" hidden><p id="account"></p><a id="login" hidden href="/quiz/">Alege-ți profilul, apoi revino aici</a>
 <div class="panel"><time id="clock"></time><div id="clues"></div><h2 id="result"></h2></div>
 <p>Trei cifre diferite. Prima poate fi zero. Fiecare indiciu indică exact câte cifre sunt corecte.</p>
 <form id="guess" hidden><input id="code" aria-label="Codul seifului" placeholder="000" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" required autocomplete="off"><button class="primary" id="submit">Descuie</button></form>
 <p id="feedback"></p><button hidden id="start" class="primary">Pornește jaful · 120 s</button>
 <p>5 secunde pauză pentru întreaga casă după fiecare cod greșit. Prima casă care deschide seiful primește 150 de puncte.</p></section>
-<nav><a href="/clasament/">Cupa Caselor</a> · <a href="/quiz/">Quiz</a></nav></main>
-<script src="/event.js?v=2"></script><script>
+<nav><a href="/clasament/">Cupa Caselor</a> · <a href="/quiz/">Pașaport</a></nav></main>
+<script src="/event.js?v=3"></script><script>
 const hints=['O cifră la locul ei.','O cifră la loc greșit.','Două cifre la loc greșit.','Nicio cifră corectă.','O cifră la loc greșit.']
 function tick(){
  if(!state)return

@@ -1,13 +1,13 @@
 const $=id=>document.getElementById(id),pad=$('pad'),ctx=pad.getContext('2d')
 const H=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint']
-const admin=sessionStorage.hostKey||'',token=admin?'':localStorage.playerKey||'',room=sessionStorage.quizRoom||''
+const admin=sessionStorage.hostKey||'',token=admin?'':localStorage.playerKey||''
 let offset=0,data=null,rune=0,mode='practice',signature='',path=[],guide,ptr=null,particles=[],practicePoints=0,mark=0,waiting=false,fetching=false,lastRequest=0
 const starfield=Array.from({length:105},()=>[Math.random()*100,Math.random()*100,Math.random()*.23+.04])
 const now=()=>Date.now()+offset
 async function ask(op,fields={}){
- const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,room,token,...fields}),signal:AbortSignal.timeout(10000)})
+ const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,...fields}),signal:AbortSignal.timeout(10000)})
  const v=await r.json()
- if(v.gate)throw Error('Intră din nou în quiz pentru acces la concurs.')
+
  if(v.error)throw Error(v.error)
  return v
 }
@@ -64,7 +64,7 @@ function renderPanel(v){
  }else if(mode!=='done')$('results').hidden=true
 }
 async function poll(){
- if(fetching||waiting||(!admin&&(!room||!token))||document.hidden)return
+ if(fetching||waiting||(!admin&&!token)||document.hidden)return
  fetching=true
  const t=Date.now(),request=++lastRequest
  try{

@@ -1,3 +1,4 @@
+@import url("/assets/letter.css");
 #evening[hidden],#evening [hidden],#passport[hidden]{display:none!important}
 #evening{max-width:660px;margin:12px auto}
 #evening button{width:auto;margin:4px;font-size:16px;min-height:44px}
@@ -27,3 +28,37 @@
 #stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0}
 #stamps span{border:1px solid #be9047;padding:5px 9px;border-radius:14px;font-size:15px;color:#ffda93}
 #passport h2{margin-bottom:5px;overflow-wrap:anywhere}
+
+body{font:21px/1.3 Caslon,Georgia,serif;background:radial-gradient(ellipse at 50% 0,#50321c,transparent 520px),#151012;padding:20px max(18px,5vw) 32px}
+main{max-width:580px}header{font:600 11px system-ui;letter-spacing:.26em;margin:8px auto 13px}
+.standards{width:min(80%,34vh,300px);aspect-ratio:2.03;margin:auto;background:url('/assets/case.webp') center/contain no-repeat;filter:drop-shadow(0 6px 6px #100a)}
+#app:has(#filter) h1{margin:10px auto 4px}
+.word,.script{display:block;width:min(62%,224px);margin:auto}
+.script{width:136px;transform:rotate(-4deg);margin:2px auto 19px}
+#app label[for=filter]{display:block;font-size:26px}
+#filter{background:#fff0cc;color:#34200d;cursor:text;padding:14px 18px;font:17px system-ui;position:sticky;top:10px;z-index:2;box-shadow:0 4px 14px #0006}
+#filter::placeholder{color:#745940}
+#names button{font:600 16px/1.25 system-ui;text-align:left;background:#302219;border-color:#956a3d;padding:14px 12px}
+#names button:disabled{opacity:.62;cursor:default}
+#names p{grid-column:1/-1}
+#app:has(#filter)~nav{display:none}
+#app a,nav a{color:#ffda90;text-underline-offset:4px}
+.welcome{display:flex;align-items:center;text-align:left;gap:22px;justify-content:center;overflow-wrap:anywhere}
+.welcome h1{margin:4px 0;font-size:clamp(30px,7vw,44px)}
+.welcome small,#moment small{font-size:11px}
+.pennant{width:72px;flex:none;aspect-ratio:444/874;background:url('/assets/case.webp') var(--pos) center/400% 100% no-repeat}
+#tabs{position:sticky;top:0;background:#191214;z-index:4;padding:5px;border:1px solid #a87e455e;border-radius:12px}
+#tabs button{border:none;background:transparent;font:600 clamp(14px,3.8vw,16px) system-ui}
+#tabs [aria-selected=true]{background:linear-gradient(135deg,#ffe5a7,#dba455)}
+#moment{padding:16px;border-block:1px solid #bc965966;background:linear-gradient(90deg,transparent,#70482455,transparent);margin:12px 0}
+#moment b{display:block;font-size:28px;color:#ffedc5}
+#moment a{display:block;background:#f1ce89;color:#321b0d;width:fit-content;padding:10px 24px;margin:12px auto 0;border-radius:7px;text-decoration:none}
+#mission{margin:8px auto}#mission summary{cursor:pointer;padding:9px}
+#evening nav a,main>nav a{display:inline-block;padding:10px 3px}
+#eventMsg:empty{display:none}
+#passport{background:linear-gradient(130deg,#38291e,#21181a)}
+#evening button:not([data-tab]){font-size:18px}
+@media(prefers-reduced-motion:no-preference){
+.standards,.welcome,#passPane,#postPane,#mapPane,details[open]>p{animation:arrive .4s both}
+.word{animation:shimmer 2.8s alternate infinite}
+}
