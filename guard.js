@@ -10,7 +10,8 @@
    const v=await night.ask('state',{admin:sessionStorage.hostKey||'',token:night.player()})
    const e=v.event
    const host=!!v.codes
-   if((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo))){
+   const preview=host&&page==='gringotts'&&new URLSearchParams(location.search).has('preview')
+   if(!preview&&((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo)))){
     location.replace('/quiz/');return
    }
    document.documentElement.classList.remove('checking')

@@ -1,16 +1,25 @@
 <!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gringotts · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=7"></script>
 <link rel="stylesheet" href="/event.css">
 <style>
-#safeArt{display:block;width:min(42vw,170px);margin:14px auto;filter:drop-shadow(0 6px 12px #0007)}
+
 #code{display:block;width:8em;font:32px Georgia;letter-spacing:.48em;padding-left:.85em;margin:12px auto;text-align:center;color:#ffdc95;background:#101929;font-variant-numeric:tabular-nums}
 #account,#result{color:#ffdc95}
 #feedback{min-height:1.4em}
 #guess p{font:16px/1.45 Georgia;margin:12px auto;max-width:38ch}
 #submit:disabled{opacity:.65}
 </style>
-<script src="/guard.js?v=7"></script><main><header>Hopwarts ✦ Proba 08</header>
+<script src="/guard.js?v=8"></script><main><header>Hopwarts ✦ Proba 08</header>
 <h1>Gringotts</h1><small>Jaful secolului</small>
-<img id="safeArt" src="/clasament/probe/seif.webp" alt="">
+<link rel="stylesheet" href="/gringotts/vault.css">
+<div id="vault" aria-hidden="true">
+ <canvas id="chamber"></canvas><canvas id="goldRain"></canvas>
+ <div id="prize"><strong id="reward">+0</strong><span>puncte</span></div>
+ <div id="door"><canvas id="doorFace"></canvas><canvas id="wheel"></canvas></div>
+ <div class="hinge"></div>
+</div>
+<script src="/gringotts/vault.js"></script>
+<div hidden id="preview"><p>Previzualizare · Scorurile rămân neschimbate</p>
+<button type="button" class="primary" id="demoVault">Deschide seiful</button></div>
 <p role="status" id="msg"></p>
 <section id="live" hidden><small id="account"></small>
 <div id="result" role="status"></div>
@@ -30,10 +39,27 @@ function tick(){
  $('submit').disabled=seconds>0
  $('submit').textContent=seconds?'Reîncearcă în '+seconds+' s':'Descuie seiful'
 }
+if(admin&&new URLSearchParams(location.search).has('preview')){
+ $('preview').hidden=false
+ $('demoVault').onclick=()=>{
+  if($('vault').classList.contains('open')){location.reload();return}
+  window.revealVault(true)
+  $('demoVault').textContent='Închide seiful'
+ }
+}else{
+let seenClosed=false
 const act=connect('vault',(v,r)=>{
  $('account').textContent=admin?'Organizator':H[v.h]||''
  $('guess').hidden=!!admin||v.h==null||v.unlocked
- $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei este deschis! +150 de puncte pentru '+H[v.h]+'.':''
+ $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei '+H[v.h]+' este deschis! +150 de puncte.':''
+ if(v.unlocked)window.revealVault?.(seenClosed)
+ else seenClosed=true
+ if(r&&!r.correct){
+  const scene=$('vault')
+  scene.classList.remove('shake')
+  void scene.offsetWidth
+  scene.classList.add('shake')
+ }
  if(v.unlocked||r)$('code').value=''
  if(r)$('feedback').textContent=r.correct?'':'Încearcă o altă ordine.'
  tick()
@@ -47,5 +73,6 @@ $('guess').onsubmit=e=>{
  act('vaultTry',{code:$('code').value})
 }
 setInterval(tick,200)
+}
 </script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
 </html>
