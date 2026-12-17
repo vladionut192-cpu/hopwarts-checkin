@@ -10,10 +10,19 @@
    const v=await night.ask('state',{admin:sessionStorage.hostKey||'',token:night.player()})
    const e=v.event
    const host=!!v.codes
-   if((!host&&!v.house)||(step&&e.current!==step)||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo))){
+   if((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo))){
     location.replace('/quiz/');return
    }
    document.documentElement.classList.remove('checking')
+   if(!host&&step){
+    let link=document.getElementById('quizNotice')
+    if(!link&&e.current===4){
+     link=document.createElement('a');link.id='quizNotice';link.href='/quiz/';link.className='entry'
+     link.textContent='Quizul este activ · Intră acum →'
+     document.querySelector('main').prepend(link)
+    }
+    if(link)link.hidden=e.current!==4
+   }
    if(!host)night.update(e,v.now,v.scores)
   }catch{location.replace('/quiz/')}
   finally{checking=false}

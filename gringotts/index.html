@@ -1,37 +1,51 @@
-<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gringotts · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js"></script>
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gringotts · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=7"></script>
 <link rel="stylesheet" href="/event.css">
-<style>.hint{display:flex;align-items:center;text-align:left;gap:20px;margin:12px auto;width:min(100%,470px);line-height:1.13}.hint b,input{font:700 26px Georgia;letter-spacing:.18em;color:#ffcf80;text-align:center}#code{width:125px}</style>
-<script src="/guard.js"></script><main><header>Hopwarts ✦ Jocul 09</header><h1>Gringotts</h1><small>Jaful secolului</small>
+<style>
+#safeArt{display:block;width:min(42vw,170px);margin:14px auto;filter:drop-shadow(0 6px 12px #0007)}
+#code{display:block;width:8em;font:32px Georgia;letter-spacing:.48em;padding-left:.85em;margin:12px auto;text-align:center;color:#ffdc95;background:#101929;font-variant-numeric:tabular-nums}
+#account,#result{color:#ffdc95}
+#feedback{min-height:1.4em}
+#guess p{font:16px/1.45 Georgia;margin:12px auto;max-width:38ch}
+#submit:disabled{opacity:.65}
+</style>
+<script src="/guard.js?v=7"></script><main><header>Hopwarts ✦ Proba 08</header>
+<h1>Gringotts</h1><small>Jaful secolului</small>
+<img id="safeArt" src="/clasament/probe/seif.webp" alt="">
 <p role="status" id="msg"></p>
-
-<section id="live" hidden><p id="account"></p><a id="login" hidden href="/quiz/">Alege-ți profilul, apoi revino aici</a>
-<div class="panel"><time id="clock"></time><div id="clues"></div><h2 id="result"></h2></div>
-<p>Trei cifre diferite. Prima poate fi zero. Fiecare indiciu indică exact câte cifre sunt corecte.</p>
-<form id="guess" hidden><input id="code" aria-label="Codul seifului" placeholder="000" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" required autocomplete="off"><button class="primary" id="submit">Descuie</button></form>
-<p id="feedback"></p><button hidden id="start" class="primary">Pornește jaful · 120 s</button>
-<p>5 secunde pauză pentru întreaga casă după fiecare cod greșit. Prima casă care deschide seiful primește 150 de puncte.</p></section>
-</main>
+<section id="live" hidden><small id="account"></small>
+<div id="result" role="status"></div>
+<form id="guess" hidden>
+<p>În bar sunt ascunse patru cifre diferite. Găsiți-le și încercați fiecare cifră o dată, în ordinea potrivită. Codul poate începe cu zero.</p>
+<label for="code">Codul seifului</label>
+<input id="code" placeholder="••••" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
+<button class="primary" id="submit">Descuie seiful</button>
+<div id="feedback" role="status"></div>
+<p>O singură reușită aduce 150 de puncte întregii case. După un cod greșit, toți colegii așteaptă 5 secunde.</p>
+</form>
+</section></main>
 <script src="/event.js?v=6"></script><script>
-const hints=['O cifră la locul ei.','O cifră la loc greșit.','Două cifre la loc greșit.','Nicio cifră corectă.','O cifră la loc greșit.']
 function tick(){
- if(!state)return
- const now=Date.now()+offset,left=Math.max(0,Math.ceil((state.end-now)/1000)),wait=Math.ceil((state.wait-now)/1000)
- $('clock').textContent=!state.end?'Seif închis':left>120?'Start în '+(left-120):left?left+' s':'Rundă încheiată'
- $('guess').hidden=state.h==null||!left||!state.clues
- $('submit').disabled=wait>0||busy
- $('submit').textContent=wait>0?'Pauză '+wait+' s':'Descuie'
- $('start').hidden=!admin||left>0
+ if(!state||$('guess').hidden)return
+ const seconds=Math.max(0,Math.ceil((state.wait-Date.now()-offset)/1000))
+ $('submit').disabled=seconds>0
+ $('submit').textContent=seconds?'Reîncearcă în '+seconds+' s':'Descuie seiful'
 }
 const act=connect('vault',(v,r)=>{
  $('account').textContent=admin?'Organizator':H[v.h]||''
- $('login').hidden=!!admin||v.h!=null
- $('clues').innerHTML=(v.clues||[]).map((c,i)=>'<div class="hint"><b>'+c+'</b>'+hints[i]+'</div>').join('')
- $('result').textContent=v.solution?((H[v.winner]||'Timp expirat')+' · '+v.solution):''
- if(r||v.solution){$('code').value='';$('feedback').textContent=r?.correct===false?'Cod greșit. Mai încercați!':''}
+ $('guess').hidden=!!admin||v.h==null||v.unlocked
+ $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei este deschis! +150 de puncte pentru '+H[v.h]+'.':''
+ if(v.unlocked||r)$('code').value=''
+ if(r)$('feedback').textContent=r.correct?'':'Încearcă o altă ordine.'
  tick()
 })
-$('start').onclick=()=>act('vaultStart',{rev:state.rev})
-$('guess').onsubmit=e=>{e.preventDefault();act('vaultTry',{code:$('code').value,end:state.end})}
+$('code').oninput=e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'');$('feedback').textContent=''}
+$('guess').onsubmit=e=>{
+ e.preventDefault()
+ if($('submit').disabled)return
+ if(new Set($('code').value).size!==4){$('feedback').textContent='Folosește patru cifre diferite.';return}
+ $('submit').disabled=true
+ act('vaultTry',{code:$('code').value})
+}
 setInterval(tick,200)
 </script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
 </html>

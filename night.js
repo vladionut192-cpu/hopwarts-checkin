@@ -21,7 +21,8 @@ window.night=(()=>{
   return v
  }
  if(demo)document.documentElement.classList.add('rehearsal')
- function status(e,i){return e.done.includes(i)?'Finalizată':e.current===i?'În desfășurare':e.phase==='final'?'Închisă':e.phase==='pause'?'Pauză':'Urmează'}
+ const available=(e,i)=>e.phase==='games'&&games.includes(i)&&!e.done.includes(i)&&(i!==4||e.current===4)
+ function status(e,i){return e.done.includes(i)?'Finalizată':e.current===i?'În desfășurare':available(e,i)?'Joacă liber':e.phase==='final'?'Închisă':e.phase==='pause'?'Pauză':'Urmează'}
  const label=e=>games.includes(e.current)?names[e.current]:phases[e.phase]
  let event,delta=0,scene='',overlay
  function update(e,now,scores){
@@ -61,5 +62,5 @@ window.night=(()=>{
   }
  }
  setInterval(show,200)
- return {ask,update,phases,names,games,houses,routes,status,label,demo,player}
+ return {ask,update,phases,names,games,houses,routes,available,status,label,demo,player}
 })()

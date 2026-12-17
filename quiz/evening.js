@@ -10,11 +10,11 @@ window.evening=(()=>{
  ['Poțiunea Polisucc','Citește expresiile adversarilor.','/clasament/'],
  ['Wingardium Leviosa','Ține pana în aer.','/clasament/'],
  ['Rufe fermecate','Adună perechile de șosete.','/clasament/'],
- ['Jaful secolului','Descifrează codul seifului.','/gringotts/'],
+ ['Jaful secolului','Caută cele patru cifre în bar și află ordinea care deschide seiful casei.','/gringotts/'],
  ['Boggart','Trage un bilet și mimează.','/boggart/'],
  ['Miezul nopții','La mulți ani, Hopwarts!'],
  ['Scrisoare către viitor','Deschide capsula timpului.','/capsula/'],
- ['Atelierul de vrăji','Deschide jocul și așteaptă startul după antrenament.','/vraji/']]
+ ['Atelierul de vrăji','Învață 12 vrăji în ritmul tău. Fiecare simbol reușit aduce un punct casei tale.','/vraji/']]
  const missions=[
  'Convinge trei oameni să ți se adreseze cu „Domnule Profesor” sau „Doamnă Profesoară”.',
  'Află câte o tradiție de Revelion de la doi invitați din case diferite.',
@@ -49,7 +49,7 @@ window.evening=(()=>{
  <div id="tabs"><button data-tab="pass">Pașaport</button><button data-tab="map">Hartă</button><button data-tab="post">Owl Post</button></div>
  <div role="status" id="eventMsg"></div>
  <div id="passPane"><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
- <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>Momentele serii se deschid la semnul gazdei.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
+ <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>După ceremonie poți alege orice probă. Gazda dă startul quizului.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
  <div id="postPane" hidden><div class="postForm">
  <h2><img src="/assets/owl.webp" alt="">Owl Post</h2>
  <label>Către<select id="recipient" aria-label="Destinatar"></select></label>

@@ -1,34 +1,30 @@
-<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelierul de vrăji · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js"></script>
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelierul de vrăji · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=7"></script>
 <link rel="stylesheet" href="/event.css">
 <style>
 body{background:radial-gradient(ellipse at 50% 40%,#29304d,#120f1c 60%,#0b0910) fixed}
 main{width:min(97%,630px);padding:26px 13px}
 h1{font-size:clamp(23px,5vw,36px);margin:7px 0}
 #bar{display:flex;align-items:center;justify-content:space-between;font-size:18px;margin:12px auto 4px;max-width:455px}
-#clock{font-size:25px}#points{color:#f5ca82}
+#points{color:#f5ca82}
 canvas{display:block;width:min(100%,52svh,458px);aspect-ratio:1;margin:4px auto;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair;border-radius:12px}
 #feedback{font-size:20px;line-height:1.15;min-height:1.2em;margin:8px 0}
 #progress{height:4px;background:#a588502f;max-width:455px;margin:auto}#fill{height:100%;background:#ffcf74}
-#results p{display:flex;justify-content:space-between;margin:9px auto;max-width:390px}
-#results b{color:#f4c578}#msg{font-size:17px}
+#msg{font-size:17px}
 #rules{font-size:18px;color:#dacdbb}
-#private{font-size:16px}button{padding:10px 12px}
+#practice{display:flex;align-items:center;justify-content:center;gap:6px}#practice button{width:auto;min-height:44px;font-size:17px}#progress{border-radius:8px;overflow:hidden}#fill{transition:width .25s}#pad{scroll-margin-bottom:110px}button{padding:10px 12px}
 </style>
-<script src="/guard.js"></script><main><header>Hopwarts ✦ Proba 06</header>
+<script src="/guard.js?v=7"></script><main><header>Hopwarts ✦ Proba 06</header>
 <h1>Atelierul de vrăji</h1>
-<small id="mode">Antrenament liber</small>
+<small id="mode">12 vrăji · Încercări nelimitate</small>
 <div id="msg" role="status"></div>
-<div id="private"><a href="/quiz/">Intră cu profilul tău pentru a juca pe puncte</a></div>
 <div id="live">
-<div id="bar"><span id="name"></span><time id="clock"></time><span id="points"></span></div>
+<div id="bar"><span id="name"></span><span id="points"></span></div>
 <div id="progress"><div id="fill"></div></div>
 <canvas id="pad" width="800" height="800" aria-label="Desenează simbolul dintr-o singură mișcare, pornind de la punctul luminos"></canvas>
 <p id="feedback" aria-live="polite"></p>
-<div id="practice"><button id="prev" aria-label="Simbolul anterior">←</button><button id="again">Reîncearcă</button><button class="primary" id="next">Următorul →</button></div>
+<div id="practice"><button id="prev" aria-label="Simbolul anterior">←</button><button id="again">Repetă</button><button class="primary" id="next">Înainte →</button></div>
 </div>
-<section id="results" hidden></section>
-<div id="host" hidden><p id="registered"></p><button id="go" class="primary">Pornește proba</button><button id="reset" hidden>Resetează proba</button></div>
-<p id="rules">Pornește de la punctul auriu. Urmează lumina fără să ridici degetul. În concurs ai două încercări în 10 secunde pentru fiecare simbol. Contează cea mai bună.</p>
+<p id="rules">Pornește de la punctul auriu și urmărește lumina fără să ridici degetul. Prima reușită la fiecare vrajă aduce un punct casei tale. Repetă oricât, fără cronometru.</p>
 </main>
-<script src="rune.js"></script><script src="play.js?v=6"></script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
+<script src="rune.js?v=7"></script><script src="play.js?v=7"></script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
 </html>

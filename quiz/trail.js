@@ -2,7 +2,7 @@ window.drawTrail=(v,route)=>{
  const order=[0,1,...night.games,10,11]
  const coords=[[46,53],[134,42],[230,63],[308,130],[225,164],[130,145],[66,201],[150,239],[238,218],[230,294],[304,363],[211,406],[125,379]]
  const path=coords.map(([x,y],i)=>i?'L'+x+' '+y:'M'+x+' '+y).join(' ')
- const unlocked=order.filter(i=>v.opened.includes(i)||v.done.includes(i)||i===v.current)
+ const unlocked=order.filter(i=>night.available(v,i)||v.opened.includes(i)||v.done.includes(i)||i===v.current)
  const here=v.current||v.opened.at(-1)||0
  const root=document.getElementById('route')
  const recent=v.opened.filter(i=>order.includes(i))
@@ -23,10 +23,10 @@ window.drawTrail=(v,route)=>{
   return '<button type="button" class="stop '+(open?'open ':'')+(here===i?'current':'')+'" style="left:'+x/3.6+'%;top:'+y/4.6+'%" aria-label="'+(n+1)+'. '+title+', '+state+'" data-stop="'+i+'" '+(open?'':'disabled')+'><span>'+String(n+1).padStart(2,'0')+'</span></button>'
  }).join('')+'</div><div class="legend">✦ Aici ești · Atinge un sigiliu deschis</div></div><div class="chapter" aria-live="polite"></div>'
  function select(i){
-  const [name,desc,dest]=route[i],live=i===v.current&&i!==0
+  const [name,desc,dest]=route[i],live=night.available(v,i)||i===v.current&&i!==0
   const href=dest==='/clasament/'?dest+'#proba-'+i:dest
   for(const btn of root.querySelectorAll('.stop'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.stop)===i))
-  const status=v.done.includes(i)?'Încheiat':live?'Acum în sală':i===here?'Ești aici':'Descoperit'
+  const status=v.done.includes(i)?'Încheiat':live&&i!==v.current?'Joacă liber':live?'Acum în sală':i===here?'Ești aici':'Descoperit'
   const cta=i===11&&!night.demo&&!document.getElementById('capsuleLink').hidden?'<a class="entry" href="/capsula/">Scrie-ți pentru 2027</a>':live&&href?'<a class="entry" href="'+href+'">'+(dest==='/clasament/'?'Vezi regulile':'Deschide proba')+'</a>':live&&i===4?'<button class="entry" onclick="window.scrollTo(0,0)">Înapoi la quiz</button>':''
   root.querySelector('.chapter').innerHTML='<small>'+status+' · '+(order.indexOf(i)+1)+' / '+order.length+'</small><h3>'+name+'</h3><p>'+(v.done.includes(i)?'Proba s-a încheiat. Punctajul este în Cupa Caselor.':i===1&&!live?'Pălăria ți-a ales casa. O găsești în pașaport.':desc)+'</p>'+cta
  }

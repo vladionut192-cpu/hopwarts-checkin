@@ -41,10 +41,10 @@ function director(s){
  const e=s.event,phase=e.phase,game=e.current,live=night.games.includes(game),final=phase==='final'
  const hat=s.hat||{seen:[],shown:[],rev:0,at:0}
  const locked=hat.rev<=waitingForRev||s.now<Math.max(until,hat.at+7600)
- const key=JSON.stringify([e,s.codes,hat,locked,s.scores,s.eligible])
+ const key=JSON.stringify([e,s.codes,hat,locked,s.scores,s.eligible,s.safe])
  if(panelKey===key)return
  panelKey=key
- const draft=['step','team','delta','searchGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
+ const draft=['team','delta','searchGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
  const box=$('#director'),keep=[...box.querySelectorAll('details[open]')].map(n=>n.id)
  const btn=(action,text)=>'<button data-command="'+action+'">'+text+'</button>'
  const toggle=(action,text,on,disabled=false)=>'<button role="switch" aria-checked="'+on+'" data-command="'+action+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
@@ -69,8 +69,8 @@ function director(s){
   }else{
    actions=toggle(phase==='games'?'pause':'resume','Pauză',phase==='pause')
    if(phase==='games'){
-    const left=night.games.filter(i=>!e.done.includes(i))
-    if(left.length)actions+='<select id="step" aria-label="Probă">'+left.map(i=>'<option value="'+i+'">'+night.names[i]+'</option>').join('')+'</select>'+toggle('start','Probă activă',false,locked)
+    actions+='<p class="hint">Probele sunt deschise. Invitații pot juca în orice ordine.</p>'
+    if(!e.done.includes(4))actions+=toggle('start','Quizul Caselor',false,locked)
    }
    if(!e.midnight)actions+=btn('midnight','Numărătoare de Anul Nou')
    if(list)actions+='<details id="late"><summary>Invitați întârziați</summary>'+roster+'</details>'
@@ -84,6 +84,7 @@ function director(s){
  '<div class="tally">'+s.count+' / '+s.codes.length+' conectați · '+s.assigned+' repartizați</div>'+
  '<div class="panel">'+(phase==='hat'?'':'<small>'+night.phases[phase]+'</small>')+actions+'</div>'+
  (['games','pause','final'].includes(phase)?'<div class="scores">'+scores+'</div>':'')+
+ (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case</summary><p>Ascunde în bar cele patru cifre, separat și în ordine amestecată.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong></details>'+night.houses.map((name,i)=>'<p>'+name+(s.safe.unlocked[i]?' · ✓ +150 puncte':' · Seif închis')+'</p>').join('')+'</details>':'')+
  (past?'<details id="announced"><summary>Repartizați · '+hat.seen.length+'</summary>'+past+'</details>':'')+
  (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful și vrăjile se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
  '<details id="extras"><summary>Mai multe opțiuni</summary><details id="history"><summary>Ultimele scoruri</summary>'+ledger+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
@@ -127,7 +128,7 @@ function director(s){
   }
   const fields={action,rev:e.rev}
   let prompt=ev.target.textContent+'?'
-  if(action==='start'){fields.step=Number($('#step').value);prompt='Deschizi „'+night.names[fields.step]+'” pentru toată sala?'}
+  if(action==='start'){fields.step=4;prompt='Deschizi „'+night.names[fields.step]+'” pentru toată sala?'}
   if(action==='adjust'){
    fields.house=Number($('#team').value);fields.delta=Number($('#delta').value)
    if(!Number.isInteger(fields.delta)||!fields.delta||Math.abs(fields.delta)>1000)return alert('Introdu un număr întreg între −1000 și 1000, diferit de zero.')
@@ -136,7 +137,7 @@ function director(s){
   if(action==='skip')prompt='Închizi definitiv proba fără a prelua rezultatul automat? Punctele manuale rămân.'
   if(action==='midnight')prompt='Începi numărătoarea? Durează 12 secunde la repetiții. În ultimul minut din 2026 se sincronizează cu ora 00:00.'
   if(action==='final')prompt='Blochezi definitiv punctajele și începi premierea pe toate ecranele?'
-  if(action==='games')prompt='Închei ceremonia și deschizi jocurile? Poți anunța întârziații între probe.'
+  if(action==='games')prompt='Închei ceremonia și deschizi jocurile? Doar quizul va aștepta startul tău.'
   if(action==='finish')prompt='Validezi punctajul și închei proba „'+night.names[game]+'”?'
   if(!['doors','ceremony','pause','resume','start'].includes(action)&&!confirm(prompt))return
   busy=true
