@@ -2,6 +2,15 @@ body{font-family:Caslon,Georgia,serif;grid-template-columns:minmax(0,1fr);backgr
 h1 img{display:block;width:min(62vw,39vh);margin:auto;border-radius:0;mix-blend-mode:normal}
 #state{margin:1vh 0 2vh;font-style:normal;font-size:clamp(18px,2.4vh,36px)}
 main{width:min(90vw,132vh);gap:1vw}
+main article{aspect-ratio:444/874;min-width:0;clip-path:none;padding:0;border:0;box-shadow:none;background:url('/assets/case.webp') var(--pos) center/400% 100% no-repeat;container-type:inline-size;text-shadow:0 2px 5px #000,0 0 8px #000;color:#fff4d6}
+main article:before{display:none}
+main article[data-house="3"]{color:#281404;text-shadow:0 1px 3px #ffda7e}
+main article>*{position:absolute;width:100%;left:0;line-height:1;margin:0;font-family:Caslon,Georgia,serif}
+main article small{top:54%;font-size:8cqw;letter-spacing:.04em;color:inherit}
+main article h2{top:60%;font-size:12cqw;letter-spacing:0}
+main article strong{top:67%;font-size:24cqw}
+main article span{top:80%;font-size:8cqw;font-style:normal}
+main article.lead{filter:drop-shadow(0 0 10px #ffc35877)}
 .games a{display:inline-block;padding:10px 4px}
 .games h2,.games h3{font-family:Caslon,Georgia,serif}
 @media(max-width:800px) and (orientation:portrait){main{width:min(100%,72vh);gap:6px}body{padding:24px 5vw}header{font-size:10px}}
@@ -16,33 +25,15 @@ main article.lead{animation:arrive .4s both,shimmer 2s .5s alternate infinite}
 .games .game small{font:600 12px/1.5 system-ui;color:#f1ce92}
 .games .game summary{font:500 16px/1.4 system-ui}
 body>header{font-size:clamp(10px,1vw,17px)}
-main article{clip-path:none;container-type:inline-size;border:1px solid #d8af634d;border-radius:8px;box-shadow:none;padding:1vh 0 1.5vh;background:linear-gradient(180deg,#23334b88,#0c1525);color:#fff1cd}
-main article:before{display:none}
-main article.lead{border-color:#f7d893;box-shadow:0 0 28px #d397431f,inset 0 0 18px #e4a44922}
-.relics{display:flex;align-items:center;justify-content:center;gap:3%;margin:2% auto 5%;height:min(75cqw,35vh)}
-.relics i{width:37%;height:100%;background:url('/assets/case.webp') var(--pos) center/400% auto no-repeat}
-.relics svg{width:48%;height:100%;filter:drop-shadow(0 1px 5px #02061c)}
-main article small{font:600 clamp(10px,5.6cqw,2vh)/1.2 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#e5c181}
-main article h2{font:400 min(13cqw,4vh)/1.1 Caslon,Georgia;margin:.3vh 0}
-main article strong{font:400 min(23cqw,7vh)/1.04 Georgia;letter-spacing:-.03em}
-main article span{font:400 min(8cqw,2.4vh)/1.3 Caslon,Georgia}
-main article b.gain{position:absolute;top:28%;left:10%;width:80%;background:#102039ef;z-index:3}
-.hourglass .stones{transform:translateY(var(--to))}
-.hourglass .stream{opacity:0}
-@media(prefers-reduced-motion:no-preference){
- .hourglass .stones{animation:settle 1.1s .1s both}
- .hourglass .stream{animation:pour 1.2s both}
- @keyframes settle{from{transform:translateY(var(--from))}}
- @keyframes pour{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0;stroke-dashoffset:-110}}
-}
-@media(max-width:800px) and (orientation:portrait){
- main{width:min(100%,510px);gap:10px}
- main article{padding:9px 0}
- .relics{height:60cqw;margin:0 auto 4px}
- .relics i{width:30%}
- .relics svg{width:40%}
- main article h2{font-size:clamp(17px,13cqw,28px)}
- main article strong{font-size:clamp(25px,18cqw,42px)}
- main article span{font-size:15px}
+@media(max-width:600px){
+ body:not(:has(.games[hidden])) main{grid-template-columns:1fr 1fr;width:min(100%,390px);gap:10px}
+ body:not(:has(.games[hidden])) main article{aspect-ratio:auto;min-height:105px;background-size:216px 106px;background-position:var(--pos) center;background-image:none;background-color:#17253a;border:1px solid #997a5155;border-radius:6px;display:grid;align-content:center;padding-left:52px}
+ body:not(:has(.games[hidden])) main article:before{display:block;position:absolute;content:'';inset:0 auto 0 0;width:52px;background:url('/assets/case.webp') var(--pos) center/400% auto no-repeat;border:0}
+ body:not(:has(.games[hidden])) main article>*{position:static;color:#ffedc5;text-shadow:none}
+ main article h2{font-size:clamp(14px,4vw,18px)}
+ main article strong{font-size:30px}
+ main article span,main article small{font-size:13px}
+ main article b.gain{position:absolute!important;left:0;top:35%;width:100%;background:#16273e;font-size:18px}
  .games{margin-top:24px}
+ body>button{top:12px;right:13px;width:34px;height:34px}
 }
