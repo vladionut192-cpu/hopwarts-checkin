@@ -1,30 +1,35 @@
-<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelierul de vrăji · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=7"></script>
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelierul de vrăji · Hopwarts</title>
+<link rel="stylesheet" href="/night.css">
 <link rel="stylesheet" href="/event.css">
-<style>
-body{background:radial-gradient(ellipse at 50% 40%,#29304d,#120f1c 60%,#0b0910) fixed}
-main{width:min(97%,630px);padding:26px 13px}
-h1{font-size:clamp(23px,5vw,36px);margin:7px 0}
-#bar{display:flex;align-items:center;justify-content:space-between;font-size:18px;margin:12px auto 4px;max-width:455px}
-#points{color:#f5ca82}
-canvas{display:block;width:min(100%,52svh,458px);aspect-ratio:1;margin:4px auto;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair;border-radius:12px}
-#feedback{font-size:20px;line-height:1.15;min-height:1.2em;margin:8px 0}
-#progress{height:4px;background:#a588502f;max-width:455px;margin:auto}#fill{height:100%;background:#ffcf74}
-#msg{font-size:17px}
-#rules{font-size:18px;color:#dacdbb}
-#practice{display:flex;align-items:center;justify-content:center;gap:6px}#practice button{width:auto;min-height:44px;font-size:17px}#progress{border-radius:8px;overflow:hidden}#fill{transition:width .25s}#pad{scroll-margin-bottom:110px}button{padding:10px 12px}
-</style>
-<script src="/guard.js?v=7"></script><main><header>Hopwarts ✦ Proba 06</header>
-<h1>Atelierul de vrăji</h1>
-<small id="mode">12 vrăji · Încercări nelimitate</small>
-<div id="msg" role="status"></div>
-<div id="live">
-<div id="bar"><span id="name"></span><span id="points"></span></div>
-<div id="progress"><div id="fill"></div></div>
-<canvas id="pad" width="800" height="800" aria-label="Desenează simbolul dintr-o singură mișcare, pornind de la punctul luminos"></canvas>
-<p id="feedback" aria-live="polite"></p>
-<div id="practice"><button id="prev" aria-label="Simbolul anterior">←</button><button id="again">Repetă</button><button class="primary" id="next">Înainte →</button></div>
-</div>
-<p id="rules">Pornește de la punctul auriu și urmărește lumina fără să ridici degetul. Prima reușită la fiecare vrajă aduce un punct casei tale. Repetă oricât, fără cronometru.</p>
+<link rel="stylesheet" href="/dock.css">
+<link rel="stylesheet" href="/vraji/game.css">
+<script src="/night.js?v=7"></script><script src="/guard.js?v=8"></script>
+<main aria-label="Atelierul de vrăji">
+ <div id="hud">
+  <span id="points"></span>
+  <div id="progress" aria-hidden="true"></div>
+  <button id="help" aria-label="Cum se joacă" aria-haspopup="dialog">?</button>
+ </div>
+ <div id="practice">
+  <button id="prev" aria-label="Vraja anterioară"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="name"></h1>
+  <button id="next" aria-label="Vraja următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+ <div id="arena">
+  <canvas id="pad" width="800" height="800" aria-label="Trasează simbolul de la punctul auriu, fără să ridici degetul"></canvas>
+ </div>
+ <div id="status"><p id="feedback" aria-live="polite"></p><div id="msg" role="status"></div></div>
 </main>
-<script src="rune.js?v=7"></script><script src="play.js?v=7"></script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
+<dialog id="tips" aria-labelledby="tipsTitle">
+ <h2 id="tipsTitle">Atelierul de vrăji</h2>
+ <p>Trasează simbolul dintr-o singură mișcare, pornind de la punctul auriu. Poți încerca de câte ori vrei.</p>
+ <p>Fiecare vrajă nouă aduce un punct casei tale. Folosește săgețile pentru a schimba vraja.</p>
+ <form method="dialog"><button class="primary">Înapoi la joc</button></form>
+</dialog>
+<script src="rune.js?v=7"></script><script src="play.js?v=8"></script>
+<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
 </html>

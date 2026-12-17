@@ -4,28 +4,41 @@ const ask=(op,fields={})=>night.ask(op,{admin,token,...fields})
 const completed=new Set()
 let rune=0,path=[],guide,ptr=null,particles=[],mark=0,waiting=false
 const starfield=Array.from({length:105},()=>[Math.random()*100,Math.random()*100,Math.random()*.23+.04])
-function announce(text){$('feedback').textContent=text}
+const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let advanceTimer,interacted=false
+const gems=runes.map(()=>$('progress').appendChild(document.createElement('i')))
+$('help').onclick=()=>{$('tips').showModal()}
+function announce(text,hit=''){
+ $('feedback').textContent=text
+ $('feedback').dataset.hit=hit
+}
 function progress(){
- $('name').textContent=(rune+1)+'/'+runes.length+' · '+runes[rune][0]+(completed.has(rune)?' ✓':'')
- $('points').textContent=admin?'Exercițiu':completed.size+' / '+runes.length+' ✦'
- $('fill').style.width=100*completed.size/runes.length+'%'
+ $('name').textContent=runes[rune][0]
+ $('points').textContent=admin?'Exercițiu':'✦ '+completed.size+' / '+runes.length
+ gems.forEach((gem,i)=>{
+  gem.toggleAttribute('data-current',i===rune)
+  gem.classList.toggle('learned',completed.has(i))
+ })
 }
 function resetPad(i){
  if(waiting)return
+ clearTimeout(advanceTimer)
  rune=i;path=[];particles=[];ptr=null;mark=0
  guide=sampleTrace(runes[rune][1],250).line
  progress()
- announce(completed.has(i)?'Vrajă învățată · Repetă pentru distracție':'Pornește de la punctul auriu')
+ announce(completed.has(i)?'✓ Vrajă învățată':'Pornește de la punctul auriu')
 }
 async function load(){
  try{
   const v=await ask('spellState')
   for(const id of v.completed)completed.add(id)
-  progress()
+  if(!interacted&&completed.has(rune))resetPad(Math.max(0,runes.findIndex((_,i)=>!completed.has(i))))
+  else progress()
   $('msg').textContent=''
  }catch(e){$('msg').textContent=e.message}
 }
 function spark(x,y,n){
+ if(still)return
  for(let i=0;i<n;i++)particles.push({x,y,vx:Math.random()-.5,vy:Math.random()-.6,life:1})
 }
 function dot([x,y],r,col){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
@@ -33,32 +46,53 @@ function stroke(pts,color,width){
  ctx.beginPath();for(const [x,y] of pts)ctx.lineTo(x,y)
  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
 }
+const tau=2*Math.PI
 function draw(t){
  requestAnimationFrame(draw)
  if(!guide||document.hidden)return
  ctx.setTransform(8,0,0,8,0,0)
- ctx.fillStyle='#0c1022';ctx.fillRect(0,0,100,100)
+ ctx.clearRect(0,0,100,100)
+ if(still)t=0
+ const win=mark===1
+ const halo=ctx.createRadialGradient(50,50,0,50,50,50)
+ halo.addColorStop(0,win?'#695333':'#263869')
+ halo.addColorStop(.72,'#101932')
+ halo.addColorStop(.91,win?'#a77b32':'#223663')
+ halo.addColorStop(1,'#14214600')
+ ctx.fillStyle=halo;ctx.fillRect(0,0,100,100)
  for(const [x,y,r] of starfield)dot([x,y],r,'#e7d6a5a8')
- ctx.strokeStyle='#ae915950';ctx.lineWidth=.25
- for(const radius of [45,47]){ctx.beginPath();ctx.arc(50,50,radius,0,Math.PI*2);ctx.stroke()}
- for(let i=0;i<48;i++){
-  const a=i*Math.PI/24;dot([50+46*Math.cos(a),50+46*Math.sin(a)],i%6?.16:.52,'#d7a752')
+ ctx.strokeStyle=win?'#fff1a2':'#cfac68aa';ctx.lineWidth=.21
+ for(const radius of [44.8,47]){ctx.beginPath();ctx.arc(50,50,radius,0,tau);ctx.stroke()}
+ for(let i=0;i<72;i++){
+  const a=i*tau/72,x=50+46*Math.cos(a),y=50+46*Math.sin(a)
+  if(i%9)dot([x,y],i%3?.13:.31,'#ebc585')
+  else{
+   ctx.save();ctx.translate(x,y);ctx.rotate(a)
+   ctx.fillStyle='#ffdc8c';ctx.beginPath()
+   for(let j=0;j<8;j++){ctx.lineTo(j%2?.54:j%4?1.55:2.55,0);ctx.rotate(tau/8)}
+   ctx.closePath();ctx.fill();ctx.restore()
+  }
  }
  ctx.lineJoin=ctx.lineCap='round'
- stroke(guide,'#3b4056',4.5);ctx.setLineDash([.2,2]);stroke(guide,'#f1dea8',.8);ctx.setLineDash([])
+ stroke(guide,'#060c22',6.5);stroke(guide,'#384a78',5.5)
+ stroke(guide,'#17294f',4.8)
+ ctx.setLineDash([.12,2.1]);stroke(guide,'#badaff',.85);ctx.setLineDash([])
  ctx.shadowBlur=22;ctx.shadowColor='#ffbf47'
- dot(guide[0],2.35+.4*Math.sin(t/230),'#ffc04f');dot(guide[0],1,'#fffad3')
- if(ptr===null){
+ if(!path.length){
+  dot(guide[0],4.6+.7*Math.sin(t/230),'#ffc04f42')
+  dot(guide[0],2.65,'#ffc04f');dot(guide[0],1.25,'#fffad3')
   const pos=Math.floor(t/12)%guide.length
-  dot(guide[pos],1.3,'#fffde2')
+  if(!still){
+   stroke(guide.slice(Math.max(0,pos-20),pos+1),'#fff4bfaa',.85)
+   dot(guide[pos],1.25,'#fffde2')
+  }
   const [a,b]=guide[0],[u,v]=guide[8]
-  const angle=Math.atan2(v-b,u-a)
-  ctx.save();ctx.translate(a,b);ctx.rotate(angle)
-  stroke([[4,-1.3],[6,0],[4,1.3]],'#ffda89',.8);ctx.restore()
+  ctx.save();ctx.translate(a,b);ctx.rotate(Math.atan2(v-b,u-a))
+  stroke([[5,-1.3],[7,0],[5,1.3]],'#ffda89',.8);ctx.restore()
  }
  if(path.length){
-  ctx.shadowColor=mark===-1?'#ff5368':'#39e0ff'
-  stroke(path,mark===-1?'#f5727e':'#8cffff',1.45)
+  ctx.shadowColor=mark===-1?'#ff5368':win?'#ffc036':'#39e0ff'
+  stroke(path,mark===-1?'#f5727e':win?'#ffda69':'#8cffff',2.45)
   stroke(path,'#fffdeb',.44)
  }
  ctx.shadowBlur=0
@@ -73,20 +107,21 @@ pad.onpointerdown=e=>{
  if(waiting||ptr!==null||!e.isPrimary)return
  const p=point(e)
  if(traceLength(p,guide[0])>13){announce('Începe la punctul auriu.');return}
- pad.setPointerCapture(e.pointerId);ptr=e.pointerId;path=[p];mark=0;announce('Urmărește traseul…')
+ interacted=true;clearTimeout(advanceTimer)
+ pad.setPointerCapture(e.pointerId);ptr=e.pointerId;path=[p];mark=0;announce('Urmează lumina')
 }
 pad.onpointermove=e=>{
  if(ptr!==e.pointerId)return
  const p=point(e)
  if(traceLength(path.at(-1),p)>.35){path.push(p);spark(...p,2)}
 }
-pad.onpointercancel=()=>{ptr=null;path=[]}
+pad.onpointercancel=e=>{if(e.pointerId===ptr)resetPad(rune)}
 pad.onpointerup=async e=>{
  if(ptr!==e.pointerId)return
  ptr=null
  if(waiting)return
  path.push(point(e))
- if(sampleTrace(path).total<8){path=[];announce('Trasează simbolul fără să ridici degetul.');return}
+ if(sampleTrace(path).total<8){path=[];announce('Nu ridica degetul');return}
  const normalized=sampleTrace(path,128).line.map(p=>p.map(Math.round))
  const k=rune
  let success=grade(k,normalized)>0,points=0
@@ -99,18 +134,29 @@ pad.onpointerup=async e=>{
    success=v.success;points=v.points
    if(success)completed.add(k)
    $('msg').textContent=''
-  }catch(err){announce(err.message);return}
+  }catch(err){path=[];announce(err.message);return}
   finally{waiting=false;buttons.forEach(b=>b.disabled=false)}
  }
  progress()
  mark=success?1:-1
  if(success){spark(...path.at(-1),55);navigator.vibrate?.(35)}
- announce(!success?'Mai încearcă! Urmărește lumina.':points?(completed.size===runes.length?'Ai învățat toate vrăjile! +1 punct':'Vrajă învățată! +1 punct pentru casă'):'Bravo! Vrajă reușită ✦')
+ const finished=completed.size===runes.length
+ announce(!success?'Mai încearcă!':points?(finished?'Toate vrăjile învățate! +1 ✦':'+1 punct pentru casă'):'Vrajă reușită!',success?'yes':'no')
  const submitted=path
- setTimeout(()=>{if(path===submitted&&ptr===null)path=[]},1200)
+ advanceTimer=setTimeout(()=>{
+  if(path!==submitted||ptr!==null)return
+  if(success&&completed.size<runes.length){
+   let i=(k+1)%runes.length
+   while(completed.has(i))i=(i+1)%runes.length
+   resetPad(i)
+  }else{path=[];mark=0}
+ },success?1250:550)
 }
-$('prev').onclick=()=>resetPad((rune+runes.length-1)%runes.length)
-$('next').onclick=()=>resetPad((rune+1)%runes.length)
-$('again').onclick=()=>resetPad(rune)
+function change(direction){
+ interacted=true
+ resetPad((rune+runes.length+direction)%runes.length)
+}
+$('prev').onclick=()=>change(-1)
+$('next').onclick=()=>change(1)
 resetPad(0);requestAnimationFrame(draw);load()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
