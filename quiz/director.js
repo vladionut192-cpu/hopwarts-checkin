@@ -1,38 +1,93 @@
-let panelKey='',noticeKey=''
+let panelKey='',noticeKey='',voiceContext,recordings,waitingForRev=-1,until=0
+async function readyVoice(){
+ voiceContext??=new AudioContext()
+ await voiceContext.resume()
+ if(!recordings){
+  recordings=Promise.all(Array.from({length:12},async(_,i)=>{
+   const r=await fetch('/palaria/audio/'+i+'.mp3')
+   if(!r.ok)throw Error('Voce indisponibilă')
+   return voiceContext.decodeAudioData(await r.arrayBuffer())
+  })).catch(e=>{recordings=null;throw e})
+ }
+ return recordings
+}
+function say(clips,i,delay){
+ const audio=voiceContext.createBufferSource()
+ audio.buffer=clips[i]
+ audio.connect(voiceContext.destination)
+ audio.start(voiceContext.currentTime+Math.max(0,delay))
+}
+async function announceOne(k,hat){
+ if(busy||waitingForRev>=hat.rev||Date.now()+offset<Math.max(until,hat.at+7600))return
+ busy=true
+ const voice=readyVoice().catch(()=>null)
+ document.querySelectorAll('[data-person]').forEach(b=>b.disabled=true)
+ try{
+  const v=await api('hatOne',{k,rev:hat.rev})
+  waitingForRev=hat.rev
+  until=v.at+7600
+  if(v.speaker==='local'){
+   const clips=await voice
+   if(!clips){alert('Repartizarea a fost salvată. Vocea nu a pornit. Poți repeta anunțul din lista celor repartizați.');return}
+   const delay=(v.at-Date.now()-offset)/1000,i=4+(v.n-1)%8
+   if(delay+4.8>clips[i].duration)say(clips,i,delay)
+   else if(delay+4.8>clips[8].duration)say(clips,8,delay)
+   say(clips,v.h,delay+4.9)
+  }
+ }catch(err){alert(err.message)}
+ finally{busy=false;panelKey=''}
+}
 function director(s){
  const e=s.event,phase=e.phase,game=e.current,live=night.games.includes(game),final=phase==='final'
- const key=JSON.stringify([e,s.codes,s.assigned,s.scores,s.eligible])
+ const hat=s.hat||{seen:[],shown:[],rev:0,at:0}
+ const locked=hat.rev<=waitingForRev||s.now<Math.max(until,hat.at+7600)
+ const key=JSON.stringify([e,s.codes,hat,locked,s.scores,s.eligible])
  if(panelKey===key)return
  panelKey=key
- const draft=['step','team','delta'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
+ const draft=['step','team','delta','searchGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
  const box=$('#director'),keep=[...box.querySelectorAll('details[open]')].map(n=>n.id)
  const btn=(action,text)=>'<button data-command="'+action+'">'+text+'</button>'
- const path=night.routes[game]
+ const toggle=(action,text,on,disabled=false)=>'<button role="switch" aria-checked="'+on+'" data-command="'+action+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
+ const names=[...s.codes].sort((a,b)=>a[1].localeCompare(b[1],'ro'))
+ const remaining=names.filter(([id])=>!hat.seen.includes(Number(id)))
+ const list=remaining.map(([id,n])=>'<button data-person="'+id+'" '+(locked?'disabled':'')+'>'+esc(n)+'</button>').join('')
+ const latest=hat.seen.at(-1),person=s.codes.find(([id])=>Number(id)===latest)
+ const verdict=person?'<p role="status">'+esc(person[1])+' · '+(H[hat.shown.at(-1)]||'Pălăria se gândește…')+'</p>':''
+ const roster=verdict+(list?'<input id="searchGuest" type="search" aria-label="Caută invitat" placeholder="Caută un nume" autocomplete="off"><div class="roster">'+list+'</div><p id="noGuest" hidden>Niciun nume găsit.</p>':'<p>Toți invitații au fost repartizați.</p>')
+ const past=hat.seen.map((id,j)=>{
+  const name=s.codes.find(c=>Number(c[0])===id)?.[1],h=hat.shown[j]
+  return '<div class="row">'+esc(name)+' · '+(H[h]||'…')+(h!=null?'<button data-repeat="'+h+'" '+(locked?'disabled':'')+'>Repetă</button>':'')+'</div>'
+ }).reverse().join('')
  let actions=''
- if(phase==='arrival'||phase==='closed')actions=btn('doors',phase==='closed'?'Deschide porțile':'Închide temporar intrarea')+(phase==='arrival'?btn('ceremony','Începe ceremonia'):'')
- if(phase==='hat')actions='<a class="entry" href="/palaria/">Pregătește lista și cheamă invitații →</a>'+btn('games','Încheie ceremonia')
+ if(phase==='arrival'||phase==='closed')actions=toggle('doors','Intrare invitați',phase==='arrival')+toggle('ceremony','Începe ceremonia',false,phase==='closed')
+ if(phase==='hat')actions=toggle('games','Ceremonie',true,!hat.seen.length||locked)+'<p class="hint">Apasă pe un nume pentru anunț. Oprește ceremonia pentru a începe jocurile.</p>'+roster
  if(phase==='games'||phase==='pause'){
   if(live){
-   if(game===8||game===12)actions+='<a class="entry" href="'+path+'">Pornește runda cronometrată →</a>'
-   if(game===9)actions+='<a href="/boggart/">Deschide biletele de mimă</a>'
-   actions+=btn('finish','Validează și încheie proba')+'<details id="skipStep"><summary>Proba nu se mai joacă?</summary>'+btn('skip','Încheie fără scor automat')+'</details>'
+   actions=toggle('finish',night.names[game],true)
+   if([8,12,9].includes(game))actions+='<a class="entry" href="'+night.routes[game]+'">'+(game===9?'Bilete de mimă':'Pornește cronometrul')+'</a>'
+   actions+='<details id="skipStep"><summary>Anulează proba</summary>'+btn('skip','Încheie fără scor automat')+'</details>'
   }else{
+   actions=toggle(phase==='games'?'pause':'resume','Pauză',phase==='pause')
    if(phase==='games'){
     const left=night.games.filter(i=>!e.done.includes(i))
-    if(left.length)actions+='<select id="step" aria-label="Probă">'+left.map(i=>'<option value="'+i+'">'+night.names[i]+'</option>').join('')+'</select>'+btn('start','Deschide proba')
+    if(left.length)actions+='<select id="step" aria-label="Probă">'+left.map(i=>'<option value="'+i+'">'+night.names[i]+'</option>').join('')+'</select>'+toggle('start','Probă activă',false,locked)
    }
-   actions+=btn(phase==='games'?'pause':'resume',phase==='games'?'Pauză':'Reia competiția')+'<br><a href="/palaria/">Repartizează un întârziat</a><br>'
    if(!e.midnight)actions+=btn('midnight','Numărătoare de Anul Nou')
-   actions+='<details id="awards"><summary>Premiere și închiderea Cupei</summary><p>După premiere, punctajul rămâne definitiv.</p>'+btn('final','Blochează scorurile și începe premierea')+'</details>'
+   if(list)actions+='<details id="late"><summary>Invitați întârziați</summary>'+roster+'</details>'
+   actions+='<details id="awards"><summary>Premiere</summary>'+btn('final','Închide Cupa și începe premierea')+'</details>'
   }
  }
  const scores=night.houses.map((h,k)=>'<b><i></i>'+h+' <strong>'+s.scores[k]+'</strong></b>').join('')
  const ledger=s.ledger.slice().reverse().map(v=>'<p>'+(v.step?night.names[v.step]:'Corecție')+' · '+(v.auto?'Validare':'Manual')+'<br>'+v.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')+'</p>').join('')
  const test=night.demo?'<a target="_blank" rel="noopener" href="/quiz/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția')+btn('exit','Revino la seara reală'):btn('demo','Intră în repetiție')
- box.innerHTML='<h1>Panoul Directorului</h1><a id="tv" target="_blank" rel="opener" href="/palaria/#proiectie">Deschide televizorul ↗</a><div class="roll"><span><strong>'+s.count+' / '+s.codes.length+'</strong> conectați</span><span><strong>'+s.assigned+'</strong> repartizați</span></div><div class="panel"><small>'+night.phases[phase]+'</small>'+(live?'<h2>'+night.names[game]+'</h2>':'<br>')+actions+'</div><div class="scores">'+scores+'</div>'+
+ box.innerHTML='<div class="directorHead"><h1>Director</h1><a id="tv" target="_blank" rel="opener" href="/palaria/#proiectie">Deschide TV ↗</a></div>'+
+ '<div class="tally">'+s.count+' / '+s.codes.length+' conectați · '+s.assigned+' repartizați</div>'+
+ '<div class="panel">'+(phase==='hat'?'':'<small>'+night.phases[phase]+'</small>')+actions+'</div>'+
+ (['games','pause','final'].includes(phase)?'<div class="scores">'+scores+'</div>':'')+
+ (past?'<details id="announced"><summary>Repartizați · '+hat.seen.length+'</summary>'+past+'</details>':'')+
  (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful și vrăjile se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
- '<details id="history"><summary>Ultimele scoruri</summary>'+ledger+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
- (!night.demo?'<a href="/capsula/">Expeditorul capsulei</a> · <a href="/card/organizator/">Portrete aprobate</a>':'')+'<div class="panel practice">'+test+'</div>'
+ '<details id="extras"><summary>Mai multe opțiuni</summary><details id="history"><summary>Ultimele scoruri</summary>'+ledger+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
+ (!night.demo?'<a href="/capsula/">Expeditorul capsulei</a> · <a href="/card/organizator/">Portrete aprobate</a>':'')+'<div class="panel practice">'+test+'</div></details>'
  for(const [id,value,focused] of draft){
   const field=$('#'+id)
   if(!field||value==null)continue
@@ -41,7 +96,28 @@ function director(s){
   if(focused)field.focus({preventScroll:true})
  }
  for(const id of keep)if($('#'+id))$('#'+id).open=true
+ const search=$('#searchGuest')
+ if(search){
+  const fold=v=>v.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+  search.oninput=()=>{
+   let matches=0
+   for(const b of box.querySelectorAll('[data-person]')){
+    b.hidden=!fold(search.value).split(/\s+/).every(word=>fold(b.textContent).includes(word))
+    if(!b.hidden)matches++
+   }
+   $('#noGuest').hidden=!!matches
+  }
+  search.oninput()
+ }
  box.onclick=async ev=>{
+  if(ev.target.dataset.person!=null){
+   if(search)search.value=''
+   return announceOne(Number(ev.target.dataset.person),hat)
+  }
+  if(ev.target.dataset.repeat!=null){
+   try{say(await readyVoice(),Number(ev.target.dataset.repeat),0)}catch{alert('Nu pot reda vocea pe acest dispozitiv.')}
+   return
+  }
   const action=ev.target.dataset.command
   if(!action||busy)return
   if(action==='demo'||action==='exit'){
@@ -60,7 +136,9 @@ function director(s){
   if(action==='skip')prompt='Închizi definitiv proba fără a prelua rezultatul automat? Punctele manuale rămân.'
   if(action==='midnight')prompt='Începi numărătoarea? Durează 12 secunde la repetiții. În ultimul minut din 2026 se sincronizează cu ora 00:00.'
   if(action==='final')prompt='Blochezi definitiv punctajele și începi premierea pe toate ecranele?'
-  if(!confirm(prompt))return
+  if(action==='games')prompt='Închei ceremonia și deschizi jocurile? Poți anunța întârziații între probe.'
+  if(action==='finish')prompt='Validezi punctajul și închei proba „'+night.names[game]+'”?'
+  if(!['doors','ceremony','pause','resume','start'].includes(action)&&!confirm(prompt))return
   busy=true
   try{
    await api(action==='demoReset'?action:'control',fields)

@@ -13,13 +13,11 @@ main article small{top:54%;font-size:8cqw;letter-spacing:.04em;color:inherit}
 main article h2{top:60%;font-size:12cqw;letter-spacing:0}
 main article strong{top:67%;font-size:24cqw}
 main article span{top:80%;font-size:8cqw;font-style:normal}
-main article.lead{filter:drop-shadow(0 0 10px #ffc35877)}
 .games a{display:inline-block;padding:10px 4px}
 .games h2,.games h3{font-family:Caslon,Georgia,serif}
 @media(max-width:800px) and (orientation:portrait){main{width:min(100%,72vh);gap:6px}body{padding:24px 5vw}header{font-size:10px}}
 @media(prefers-reduced-motion:no-preference){
 main article{animation:arrive .55s both}main article:nth-child(2){animation-delay:.08s}main article:nth-child(3){animation-delay:.16s}main article:nth-child(4){animation-delay:.24s}
-main article.lead{animation:arrive .4s both,shimmer 2s .5s alternate infinite}
 }
 .games .game{scroll-margin-top:24px}
 .games .game:target,.games .game.now{background:linear-gradient(115deg,#243a53,#142238);border-left:3px solid #e1b460;padding-inline:12px}

@@ -17,7 +17,7 @@ h1{font:600 clamp(42px,min(5.5vw,9vh),145px)/1.2 Cinzel,Georgia;margin:1.6vh 0 .
 main{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;width:min(90vw,158vh);margin:auto}
 article{position:relative;isolation:isolate;padding:1.7vh 0 5vh;background:linear-gradient(110deg,#ffffff10,transparent 35%,#0002),linear-gradient(var(--c),color-mix(in srgb,var(--c),black 48%));clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);border-top:5px solid #c59c5e}
 article:before{content:'';inset:0 6px 11%;border-inline:1px solid #efcf8466;position:absolute;z-index:-1}
-.lead{border-color:#ffe8a6;box-shadow:inset 0 0 36px #ffdb7350}
+
 small{font:600 clamp(12px,1vw,22px) Cinzel,Georgia;letter-spacing:.16em}
 figure{margin:1.3vh auto;width:min(13vw,22vh);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#fff1bc,#d9aa58 55%,#fff3be);outline:1px solid #f3cb7c;outline-offset:3px;box-shadow:0 6px 19px #0006}
 img{width:100%;display:block;mix-blend-mode:multiply;border-radius:50%}
@@ -47,7 +47,7 @@ body:before{z-index:3}
 .game :focus-visible{outline:2px solid #ffdfa3;outline-offset:4px}
 :fullscreen .games{display:none}
 @media(max-width:600px){.game{grid-template-columns:72px minmax(0,1fr);padding:20px 0;gap:15px}.game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game details[open] ul{margin-left:-80px}.game a{padding:12px 16px}}
-</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css?v=11"><link rel="stylesheet" href="/assets/midnight.css">
+</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css?v=12"><link rel="stylesheet" href="/assets/midnight.css">
 <header>Hops Gallery ✦ Galați</header>
 <button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
 <h1 class="eventLogo"><img src="/assets/hopwarts.svg" alt="Hopwarts"><img src="/assets/revelion.svg" alt="Revelion 2027"></h1>
@@ -155,7 +155,7 @@ function draw(data){
 
  if(last===key)return;
  last=key;
- const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=!data.updated&&s.every(x=>!x);
+ const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=s.every(x=>!x);
  document.getElementById('state').textContent=start?'Cele patru case așteaptă prima probă':winners.length===4?'Egalitate între cele patru case':winners.length>1?'La egalitate pe primul loc · '+winners.join(' · '):winners[0]+' conduce competiția';
  if(!['arrival','closed','final'].includes(data.phase))document.getElementById('state').textContent=night.label(data)
  if(data.phase==='final')document.getElementById('state').textContent='Rezultat final · '+winners.join(' · ')
