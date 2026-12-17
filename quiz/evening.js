@@ -50,9 +50,10 @@ window.evening=(()=>{
  <div role="status" id="eventMsg"></div>
  <div id="passPane"><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
  <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>Momentele serii se deschid la semnul gazdei.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
- <div id="postPane" hidden><h2>Owl Post</h2><div class="postForm">
- <label>Trimite către<select id="recipient" aria-label="Destinatar"></select></label>
- <textarea id="letter" rows="3" maxlength="240" placeholder="O urare sau un gând bun…" aria-label="Mesaj"></textarea>
+ <div id="postPane" hidden><div class="postForm">
+ <h2><img src="/assets/owl.webp" alt="">Owl Post</h2>
+ <label>Către<select id="recipient" aria-label="Destinatar"></select></label>
+ <textarea id="letter" rows="4" maxlength="240" placeholder="O urare sau un gând bun…" aria-label="Mesaj"></textarea>
  <label><input id="postSigned" type="checkbox" checked> Semnează cu numele meu</label>
  <p>Fără semnătură, numele e ascuns destinatarului. Nu trimite date sensibile.</p>
  <button class="gold" id="sendOwl">Trimite bufnița</button><p role="status" id="postMsg"></p></div>
