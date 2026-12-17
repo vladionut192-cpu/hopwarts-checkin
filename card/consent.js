@@ -5,21 +5,11 @@
  const area=document.createElement('section')
  area.id='sharing'
  area.innerHTML=`
- <style>
- #sharing{max-width:510px;margin:12px auto;font:17px/1.35 Georgia,serif}
- #sharing [hidden]{display:none!important}
- #sharing label{display:flex;align-items:flex-start;text-align:left;gap:12px;padding:12px 0}
- #sharing input{display:block;width:23px;height:23px;flex-shrink:0;accent-color:#e4bb78;margin:2px}
- #sharing button{width:auto;margin:6px;padding:12px;font:600 16px Georgia,serif}
- #sharing button:disabled{opacity:.55}
- #sharing p{font-size:16px;margin:8px 0}
- #sharing section{border-top:1px solid #af8249;padding:14px 0}
- </style>
  <section id="invite" hidden>
- <small>Fotografia de grup · Opțional</small>
+ <details id="groupChoice"><summary>Fotografia de grup · Opțional</summary>
  <label><input type="checkbox" id="allow">Sunt de acord ca Hops Gallery să păstreze acest card cu fotografia și numele meu și să îl includă în postarea publică de grup de după Revelion, pe rețelele sociale.</label>
  <p>Trimitem doar cardul final. Poți participa și fără acord. Îl poți retrage aici, de pe acest dispozitiv, sau contactând Hops Gallery.</p>
- <button id="submitCard" disabled>Trimite cardul pentru postare</button>
+ <button id="submitCard" disabled>Trimite cardul pentru postare</button></details>
  </section>
  <div role="status" id="sharingStatus"></div>
  <section id="savedCards" hidden></section>`
@@ -67,7 +57,8 @@
  function sync(){
   if(!area.isConnected)return
   $('invite').hidden=!quiz||$('portrait').hidden||$('download').hidden
-  $('submitCard').disabled=sending||!$('allow').checked
+  if($('invite').hidden)$('groupChoice').open=false
+  $('submitCard').disabled=sending||!$('allow').checked||$('invite').hidden
   $('allow').disabled=sending
  }
  $('allow').onchange=sync
