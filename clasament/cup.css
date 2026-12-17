@@ -1,5 +1,8 @@
 body{font-family:Caslon,Georgia,serif;grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 50% 0,#452d19,transparent 58vh),#100e10}
-h1 img{display:block;width:min(62vw,39vh);margin:auto;border-radius:0;mix-blend-mode:normal}
+.eventLogo{width:min(60vw,33vh);margin:1.5vh auto 1vh}
+.eventLogo img{display:block;width:100%;margin:auto;border-radius:0;mix-blend-mode:normal}
+.eventLogo img+img{width:63%;margin-top:1%;transform:rotate(-4deg)}
+@media(orientation:landscape){body:has(.games[hidden]) main,html:fullscreen main{max-width:122vh}}
 #state{margin:1vh 0 2vh;font-style:normal;font-size:clamp(18px,2.4vh,36px)}
 main{width:min(90vw,132vh);gap:1vw}
 main article{aspect-ratio:444/874;min-width:0;clip-path:none;padding:0;border:0;box-shadow:none;background:url('/assets/case.webp') var(--pos) center/400% 100% no-repeat;container-type:inline-size;text-shadow:0 2px 5px #000,0 0 8px #000;color:#fff4d6}
