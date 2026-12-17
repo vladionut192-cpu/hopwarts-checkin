@@ -121,7 +121,7 @@ window.evening=(()=>{
     scoresAt=Date.now()
     window.cupaScores().then(data=>{
      const index=H.indexOf(user.house)
-     if(!root.hidden&&data.scores[index]>scores[index])magic.burst(document.querySelector('.welcome .pennant'),index)
+     if(!root.hidden&&data.scores[index]>scores[index])magic.burst(document.querySelector('.welcome .houseBanner'),index)
      scores=data.scores
      task()
     }).catch(()=>{})

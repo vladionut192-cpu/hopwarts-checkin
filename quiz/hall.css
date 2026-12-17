@@ -24,7 +24,14 @@ body:has(#waiting:not([hidden])) main>footer{display:none}
 #alert:not(:empty){border:1px solid var(--line);background:#16263b;padding:12px 10px;margin:12px auto;border-radius:8px}
 #alert a.entry{padding:14px 31px;margin:8px auto 0;display:block}
 #alert:empty{display:none}
-.welcome{background:linear-gradient(110deg,var(--house),#0b1321 110%);border-block:1px solid var(--line);padding:8px 14px}
+.welcome{position:relative;isolation:isolate;display:grid;grid-template-columns:37% 1fr;gap:0;align-items:center;width:100%;min-height:110px;padding:0;container-type:inline-size;background:var(--house);text-shadow:0 1px 5px #100900}
+.welcome::before{content:"";grid-area:1/1;width:100%;aspect-ratio:1.11}
+.welcome .houseBanner{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.welcomeText{grid-area:1/2;min-width:0;padding:5.5% 10% 5.5% 0}
+.welcomeText small{display:block;color:#ffdb91;letter-spacing:.16em;font-size:clamp(10px,2.7cqw,14px)}
+.welcomeText h1{font-size:clamp(23px,7.1cqw,43px);line-height:1.08;overflow-wrap:anywhere;margin:3px 0}
+.welcomeText a{display:inline-block;font-size:clamp(17px,4.4cqw,23px);line-height:1.25;color:#ffe7b0;padding:9px 0;margin:-7px 0}
+
 #unveil{background:radial-gradient(ellipse at 50% 30%,var(--house),#080f1d 75%);overflow:auto;align-content:safe center}
 #dock{background:#0e1929fa;border-color:#ad8749;box-shadow:0 -6px 26px #05091566;justify-content:center}
 #dock a,#dock button{flex:1;max-width:118px;position:relative;display:grid;place-items:center;gap:5px;font:500 clamp(11px,3.2vw,14px)/1.2 system-ui;color:#ebdeca;padding:6px 0}
