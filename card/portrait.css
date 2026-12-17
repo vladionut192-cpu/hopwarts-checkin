@@ -13,7 +13,7 @@
  background:#17263b;cursor:pointer;touch-action:manipulation
 }
 #portrait button svg{width:21px;height:21px;flex-shrink:0}
-#portrait button.photoMain,#sharing #submitCard{background:linear-gradient(130deg,#ffe4a3,#dfac60);color:#281b0c}
+#portrait button.photoMain{background:linear-gradient(130deg,#ffe4a3,#dfac60);color:#281b0c}
 #portrait button.photoText{background:none;border-color:transparent;font-size:15px;color:#edcf98;text-decoration:underline;text-underline-offset:4px}
 #portrait button:enabled:active,#sharing button:enabled:active{transform:scale(.98)}
 #portrait button:disabled,#sharing button:disabled{opacity:.55}
@@ -21,8 +21,4 @@
 #portrait #adjust input{flex:1;min-width:0;height:44px;padding:0;margin:0;accent-color:#e4b772}
 #portrait #tools,#portrait #result{margin:12px auto 0}
 #portrait #privacy{font-size:14px}
-#sharing section{border-top:1px solid #af82497a;padding:14px 0}
-#sharing summary{text-align:left;cursor:pointer;padding:9px 0;color:#ffdf9f;font:600 16px/1.4 system-ui}
-#sharing label{display:flex;align-items:flex-start;text-align:left;gap:12px;padding:12px 0}
-#sharing input{display:block;width:23px;height:23px;flex-shrink:0;accent-color:#e4bb78;margin:2px}
-#sharing #invite p{text-align:left;margin-bottom:16px}
+#sharing #postInfo{font-size:14px;color:#dfcfb9}

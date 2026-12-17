@@ -6,14 +6,12 @@
  area.id='sharing'
  area.innerHTML=`
  <section id="invite" hidden>
- <details id="groupChoice"><summary>Fotografia de grup · Opțional</summary>
- <label><input type="checkbox" id="allow">Sunt de acord ca Hops Gallery să păstreze acest card cu fotografia și numele meu și să îl includă în postarea publică de grup de după Revelion, pe rețelele sociale.</label>
- <p>Trimitem doar cardul final. Poți participa și fără acord. Dacă te răzgândești, spune-le organizatorilor să șteargă portretul sau contactează Hops Gallery.</p>
- <button id="submitCard" disabled>Trimite cardul pentru postare</button></details>
+ <button type="button" id="submitCard" aria-describedby="postInfo">Include-mă în postarea de grup</button>
+ <p id="postInfo">Opțional. Hops Gallery va păstra și publica portretul cu numele tău pe rețelele sociale.</p>
  </section>
  <div role="status" id="sharingStatus"></div>`
  $('portrait').after(area)
- let sending=false
+ let sending=false,sent=false,revision=0
  const say=message=>$('sharingStatus').textContent=message
  async function request(op,fields){
   const form=new FormData()
@@ -26,15 +24,14 @@
  function sync(){
   if(!area.isConnected)return
   $('invite').hidden=!quiz||$('portrait').hidden||$('download').hidden
-  if($('invite').hidden)$('groupChoice').open=false
-  $('submitCard').disabled=sending||!$('allow').checked||$('invite').hidden
-  $('allow').disabled=sending
+  $('submitCard').disabled=sending||sent||$('invite').hidden
+  $('submitCard').hidden=$('postInfo').hidden=sent
  }
- $('allow').onchange=sync
- window.resetCardConsent=()=>{$('allow').checked=false;sync()}
+ window.resetCardConsent=()=>{revision++;sent=false;say('');sync()}
  new MutationObserver(sync).observe($('portrait'),{attributes:true,subtree:true,attributeFilter:['hidden']})
  $('submitCard').onclick=async()=>{
-  if(sending||!$('allow').checked||$('invite').hidden||!quiz)return
+  if(sending||sent||$('invite').hidden||!quiz)return
+  const current=revision
   const token=localStorage.playerKey
   if(!token){say('Intră din nou în quiz.');return}
   sending=true;sync();say('Se trimite cardul…')
@@ -46,9 +43,9 @@
    if(!card)throw Error()
    const result=await request('send',{token,receipt,card,consent:version})
    if(!result.ok)throw Error()
-   say('Card primit! Dacă îl modifici, trimite-l din nou pentru a înlocui copia.')
-  }catch{say('Trimiterea nu a putut fi confirmată. Verifică internetul și încearcă din nou.')}
-  finally{sending=false;$('allow').checked=false;sync()}
+   if(current===revision){sent=true;say('Card primit! Mulțumim.')}
+  }catch{if(current===revision)say('Trimiterea nu a putut fi confirmată. Verifică internetul și încearcă din nou.')}
+  finally{sending=false;sync()}
  }
  sync()
 })()

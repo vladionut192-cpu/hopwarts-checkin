@@ -13,7 +13,7 @@ window.portraitEditor=(()=>{
     <button type="button" id="take">${icon('M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0')}Selfie</button>
     <button type="button" id="choose">${icon('M3 4h18v16H3z M3 17l5-5 4 4 4-5 5 6 M10 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0')}Galerie</button>
    </div>
-   <p id="privacy">Fotografia este opțională. Rămâne în această filă.</p>
+   <p id="privacy">Fotografia este opțională. Doar tu o vezi până alegi să o trimiți.</p>
    <button type="button" id="cancelPhoto" class="photoText" hidden>Înapoi la încadrare</button>
   </div>
   <div id="adjust" hidden>
@@ -48,7 +48,6 @@ window.portraitEditor=(()=>{
   el('#privacy').hidden=replacing
   el('#result').hidden=el('#download').hidden=editing||!ready
   c.style.touchAction=adjust?'none':'auto'
-  c.style.width=editing?'':'min(260px,85%)'
  }
  function paint(){
   window.resetCardConsent?.()

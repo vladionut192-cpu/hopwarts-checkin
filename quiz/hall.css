@@ -83,9 +83,11 @@ main>header button{background:#121d31;color:#f6da9e;border-color:var(--line);mar
 #director .panel details{margin-bottom:0}
 #director details summary{min-height:44px}
 #director details:not([open]) summary{padding-bottom:6px}
-#passport{background:linear-gradient(140deg,#1d2b40,#0e1728);border:1px solid var(--line)}
+#passport{background:none;border:0;outline:0;box-shadow:none;padding:0}
 #passport #cardHouse{display:none}
 #passport #portrait,#passport #portrait canvas{margin-top:0}
-#passport #portrait canvas{max-width:min(100%,36svh)}
+#passport #portrait{max-width:100%}
+#passport #portrait canvas{width:min(100%,58svh,540px);max-width:100%}
+#passport #tools,#passport #result{max-width:440px;margin-inline:auto}
 #app #names button:disabled{opacity:.78}
 @media(max-width:350px){#names{grid-template-columns:1fr}}
