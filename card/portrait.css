@@ -21,4 +21,4 @@
 #portrait #adjust input{flex:1;min-width:0;height:44px;padding:0;margin:0;accent-color:#e4b772}
 #portrait #tools,#portrait #result{margin:12px auto 0}
 #portrait #privacy{font-size:14px}
-#sharing #postInfo{font-size:14px;color:#dfcfb9}
+#portrait #postInfo{font-size:14px;color:#dfcfb9;margin:6px auto 14px}

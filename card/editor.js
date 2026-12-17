@@ -156,8 +156,9 @@ window.portraitEditor=(()=>{
   clear()
  }
  el('#finish').onclick=()=>{
-  if(!photo||!frame)return
+  if(!editing||!photo||!frame||replacing||root.hidden)return
   editing=false;paint();remember()
+  window.sendConfirmedPortrait?.()
   el('#download').focus({preventScroll:true})
  }
  el('#edit').onclick=()=>{editing=true;paint();remember()}
