@@ -110,7 +110,7 @@ function tick(){
  document.body.style.setProperty('--glow',reveal?tones[h]:'#a34c0c')
  if(reveal&&lastHouse!==at){
   lastHouse=at
-  if(elapsed<9000)play(h)
+  if(elapsed<9000){play(h);magic.burst($('figure'),h)}
  }
  if(reveal&&$('crest').dataset.house!==String(h)){
   $('crest').src='/clasament/'+'GSRH'[h]+'.png'

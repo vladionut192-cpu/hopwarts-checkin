@@ -96,7 +96,7 @@ function nightView(s){
    const i=H.indexOf(s.house),el=document.createElement('section')
    el.id='unveil';el.innerHTML='<div class="flag" style="--pos:'+i*100/3+'%"></div><h1>'+s.house+'!</h1><p>Bun venit în casa ta, '+esc(s.label)+'!</p><button class="entry">Creează-ți portretul magic</button><button class="quiet">Mai târziu</button>'
    el.onclick=ev=>{if(ev.target.tagName==='BUTTON'){el.remove();if(ev.target.classList.contains('entry')){document.querySelector('[data-tab=pass]').click();$('#passport').scrollIntoView()}}}
-   document.body.append(el);localStorage[k]='1'
+   document.body.append(el);magic.burst(el.querySelector('.flag'),i);localStorage[k]='1'
   }
   if(s.stage!=='lobby')$('#unveil')?.remove()
   const enabled=e.midnight&&s.now>=e.midnight

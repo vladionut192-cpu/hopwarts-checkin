@@ -70,7 +70,7 @@ window.evening=(()=>{
    by(btn.dataset.tab+'Pane').hidden=name!==btn.dataset.tab
   }
   by('passport').hidden=!!admin||tab!=='pass'||root.hidden
-  if(name==='post')inbox()
+  if(name==='post'){by('owlNotice')?.remove();inbox()}
   if(name==='map')sync()
  }
  for(const btn of root.querySelectorAll('[data-tab]'))btn.onclick=()=>switchTo(btn.dataset.tab)
@@ -91,33 +91,47 @@ window.evening=(()=>{
  function renderMap(v){
 
   by('moment').hidden=true
-  by('route').innerHTML=[0,1,2,3,4,5,6,12,7,8,9,10,11].map((i,position)=>{
-   const [name,desc,dest]=route[i],link=dest==='/clasament/'?dest+'#proba-'+i:dest
-   const open=v.opened.includes(i),live=v.current===i&&i!==0
-   return '<article class="'+(live?'active':'')+'"><i>'+String(position+1).padStart(2,'0')+'</i><div><small>'+(live?'Acum':v.done?.includes(i)?'Finalizat':open?'Deschis':'Sigilat')+'</small><b>'+(open||admin?name:'Moment surpriză')+'</b>'+(open?'<div>'+desc+'</div>':'')+(link&&live?'<a href="'+link+'">Deschide</a> ':'')+(admin&&!live?'<button data-step="'+i+'">Dă startul</button>':'')+'</div></article>'
-  }).join('')
+  drawTrail(v,route)
+ }
+ let notified=0
+ function mailCount(n){
+  const post=document.querySelector('#dock [data-page=post]')
+  if(n)post.dataset.unread=n
+  else delete post.dataset.unread
+  post.setAttribute('aria-label',n?'Poștă · mesaje necitite '+n:'Poștă')
+  if(!n||tab==='post')by('owlNotice')?.remove()
+  else if(n>notified&&!document.hidden&&!root.hidden&&!by('unveil')&&!by('celebrate')?.matches(':not([hidden])')){
+   by('owlNotice')?.remove()
+   const notice=document.createElement('button')
+   notice.id='owlNotice'
+   notice.innerHTML='<img alt="" src="/assets/owl.webp"><div>'+(n===1?'Ai primit o scrisoare!':'Ai '+n+' scrisori necitite')+'<span>Deschide poșta →</span></div>'
+   notice.onclick=()=>{notice.remove();jump('post')}
+   document.body.append(notice)
+   setTimeout(()=>notice.remove(),6000)
+  }
+  if(!n||tab==='post'||by('owlNotice'))notified=n
  }
  async function sync(){
   if(loading||root.hidden||document.hidden)return
   loading=true
   try{
-   const v=await api('map',{after:lastSeen})
-   if(!admin&&user&&Date.now()-scoresAt>30000){
+   const after=lastSeen
+   const v=await api('map',{after})
+   if(!admin&&user&&Date.now()-scoresAt>7000){
     scoresAt=Date.now()
     window.cupaScores().then(data=>{
+     const index=H.indexOf(user.house)
+     if(!root.hidden&&data.scores[index]>scores[index])magic.burst(document.querySelector('.welcome .pennant'),index)
      scores=data.scores
      task()
     }).catch(()=>{})
    }
    if(root.hidden)return
-   if(!map||map.rev!==v.rev)renderMap(v)
+   if(!map||map.current!==v.current||map.phase!==v.phase||String(map.opened)!==String(v.opened)||String(map.done)!==String(v.done))renderMap(v)
    map=v
    by('eventMsg').textContent=''
-   const post=document.querySelector('#dock [data-page=post]')
-   if(v.unread)post.dataset.unread=v.unread
-   else delete post.dataset.unread
-   post.setAttribute('aria-label',v.unread?'Poștă · mesaje necitite '+v.unread:'Poștă')
-   root.querySelector('[data-tab=post]').textContent='Owl Post'+(v.unread?' ('+v.unread+')':'')
+   if(after!==lastSeen)return
+   mailCount(v.unread||0)
    if(tab==='post'&&v.unread)await inbox()
   }catch(e){warn(e)}finally{loading=false}
  }
@@ -151,6 +165,7 @@ window.evening=(()=>{
     })
     by('inbox').append(box)
    }
+   mailCount(0)
    if(v.letters.length)lastSeen=Number(localStorage[stampKey+'read']=v.letters[0].sent)
   }catch(e){warn(e)}finally{reading=false}
  }
@@ -164,14 +179,14 @@ window.evening=(()=>{
   finally{by('sendOwl').disabled=false}
  }
  setInterval(sync,8000)
- window.eveningHide=()=>{root.hidden=true;by('passport').hidden=true}
+ window.eveningHide=()=>{by('owlNotice')?.remove();root.hidden=true;by('passport').hidden=true}
  return s=>{
   user=s
   const allowed=s.stage==='lobby'||s.stage==='done'
   if(!allowed){window.eveningHide();return}
   const key=s.id+'-'+(admin?'host':s.label)
   if(key!==resetKey){
-   by('mission').classList.remove('stamped');resetKey=key;tab=admin?'map':'pass';map=null
+   by('mission').classList.remove('stamped');resetKey=key;notified=0;tab=admin?'map':'pass';map=null
    stampKey='party-'+s.id+'-'+(storePlayer.cardNumber||s.label)
    lastSeen=Number(localStorage[stampKey+'read']||0)
    missionIndex=Number(localStorage[stampKey]??((Number(storePlayer.cardNumber)||1)*17%missions.length))

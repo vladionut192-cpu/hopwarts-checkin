@@ -2,7 +2,7 @@
 <html lang="ro">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cupa Caselor · Hopwarts 2027</title><link rel="stylesheet" href="/night.css"><script src="/night.js"></script>
+<title>Cupa Caselor · Hopwarts 2027</title><link rel="stylesheet" href="/night.css"><link rel="stylesheet" href="/assets/magic.css"><script src="/assets/magic.js"></script><script src="/night.js"></script>
 <link rel="icon" href="/favicon.ico">
 <style>
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ body:before{z-index:3}
 .game :focus-visible{outline:2px solid #ffdfa3;outline-offset:4px}
 :fullscreen .games{display:none}
 @media(max-width:600px){.game{grid-template-columns:72px minmax(0,1fr);padding:20px 0;gap:15px}.game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game details[open] ul{margin-left:-80px}.game a{padding:12px 16px}}
-</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css"><link rel="stylesheet" href="/assets/midnight.css">
+</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css?v=9"><link rel="stylesheet" href="/assets/midnight.css">
 <header>Hopwarts ✦ Revelion 2027</header>
 <button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
 <h1><img src="/assets/cupa.svg" alt="Cupa Caselor"></h1>
@@ -106,7 +106,7 @@ body:before{z-index:3}
 <details><summary>Reguli și punctaj</summary><ul><li>Folosiți același telefon pentru toate casele. Porniți cronometrul și treceți la următoarea frică după fiecare răspuns corect.</li><li>30 de puncte pentru fiecare frică ghicită, maximum 5 pe rundă. Puteți sări peste un bilet fără puncte.</li></ul></details><a href="/boggart/">Extrage bilete</a></div></div>
 </section>
 <footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
-<script src="/vraji/scor.js?v=6"></script><script>
+<script src="/clasament/glass.js"></script><script src="/vraji/scor.js?v=6"></script><script>
 const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'], colors=['#85222b','#15523e','#203f69','#9b640e'];
 const main=document.querySelector('main'),note=document.querySelector('#time');
 let last='',previous
@@ -161,7 +161,7 @@ function draw(data){
  if(data.phase==='final')document.getElementById('state').textContent='Rezultat final · '+winners.join(' · ')
  main.innerHTML=[0,1,2,3].sort((a,b)=>s[b]-s[a]).map(i=>{
  const rank=1+s.filter(n=>n>s[i]).length;
- return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
+ return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><div class="relics"><i aria-hidden="true"></i>'+hourglass(i,s[i],previous?.[i])+'</div><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
  }).join('')
  if(!previous&&location.hash.startsWith('#proba-'))requestAnimationFrame(openRules)
  if(previous){
@@ -169,6 +169,7 @@ function draw(data){
    const k=+node.dataset.house,diff=s[k]-previous[k]
    if(diff){
     const tag=document.createElement('b');tag.className='gain';tag.textContent=(diff>0?'+':'')+diff
+    if(diff>0)magic.burst(node.querySelector(".hourglass"),k)
     node.append(tag);setTimeout(()=>tag.remove(),3200)
    }
   }

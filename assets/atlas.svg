@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" fill="none" stroke="#674421" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <g id="fir"><path d="M0 0v26m0-26-5 10 3-1-5 9 4-2-5 7 8-2 8 2-5-7 4 2-5-9 3 1Z"/><path stroke-width=".7" d="m0 7 3 2-3 3 5 4-5 1 5 4"/></g>
+ <g id="copse"><use href="#fir" transform="translate(2 5) scale(.8)"/><use href="#fir" x="14"/><use href="#fir" transform="translate(24 9) scale(.7)"/></g>
+ <g id="spire"><path d="M1 55V24l-3-3L6 3l8 18-3 3v31M-2 21h16M1 24h10M6 3v-6l8 2-8 2M4 27v4m4-4v4M3 36v9m2-9v9m2-9v9"/></g>
+ <g id="rose"><circle r="28"/><circle r="25"/><circle stroke-dasharray=".6 2.4" r="22"/><path d="M-19-19 0-5 19-19 5 0 19 19 0 5-19 19-5 0Z"/><path fill="#f3d9a5" d="M0-36 6-6 34 0 6 6 0 36-6 6-34 0-6-6Z"/><path fill="#79502a" d="M0 0V-36L6-6ZM0 0H34L6 6ZM0 0V36L-6 6ZM0 0H-34L-6-6Z"/><circle r="4" fill="#e1ba7d"/></g>
+ <path id="wave" d="M0 0q4 4 8 0t8 0 8 0 8 0"/>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" opacity=".22" stroke-width=".6"/></pattern>
+</defs>
+<rect x="5" y="5" width="350" height="450" fill="url(#grid)" stroke-width="2"/>
+<path d="M24 10H336q0 14 14 14V436q-14 0-14 14H24q0-14-14-14V24Q24 24 24 10Z"/>
+<g opacity=".68">
+ <use href="#rose" transform="translate(303 58) scale(.95)"/>
+ <text x="299" y="21" fill="#694821" stroke="none" font-family="Georgia" font-size="10">N</text>
+ <use href="#copse" x="25" y="103"/><use href="#copse" x="52" y="104"/>
+ <use href="#copse" x="39" y="122"/><use href="#copse" x="23" y="139"/>
+ <use href="#copse" x="279" y="237"/><use href="#copse" x="310" y="248"/>
+ <use href="#copse" x="293" y="259"/><use href="#copse" x="314" y="289"/>
+ <path d="m129 107 23-25 7 7 13-21 25 32 9-9 19 21m-79-23 5 2 4-5 4 5m5-9 5-1 4-6 5 7 3-2m-7 1 11 18m-14-13 9 13m-10-6 4 8"/>
+ <path d="M24 260Q61 249 83 281T159 314Q174 330 155 333Q133 342 99 315Q87 312 77 326T50 364Q35 382 15 371M17 267Q54 250 83 288M31 371Q44 365 49 353"/>
+ <use href="#wave" x="35" y="283"/><use href="#wave" x="47" y="292"/><use href="#wave" x="23" y="307"/><use href="#wave" x="34" y="319"/><use href="#wave" x="19" y="343"/><use href="#wave" x="94" y="307"/>
+ <g transform="translate(56 419)">
+ <use href="#spire" transform="translate(-29 -40) scale(.68)"/><use href="#spire" transform="translate(-19 -52) scale(.88)"/><use href="#spire" transform="translate(4 -62)"/><use href="#spire" transform="translate(23 -41) scale(.72)"/>
+ <path fill="#eed09b" d="M-19 0v-22l13-14 11 13h16l6 7V0Z"/>
+ <path d="M-19-22H5v22M-11 0v-11q4-9 8 0V0m12-16v7m4-7v7m5-7v7m5-7v7M-33 0h69M-39 4h60M-12 8h43"/>
+ </g>
+ <path stroke-dasharray="3 4" opacity=".36" d="M26 50 326 410M43 426 315 28M180 11v432M12 230h336"/>
+</g></svg>
