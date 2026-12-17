@@ -39,11 +39,9 @@ main{
 #tips{width:min(90%,375px);padding:18px 24px;color:#ffedc8;background:#131e38;border:3px double #b79558;border-radius:18px}
 #tips p{font:17px/1.45 Georgia}
 #tips::backdrop{background:#040919dc}
-main:has(#quizNotice:not([hidden])){grid-template-rows:auto auto auto minmax(0,1fr) auto}
-#quizNotice{font-size:17px;padding:6px 12px;margin:0 auto}
 @media(max-height:620px){#practice{margin:0 auto}#status{min-height:34px}}
 @media(orientation:landscape) and (max-height:560px){
- main,main:has(#quizNotice:not([hidden])){min-height:230px;grid-template-columns:47% 53%;grid-template-rows:repeat(4,auto);align-items:center}
+ main{min-height:230px;grid-template-columns:47% 53%;grid-template-rows:repeat(4,auto);align-items:center}
  #arena{grid-column:2;grid-row:1/5;align-self:stretch}
  #progress{gap:5px}#progress i{width:6px}
  #name{font-size:26px}#status{min-height:0}

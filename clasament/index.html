@@ -144,9 +144,8 @@ function draw(data){
  const key=JSON.stringify([s,data.phase,data.current,data.done,data.midnight,data.finalAt])
  if(!tvMode)night.update(data,data.now,s)
  for(const [idx,item] of list.entries()){
-  const step=night.games[idx],on=data.current===step
-  item.querySelector('.statusTag').textContent=' · '+night.status(data,step)
-  item.classList.toggle('now',on)
+  const step=night.games[idx]
+  item.querySelector('.statusTag').textContent=data.current===step?'':' · '+night.status(data,step)
   item.querySelectorAll('a').forEach(a=>a.hidden=!night.available(data,step)||preview)
  }
 
@@ -156,7 +155,7 @@ function draw(data){
  last=key;
  const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=s.every(x=>!x);
  document.getElementById('state').textContent=start?(data.phase==='games'?'Alege o probă și joacă!':'Cele patru case așteaptă prima probă'):winners.length===4?'Egalitate între cele patru case':winners.length>1?'La egalitate pe primul loc · '+winners.join(' · '):winners[0]+' conduce competiția';
- if(!['arrival','closed','final'].includes(data.phase))document.getElementById('state').textContent=night.label(data)
+ if(['hat','pause'].includes(data.phase))document.getElementById('state').textContent=night.phases[data.phase]
  if(data.phase==='final')document.getElementById('state').textContent='Rezultat final · '+winners.join(' · ')
  main.innerHTML=[0,1,2,3].sort((a,b)=>s[b]-s[a]).map(i=>{
  const rank=1+s.filter(n=>n>s[i]).length;

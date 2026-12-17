@@ -15,15 +15,6 @@
     location.replace('/quiz/');return
    }
    document.documentElement.classList.remove('checking')
-   if(!host&&step){
-    let link=document.getElementById('quizNotice')
-    if(!link&&e.current===4){
-     link=document.createElement('a');link.id='quizNotice';link.href='/quiz/';link.className='entry'
-     link.textContent='Quizul este activ · Intră acum →'
-     document.querySelector('main').prepend(link)
-    }
-    if(link)link.hidden=e.current!==4
-   }
    if(!host)night.update(e,v.now,v.scores)
   }catch{location.replace('/quiz/')}
   finally{checking=false}

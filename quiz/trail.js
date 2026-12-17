@@ -26,7 +26,7 @@ window.drawTrail=(v,route)=>{
   const [name,desc,dest]=route[i],live=night.available(v,i)||i===v.current&&i!==0
   const href=dest==='/clasament/'?dest+'#proba-'+i:dest
   for(const btn of root.querySelectorAll('.stop'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.stop)===i))
-  const status=v.done.includes(i)?'Încheiat':live&&i!==v.current?'Joacă liber':live?'Acum în sală':i===here?'Ești aici':'Descoperit'
+  const status=v.done.includes(i)?'Încheiat':live&&i!==v.current?'Joacă liber':live?'Disponibilă':i===here?'Ești aici':'Descoperit'
   const cta=i===11&&!night.demo&&!document.getElementById('capsuleLink').hidden?'<a class="entry" href="/capsula/">Scrie-ți pentru 2027</a>':live&&href?'<a class="entry" href="'+href+'">'+(dest==='/clasament/'?'Vezi regulile':'Deschide proba')+'</a>':live&&i===4?'<button class="entry" onclick="window.scrollTo(0,0)">Înapoi la quiz</button>':''
   root.querySelector('.chapter').innerHTML='<small>'+status+' · '+(order.indexOf(i)+1)+' / '+order.length+'</small><h3>'+name+'</h3><p>'+(v.done.includes(i)?'Proba s-a încheiat. Punctajul este în Cupa Caselor.':i===1&&!live?'Pălăria ți-a ales casa. O găsești în pașaport.':desc)+'</p>'+cta
  }

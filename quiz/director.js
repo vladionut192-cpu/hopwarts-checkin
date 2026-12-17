@@ -183,9 +183,7 @@ function nightView(s){
   $('#alert').hidden=s.stage!=='lobby'
   if(key!==noticeKey){
    noticeKey=key
-   const dest=night.routes[e.current]
-   if(night.games.includes(e.current)&&!document.hidden)window.scrollTo(0,0)
-   $('#alert').innerHTML=enabled&&!night.demo&&!night.games.includes(e.current)&&!['pause','final'].includes(e.phase)?'<a href="/capsula/">Scrie-ți pentru 2027 →</a>':e.phase==='pause'?'Pauză · revenim în curând':e.phase==='final'?'<a href="/clasament/">Vezi clasamentul final →</a>':night.games.includes(e.current)?'<small>Acum în sală</small><br>'+night.names[e.current]+(dest&&e.current!==4?'<a class="entry" href="'+dest+'">Participă →</a>':e.current===4?' · întrebările apar aici':'<a href="/clasament/#proba-'+e.current+'">Regulament →</a>'):''
+   $('#alert').innerHTML=enabled&&!night.demo&&!night.games.includes(e.current)&&!['pause','final'].includes(e.phase)?'<a href="/capsula/">Scrie-ți pentru 2027 →</a>':e.phase==='pause'?'Pauză · revenim în curând':e.phase==='final'?'<a href="/clasament/">Vezi clasamentul final →</a>':''
   }
   night.update(e,s.now,s.scores)
  }
