@@ -33,10 +33,8 @@ body:before{z-index:3}
 .games{width:min(100%,1040px);min-width:0;margin:clamp(36px,6vh,72px) auto 0;text-align:left}
 .games h2{display:flex;gap:18px;align-items:center;text-align:center;justify-content:center;margin:0 auto 24px;font:600 clamp(24px,3vw,40px) Cinzel,Georgia}
 .games h2:before,.games h2:after{content:"";flex:1;height:1px;background:#a77b4280}
-.game{display:grid;grid-template-columns:104px 1fr;gap:clamp(16px,3vw,36px);padding:24px clamp(4px,2vw,24px);align-items:start;border-bottom:1px solid #b68b4c55}
-.game img{border-radius:3px;mix-blend-mode:normal;box-shadow:0 6px 20px #0006;transform:rotate(-3deg)}
-.game:nth-of-type(2) img{transform:rotate(3deg)}
-.game:nth-of-type(3) img{transform:none;box-shadow:none;margin-top:8px}
+.game{display:grid;grid-template-columns:clamp(120px,16vw,172px) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:24px clamp(4px,2vw,24px);align-items:start;border-bottom:1px solid #b68b4c55}
+.game img{height:auto;mix-blend-mode:normal;border-radius:0;filter:drop-shadow(0 6px 6px #0005)}
 .game small{color:#dfb879;font:600 13px/1.5 Cinzel,Georgia;letter-spacing:.08em}
 .game h3{margin:5px 0 8px;font:600 clamp(19px,2.4vw,29px)/1.25 Cinzel,Georgia}
 .game p,.game li{margin:6px 0;color:#eadac0;font-size:clamp(18px,1.6vw,22px);line-height:1.35}
@@ -46,7 +44,14 @@ body:before{z-index:3}
 .game a:hover{background:#ffdfa3}
 .game :focus-visible{outline:2px solid #ffdfa3;outline-offset:4px}
 :fullscreen .games{display:none}
-@media(max-width:600px){.game{grid-template-columns:72px minmax(0,1fr);padding:20px 0;gap:15px}.game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game details[open] ul{margin-left:-80px}.game a{padding:12px 16px}}
+@media(max-width:600px){.game{grid-template-columns:clamp(82px,24vw,116px) minmax(0,1fr);padding:20px 0;gap:0 14px}
+.game>div{display:contents}
+.game img{grid-row:1/3;align-self:center}
+.game small{align-self:end}
+.game h3{overflow-wrap:anywhere}
+.game p,.game details,.game a{grid-column:1/-1}
+.game a{justify-self:start}
+.game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game a{padding:12px 16px}}
 </style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css?v=12"><link rel="stylesheet" href="/assets/midnight.css">
 <header>Hops Gallery ✦ Galați</header>
 <button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
@@ -57,21 +62,21 @@ body:before{z-index:3}
 <section class="games" aria-labelledby="games-title">
 <h2 id="games-title">Jocurile serii</h2>
 <div class="game">
-<img src="/clasament/dobby.jpg" alt="Panoul cu Dobby și ținta rotundă">
+<img src="/clasament/probe/soseta.webp" width="384" height="384" loading="lazy" decoding="async" alt="Șosetă în zbor printr-un cerc auriu">
 <div><small>01 ✦ 3 jucători pe casă</small>
 <h3>Free Dobby · Sock Toss</h3>
 <p>Ajută-l pe Dobby să devină liber! Aruncă șosetele rulate prin cerc, de la 2 metri. Ai trei încercări.</p>
 <details><summary>Cum se acordă punctele</summary><ul><li>10 puncte pentru fiecare șosetă trecută prin cerc.</li><li>Încă 20 de puncte dacă nimerești toate cele trei aruncări.</li><li>Maximum 150 de puncte pentru fiecare casă.</li></ul></details></div>
 </div>
 <div class="game">
-<img src="/clasament/voldemort.jpg" alt="Panoul cu portretul lui Voldemort">
+<img src="/clasament/probe/nas.webp" width="384" height="384" loading="lazy" decoding="async" alt="Nas prins în centrul țintei">
 <div><small>02 ✦ 3 jucători pe casă</small>
 <h3>Pin the Nose on Voldemort</h3>
 <p>Cu ochii acoperiți, încearcă să fixezi nasul la locul lui. Colegii te pot ghida doar prin voce. Fiecare jucător are o încercare.</p>
 <details><summary>Cum se acordă punctele</summary><ul><li>50 de puncte dacă ești la cel mult 2 cm de țintă.</li><li>30 de puncte pentru o distanță de peste 2 cm și până la 5 cm inclusiv.</li><li>10 puncte dacă depășești 5 cm, dar rămâi la cel mult 10 cm.</li><li>Peste 10 cm nu primești puncte. Maximum 150 de puncte pe casă.</li></ul></details></div>
 </div>
 <div class="game">
-<img src="/assets/icon-512.png" alt="Blazonul Hopwarts">
+<img src="/clasament/probe/quiz.webp" width="384" height="384" loading="lazy" decoding="async" alt="Carte deschisă cu un semn de întrebare auriu">
 <div><small>03 ✦ Toți invitații</small>
 <h3>Quizul Caselor</h3>
 <p>Deschide pașaportul și așteaptă prima întrebare. Ai 15 întrebări contra cronometru.</p>
@@ -79,29 +84,29 @@ body:before{z-index:3}
 <a href="/quiz/">Intră în quiz</a></div>
 </div>
 <div class="game">
-<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M24 8h16m-13 0v17L11 48q-5 9 6 9h30q11 0 6-9L37 25V8M19 38q6-5 13 0t13 0M28 46h1m8 3h1M45 16h10m-5-5v10"/></svg>
+<img src="/clasament/probe/potiune.webp" width="384" height="384" loading="lazy" decoding="async" alt="Flacon cu poțiune verde">
 <div><small>04 ✦ 4 voluntari pe casă</small><h3>Polyjuice Potion · Poțiunea Polisucc</h3><p>Trei pahare cu apă, unul cu votcă. Patru voluntari gustă simultan, iar fiecare casă adversă votează în secret cine a primit votca.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Doar pentru adulți care acceptă în prealabil. Gazda informează fiecare voluntar ce are în pahar. Se poate juca și cu apă cu lămâie în loc de votcă.</li><li>Fiecare casă joacă o dată. 25 de puncte pentru fiecare vot corect și 25 pentru fiecare casă păcălită. Maximum 150.</li></ul></details></div></div>
 <div class="game">
-<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 57Q31 34 47 17M16 48Q13 17 45 7L57 6Q56 24 48 30L36 33L44 34Q33 49 16 48M23 39V26"/></svg>
+<img src="/clasament/probe/pana.webp" width="384" height="384" loading="lazy" decoding="async" alt="Pană albă plutind">
 <div><small>05 ✦ 3 runde</small><h3>Wingardium Leviosa</h3><p>Câte un reprezentant din fiecare casă ține o pană în aer doar suflând. Rămâi pe loc și ține mâinile la spate. Ultima pană care atinge podeaua câștigă.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Schimbați jucătorii după fiecare rundă. Fiecare primește propria pană.</li><li>În fiecare rundă, locurile I–IV primesc 50, 30, 20 și 10 puncte. La egalitate, repetați duelul.</li></ul></details></div></div>
 <div class="game">
-<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path stroke-width="2" d="M52 14L25 49 56 43 35 74M17 29h12m-6-6v12M59 60h14m-7-7v14M57 30h12m-6-6v12"/></svg>
+<img src="/clasament/probe/bagheta.webp" width="384" height="384" loading="lazy" decoding="async" alt="Baghetă trasând o vrajă albastră">
 <div><small>06 ✦ Toți invitații · 5 simboluri</small><h3>Atelierul de vrăji</h3>
 <p>Transformă degetul în baghetă. Pornește de la punctul auriu și trasează simbolul dintr-o singură mișcare. Exersează înainte de start!</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Alege profilul în quiz înainte de start și ține jocul deschis. Ai 10 secunde și două încercări pentru fiecare vrajă.</li><li>Precizia valorează până la 30 de puncte. Se păstrează cea mai bună încercare.</li><li>Casa primește automat media rotunjită a scorurilor celor înscriși la start, inclusiv scorurile zero. Maximum 150 de puncte.</li></ul></details>
 <a href="/vraji/">Încearcă o vrajă</a></div></div>
 <div class="game">
-<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M27 8h24v30L27 56Q9 63 8 45Q8 40 14 36L27 27ZM27 16h24M16 35Q27 39 27 56M51 27Q37 27 39 47"/></svg>
+<img src="/clasament/probe/rufe.webp" width="384" height="384" loading="lazy" decoding="async" alt="Coș cu șosete colorate">
 <div><small>07 ✦ 45 de secunde</small><h3>Dobby’s Laundry · Rufe fermecate</h3><p>Cu mănuși de cuptor pe mâini, caută perechile de șosete din coș. Atenție la șosetele fără pereche strecurate de gazdă!</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Pregătiți 15 perechi și câteva șosete desperecheate. Amestecați același coș înaintea fiecărei case.</li><li>10 puncte pentru fiecare pereche corectă pusă deoparte. Maximum 150.</li></ul></details></div></div>
 <div class="game">
-<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 7h52v50H6ZM6 16h5v9H6m0 15h5v9H6M49 32a17 17 0 1 1-34 0 17 17 0 1 1 34 0M32 16v11m0 10v11M16 32h11m10 0h11M37 32a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>
+<img src="/clasament/probe/seif.webp" width="384" height="384" loading="lazy" decoding="async" alt="Seif întredeschis cu monede de aur">
 <div><small>08 ✦ Seif digital · 120 de secunde</small><h3>Gringotts · Jaful secolului</h3><p>Cinci indicii și trei cifre distincte. Deschideți pașaportul înainte de start, apoi deschideți seiful. Discutați în echipă și trimiteți codul.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Toate casele primesc aceleași indicii. După o încercare greșită, întreaga casă așteaptă 5 secunde.</li><li>Prima casă care descifrează codul câștigă 150 de puncte. La expirarea timpului, seiful își dezvăluie secretul.</li></ul></details><a href="/gringotts/">Intră în seif</a></div></div>
 <div class="game">
-<svg viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="#eac181"><circle cx="44" cy="44" r="42" stroke-opacity=".45"/><circle cx="44" cy="44" r="38" stroke-dasharray="1 4"/><path transform="translate(12 12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 10Q32 21 56 10Q57 50 32 57Q7 49 8 10ZM16 23l10 4q-9 5-10-4ZM48 23l-10 4q9 5 10-4ZM21 45q11-15 22 0Q32 39 21 45Z"/></svg>
+<img src="/clasament/probe/dulap.webp" width="384" height="384" loading="lazy" decoding="async" alt="Dulap cu ochi strălucitori în întuneric">
 <div><small>09 ✦ Mimă · 60 de secunde</small><h3>Boggart · Frica cea mai mare</h3><p>Un jucător citește în secret o frică pe telefon și o mimează fără cuvinte. Colegii ghicesc situația. Doar mimul privește ecranul!</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Folosiți același telefon pentru toate casele. Porniți cronometrul și treceți la următoarea frică după fiecare răspuns corect.</li><li>30 de puncte pentru fiecare frică ghicită, maximum 5 pe rundă. Puteți sări peste un bilet fără puncte.</li></ul></details><a href="/boggart/">Extrage bilete</a></div></div>
 </section>
