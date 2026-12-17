@@ -11,16 +11,17 @@ main h1{margin:6px auto 0}
 #door{transform-style:preserve-3d;transform-origin:13% 50%;transform:translateZ(1px);transition:transform 1.45s .78s cubic-bezier(.45,.02,.17,1)}
 #doorFace{transform:translateZ(13px)}
 #wheel{transform:translateZ(22px);filter:drop-shadow(0 6px 3px #000b);transition:transform .88s cubic-bezier(.55,0,.24,1)}
-#door .edge{position:absolute;inset:13.6%;border-radius:50%;background:linear-gradient(180deg,#141b26,#8794a2 20%,#495362 42%,#161d27 85%,#d1a256);border:2px solid #ab844f;transform:translateZ(var(--z))}
+#door .edge{position:absolute;inset:13.6%;border-radius:50%;background:linear-gradient(180deg,#141b26,#8794a2 20%,#495362 42%,#161d27 85%,#d1a256);transform:translateZ(var(--z))}
 #door .bolt{position:absolute;inset:48% 10% 48% 50%;transform-origin:0 50%;background:linear-gradient(#753710,#fad98a,#ac6b1b,#412210);transform:rotate(var(--angle));transition:transform .35s .48s}
-#vault .hinge{position:absolute;left:8.7%;width:7.6%;top:32%;height:36%;border-radius:12%;border:1px solid #38210c;background:linear-gradient(90deg,#2c1807,#be822e 16%,#ffea99 31%,#8d5011 75%,#321d09);box-shadow:0 4px 5px #0009;transform:translateZ(18px)}
+#vault .hinge{position:absolute;left:8.7%;width:7.6%;top:32%;height:36%;border-radius:12%;border:1px solid #38210c;background:linear-gradient(90deg,#2c1807,#be822e 16%,#ffea99 31%,#8d5011 75%,#321d09);box-shadow:0 4px 5px #0009;transform:translateZ(0);transition:opacity .28s .85s ease-in}
+#vault.open .hinge{opacity:0}
 .hinge:after{content:'';position:absolute;inset:13% -8%;border-block:4px double #341902;background:linear-gradient(90deg,#121723,#b5b8b2 32%,#4e5965 65%,#131923);border-radius:8%}
 #prize{display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:11%;opacity:0;color:#ffefb0;text-shadow:0 3px 4px #280c00,0 0 24px #542500;transition:opacity .4s 1.48s}
 #reward{font:clamp(42px,min(18vw,12svh),112px)/1 Caslon,Georgia,serif}
 #prize span{font:700 clamp(11px,3.4vw,18px) Georgia,serif;letter-spacing:.18em;text-transform:uppercase}
 #vault.open #wheel{transform:translateZ(22px) rotate(215deg)}
 #vault.open #door .bolt{transform:rotate(var(--angle)) translateX(-19%)}
-#vault.open #door{transform:translateZ(1px) rotateY(-82deg)}
+#vault.open #door{transform:translateZ(1px) rotateY(-78deg)}
 #vault.open #prize{opacity:1}
 #vault.instant *{transition:none!important}
 #vault.shake{animation:rattle .36s ease}
