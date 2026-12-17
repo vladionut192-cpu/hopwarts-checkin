@@ -8,7 +8,7 @@
   dock.hidden=false
   return
  }
- const active={clasament:'cup',card:'pass',meniu:'potions',capsula:'map',gringotts:'cup',boggart:'cup',vraji:'cup'}[page]
+ const active={clasament:'cup',card:'pass',meniu:'potions',capsula:'map',gringotts:'cup',boggart:'cup',vraji:'cup',duel:'cup',album:'pass'}[page]
  const links=[
   ['cup','Cupa','/clasament/','M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v6m-5 1h10'],
   ['pass','Pașaport','/quiz/#tab=pass','M3 4h15a2 2 0 0 1 2 2v15H5a2 2 0 0 1-2-2zM6 4v17m7-14 1.4 3.5L18 12l-3.6 1.5L13 17l-1.4-3.5L8 12l3.6-1.5z'],

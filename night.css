@@ -48,3 +48,16 @@ main article b.gain{top:40%;left:18%;width:64%;padding:6px;color:#ffe29e;font-si
 main:has(#director:not([hidden])){display:flex;flex-direction:column}
 main:has(#director:not([hidden])) #app{order:-1}
 main:has(#director:not([hidden])) #msg{order:-2}
+body button.wingedGold,body button.wingedGold:not(.primary){
+ position:fixed;left:40%;top:33%;z-index:36;width:94px;height:60px;display:flex;align-items:center;justify-content:center;
+ margin:0;padding:0;background:transparent;border:0;box-shadow:none;text-shadow:0 2px 6px black;
+ color:#ffe599;font:700 19px Georgia;filter:drop-shadow(0 0 8px #fbb337aa);touch-action:manipulation;opacity:1
+}
+.wingedGold b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:3px double #fff4bf;background:radial-gradient(circle at 30% 23%,#fff5b4,#e8a219 36%,#78360a 77%,#ffda78);color:#fff7c0}
+.wingedGold i{width:24px;height:33px;border-radius:0 90% 15% 90%;background:repeating-linear-gradient(45deg,#fff1bc 0 3px,#c48323 4px 5px);transform-origin:bottom right}
+.wingedGold i:last-child{scale:-1 1;transform-origin:bottom center}
+@media(prefers-reduced-motion:no-preference){.wingedGold i{animation:flutter .17s infinite alternate}}
+@keyframes flutter{to{transform:scaleY(.5)}}
+.socialLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto}
+body .socialLinks a{display:grid;place-items:center;min-height:46px;color:#ffdd97;font:20px Caslon,Georgia;border:1px solid #a87d45;border-radius:9px;padding:8px 14px;text-decoration:none;background:#142136}
+#socialGames{margin:28px auto;text-align:center}#socialGames p{font:17px/1.45 Georgia;color:#efdfc3;max-width:580px}

@@ -48,7 +48,7 @@ window.evening=(()=>{
  root.innerHTML=`
  <div id="tabs"><button data-tab="pass">Pașaport</button><button data-tab="map">Hartă</button><button data-tab="post">Owl Post</button></div>
  <div role="status" id="eventMsg"></div>
- <div id="passPane"><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
+ <div id="passPane"><div class="socialLinks"><a href="/album/">✦ Albumul meu</a><a id="duelLink" hidden href="/duel/">⚔ Duel</a></div><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
  <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>După ceremonie poți alege orice probă. Gazda dă startul quizului.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
  <div id="postPane" hidden><div class="postForm">
  <h2><img src="/assets/owl.webp" alt="">Owl Post</h2>

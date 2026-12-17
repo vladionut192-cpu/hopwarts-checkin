@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albumul vrăjitorilor · Hopwarts</title>
+<link rel="stylesheet" href="/night.css?v=8"><link rel="stylesheet" href="/event.css">
+<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/social.css">
+<script src="/night.js?v=8"></script><script src="/flight.js"></script><script src="/guard.js?v=10"></script>
+<main><header>Hopwarts ✦ Revelion 2027</header><h1>Albumul vrăjitorilor</h1>
+<p id="count"></p>
+<div class="tools"><button id="show" class="primary">Codul meu</button><button id="scan">Scanează</button></div>
+<section id="offer" hidden class="panel">
+<p>Cel care îți scanează codul primește cartea cu numele și casa ta.</p>
+<label id="photoLine"><input type="checkbox" id="photo"> Include și portretul meu confirmat în cartea lui.</label>
+<button id="make" class="primary">Arată codul</button>
+<div id="ticket" hidden><div id="qr"></div><strong id="digits"></strong><p id="expires"></p></div>
+<button id="close">Închide</button></section>
+<section id="reader" hidden class="panel">
+<video playsinline muted id="camera" hidden></video>
+<p id="cameraHint"></p>
+<form id="manual"><label for="pin">Sau introdu cele 8 cifre</label>
+<input id="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required>
+<button class="primary">Adaugă</button></form>
+<button id="stop">Închide</button></section>
+<div id="notice" role="status"></div>
+<div id="collection"></div>
+<dialog id="cardView"><form method="dialog"><button>Închide</button></form><img id="portrait" hidden alt="Portretul invitatului"><h2 id="guest"></h2><p id="house"></p></dialog>
+<div id="msg" role="status"></div>
+</main>
+<script src="/album/qr.js"></script><script src="/album/album.js"></script>
+<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=2"></script></html>

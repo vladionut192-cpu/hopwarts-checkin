@@ -11,6 +11,7 @@
    const e=v.event
    const host=!!v.codes
    const preview=host&&page==='gringotts'&&new URLSearchParams(location.search).has('preview')
+   if(page==='duel'&&(host||e.phase!=='games')||page==='album'&&host){location.replace('/quiz/');return}
    if(!preview&&((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo)))){
     location.replace('/quiz/');return
    }

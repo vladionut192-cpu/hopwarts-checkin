@@ -6,13 +6,15 @@ let rune=0,path=[],guide,ptr=null,particles=[],mark=0,waiting=false
 const starfield=Array.from({length:105},()=>[Math.random()*100,Math.random()*100,Math.random()*.23+.04])
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches
 let advanceTimer,interacted=false
-const gems=runes.map(()=>$('progress').appendChild(document.createElement('i')))
-$('help').onclick=()=>{$('tips').showModal()}
+const duel=typeof fight!=='undefined'
+const gems=duel?[]:runes.map(()=>$('progress').appendChild(document.createElement('i')))
+if(!duel)$('help').onclick=()=>{$('tips').showModal()}
 function announce(text,hit=''){
  $('feedback').textContent=text
  $('feedback').dataset.hit=hit
 }
 function progress(){
+ if(duel)return
  $('name').textContent=runes[rune][0]
  $('points').textContent=admin?'Exercițiu':'✦ '+completed.size+' / '+runes.length
  gems.forEach((gem,i)=>{
@@ -49,7 +51,7 @@ function stroke(pts,color,width){
 const tau=2*Math.PI
 function draw(t){
  requestAnimationFrame(draw)
- if(!guide||document.hidden)return
+ if(!guide||document.hidden||duel&&$('battle').hidden)return
  ctx.setTransform(8,0,0,8,0,0)
  ctx.clearRect(0,0,100,100)
  if(still)t=0
@@ -104,6 +106,7 @@ function point(e){
  return [(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100].map(z=>Math.max(0,Math.min(100,z)))
 }
 pad.onpointerdown=e=>{
+ if(duel&&!fight.canPlay())return
  if(waiting||ptr!==null||!e.isPrimary)return
  const p=point(e)
  if(traceLength(p,guide[0])>13){announce('Începe la punctul auriu.');return}
@@ -123,6 +126,7 @@ pad.onpointerup=async e=>{
  path.push(point(e))
  if(sampleTrace(path).total<8){path=[];announce('Nu ridica degetul');return}
  const normalized=sampleTrace(path,128).line.map(p=>p.map(Math.round))
+ if(duel){if(fight.canPlay())await fight.cast(normalized);return}
  const k=rune
  let success=grade(k,normalized)>0,points=0
  if(success&&!admin&&!completed.has(k)){
@@ -156,7 +160,9 @@ function change(direction){
  interacted=true
  resetPad((rune+runes.length+direction)%runes.length)
 }
+if(duel){fight.init();requestAnimationFrame(draw)}else{
 $('prev').onclick=()=>change(-1)
 $('next').onclick=()=>change(1)
 resetPad(0);requestAnimationFrame(draw);load()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
+}

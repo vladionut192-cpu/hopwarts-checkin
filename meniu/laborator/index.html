@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorul de poțiuni · Hopwarts</title>
+<link rel="stylesheet" href="/night.css?v=8"><link rel="stylesheet" href="/event.css">
+<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/social.css">
+<script src="/night.js?v=8"></script><script src="/flight.js"></script><script src="/guard.js?v=10"></script>
+<main><header>Hopwarts ✦ Revelion 2027</header><h1>Laboratorul de poțiuni</h1>
+<a href="/meniu/">← Meniul de poțiuni</a>
+<p>Inventează o rețetă virtuală. Alege trei ingrediente.</p>
+<div id="cauldron"><div id="brew"><i></i><i></i><i></i></div><b id="level">0 / 3</b></div>
+<div id="ingredients"></div>
+<form id="mix"><label for="title">Numele creației tale</label>
+<input id="title" maxlength="32" placeholder="Ex. Sărutul dragonului" required autocomplete="off">
+<button class="primary" disabled id="create">Amestecă</button></form>
+<section hidden id="recipe"><canvas width="840" height="1050" id="label"></canvas>
+<a id="save" download="Potiunea-mea.png">Descarcă eticheta ↓</a></section>
+<button id="clear">De la zero</button>
+<p>Doar pentru distracție · fără puncte sau comandă la bar.</p>
+<div id="msg" role="status"></div>
+</main>
+<script src="/meniu/laborator/mix.js"></script>
+<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=2"></script></html>

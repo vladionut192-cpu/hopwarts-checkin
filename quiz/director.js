@@ -86,7 +86,7 @@ function director(s){
  (['games','pause','final'].includes(phase)?'<div class="scores">'+scores+'</div>':'')+
  (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case</summary><a class="entry" href="/gringotts/?preview">Vezi animația seifului</a><p>Ascunde în bar cele patru cifre, separat și în ordine amestecată.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong></details>'+night.houses.map((name,i)=>'<p>'+name+(s.safe.unlocked[i]?' · ✓ +150 puncte':' · Seif închis')+'</p>').join('')+'</details>':'')+
  (past?'<details id="announced"><summary>Repartizați · '+hat.seen.length+'</summary>'+past+'</details>':'')+
- (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful și vrăjile se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
+ (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful, vrăjile, duelurile și bila aurie se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
  '<details id="extras"><summary>Mai multe opțiuni</summary><details id="history"><summary>Ultimele scoruri</summary>'+ledger+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
  (!night.demo?'<a href="/capsula/">Expeditorul capsulei</a> · <a href="/card/organizator/">Portrete aprobate</a>':'')+'<div class="panel practice">'+test+'</div></details>'
  for(const [id,value,focused] of draft){
@@ -178,6 +178,7 @@ function nightView(s){
   }
   if(s.stage!=='lobby')$('#unveil')?.remove()
   const enabled=e.midnight&&s.now>=e.midnight
+  document.getElementById('duelLink').hidden=e.phase!=='games'
   $('#capsuleLink').hidden=!enabled||!!night.demo
   const key=[e.phase,e.current,!!enabled].join('/')
   $('#alert').hidden=s.stage!=='lobby'

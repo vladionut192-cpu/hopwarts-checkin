@@ -26,6 +26,7 @@ window.night=(()=>{
  const label=e=>games.includes(e.current)?names[e.current]:phases[e.phase]
  let event,delta=0,scene='',overlay
  function update(e,now,scores){
+  window.dispatchEvent(new CustomEvent('hopnight',{detail:e}))
   event={...e,scores};delta=now-Date.now();show()
  }
  function show(){

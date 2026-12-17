@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duelul vrăjitorilor · Hopwarts</title>
+<link rel="stylesheet" href="/night.css"><link rel="stylesheet" href="/event.css">
+<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/social.css">
+<script src="/night.js?v=8"></script><script src="/guard.js?v=10"></script>
+<main><header>Hopwarts ✦ Revelion 2027</header><h1>Duelul vrăjitorilor</h1>
+<section id="lobby">
+<p>Intrați amândoi aici. Alege un adversar din altă casă. Primul care trasează corect vraja câștigă 5 puncte pentru casă.</p>
+<label for="opponent">Adversarul tău</label><select id="opponent"></select>
+<button class="primary" id="invite">Provoacă la duel</button></section>
+<section hidden id="challenge"><h2 id="who"></h2>
+<p id="info" role="status"></p><button id="accept" class="primary">Acceptă</button><button id="cancel">Refuză</button></section>
+<section id="battle" hidden><div id="clock"></div>
+<canvas id="pad" width="800" height="800" aria-label="Trasează simbolul de la punctul auriu"></canvas>
+<p id="feedback" aria-live="polite"></p></section>
+<section hidden id="outcome"><h2 id="verdict"></h2><button id="back" class="primary">Alt duel</button></section>
+
+<div id="msg" role="status"></div>
+</main>
+<script src="/vraji/rune.js?v=7"></script><script src="/duel/fight.js"></script><script src="/vraji/play.js?v=9"></script>
+<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=2"></script></html>
