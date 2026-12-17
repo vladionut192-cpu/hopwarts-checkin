@@ -81,7 +81,6 @@ window.evening=(()=>{
   by('complete').textContent=finished?'Misiune îndeplinită':'Am reușit'
   by('changeTask').hidden=finished
   by('complete').disabled=finished
-  by('stamps').innerHTML='<span>✓ Check-in</span>'+(Number.isFinite(scores[H.indexOf(user.house)])?'<span>Casa · '+scores[H.indexOf(user.house)]+' puncte</span>':'')+(finished?'<span>✓ Misiune</span>':'')+(user?.correct!=null?'<span>Quiz · '+user.correct+' / '+user.total+'</span>':'')
  }
  by('changeTask').onclick=()=>{missionIndex=(missionIndex+1)%missions.length;localStorage[stampKey]=missionIndex;task()
   if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
@@ -197,8 +196,6 @@ window.evening=(()=>{
   by('tabs').hidden=!!admin
   by('restart').hidden=!admin
   if(!admin){
-   by('guestTitle').textContent=s.label
-   by('guestHouse').textContent=s.house
    task()
   }
   if(wasHidden||!map){switchTo(tab);sync()}
