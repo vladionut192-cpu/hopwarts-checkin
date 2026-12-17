@@ -33,14 +33,6 @@ body:has(#waiting:not([hidden])) main>footer{display:none}
 .welcomeText a{display:inline-block;font-size:clamp(17px,4.4cqw,23px);line-height:1.25;color:#ffe7b0;padding:9px 0;margin:-7px 0}
 
 #unveil{background:radial-gradient(ellipse at 50% 30%,var(--house),#080f1d 75%);overflow:auto;align-content:safe center}
-#dock{background:#0e1929fa;border-color:#ad8749;box-shadow:0 -6px 26px #05091566;justify-content:center}
-#dock a,#dock button{flex:1;max-width:118px;position:relative;display:grid;place-items:center;gap:5px;font:500 clamp(11px,3.2vw,14px)/1.2 system-ui;color:#ebdeca;padding:6px 0}
-#dock svg{width:23px;height:23px;color:#edc583}
-#dock [aria-current],#dock [aria-expanded=true]{color:#ffdc94;background:linear-gradient(#e9aa4f26,transparent);border-radius:0;box-shadow:0 -2px #efc578}
-#dock [data-unread]:after{content:attr(data-unread);position:absolute;top:0;left:57%;background:#a62d32;color:white;padding:2px 6px;border-radius:18px;font-size:12px}
-#more{bottom:calc(78px + env(safe-area-inset-bottom));background:#142036;box-shadow:0 6px 24px #020815aa}
-#more a{text-decoration:none;font:500 16px/1.4 system-ui}
-#more a+a{border-top:1px solid var(--line)}
 #tabs{display:none}
 #passport,#mapPane,#postPane{scroll-margin-top:16px}
 #postPane .postForm,#route article,#passport{border-color:var(--line)}

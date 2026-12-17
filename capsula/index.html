@@ -20,7 +20,7 @@
 <label><input id="accept" type="checkbox"> Accept ca Hops Gallery să păstreze adresa și mesajul criptate până la expedierea prin Gmail din 31 decembrie 2027. Datele se șterg din capsulă după confirmarea expedierii. Mesajul trece prin contul de email al organizatorului.</label>
 <button id="seal" class="primary">Sigilează scrisoarea</button></section>
 <button id="cancel" hidden>Șterge capsula</button>
-<nav><a href="/quiz/">Pașaport și quiz</a></nav></main>
+</main>
 <script src="/event.js?v=6"></script><script>
 const note=t=>$('msg').textContent=t
 let lock=false
@@ -61,4 +61,5 @@ $('seal').onclick=()=>action(async()=>{
 $('cancel').onclick=()=>action(async()=>{if(confirm('Ștergi definitiv mesajul din capsulă?')){await api('mailCancel');await statusCheck()}})
 action(statusCheck)
 if(admin)setInterval(()=>action(statusCheck),20000)
-</script></html>
+</script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
+</html>

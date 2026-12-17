@@ -55,7 +55,7 @@ body:before{z-index:3}
 <main></main>
 
 <section class="games" aria-labelledby="games-title">
-<p style="text-align:center"><a style="color:#edc783" href="/quiz/">Pașaport și hartă</a> · <a style="color:#edc783" href="/meniu/">Poțiuni</a></p><h2 id="games-title">Jocurile serii</h2>
+<h2 id="games-title">Jocurile serii</h2>
 <div class="game">
 <img src="/clasament/dobby.jpg" alt="Panoul cu Dobby și ținta rotundă">
 <div><small>01 ✦ 3 jucători pe casă</small>
@@ -113,7 +113,6 @@ let last='',previous
 const boardMode=new URLSearchParams(location.search)
 const preview=boardMode.has('asteptare'),tvMode=boardMode.has('tv')
 const list=document.querySelectorAll('.game')
-document.querySelector('.games>p').hidden=true
 document.querySelector('.games').hidden=tvMode
 if(preview||tvMode)document.querySelector('body>button').hidden=true
 if(tvMode)document.querySelector('footer').hidden=true
@@ -139,11 +138,6 @@ function draw(data){
  if(!Array.isArray(s)||s.length!==4||!s.every(Number.isSafeInteger))throw Error();
  const key=JSON.stringify([s,data.phase,data.current,data.done,data.midnight,data.finalAt])
  if(!tvMode)night.update(data,data.now,s)
- if(!preview&&!tvMode){
-  const nav=document.querySelector('.games>p')
-  nav.hidden=false
-  nav.querySelector('a:last-child').hidden=['arrival','closed'].includes(data.phase)
- }
  for(const [idx,item] of list.entries()){
   const step=night.games[idx],on=data.current===step
   item.querySelector('.statusTag').textContent=' · '+night.status(data,step)
@@ -180,4 +174,5 @@ function draw(data){
 async function refresh(){try{draw(await cupaScores())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,preview?6000:2500)}}
 refresh()
 </script>
+<link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
 </html>

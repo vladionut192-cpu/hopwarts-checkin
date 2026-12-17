@@ -157,7 +157,6 @@ function nightView(s){
  $('#waiting').hidden=!waiting
  $('#app').hidden=blocked
  $('#dock').hidden=!!admin||waiting||!['lobby','done'].includes(s.stage)
- if($('#dock').hidden)menu(false)
  if(waiting){
   if(!$('#waiting iframe'))$('#waiting').innerHTML='<p role="status"></p><iframe title="Cupa și probele" src="/clasament/?asteptare"></iframe>'
   const note='Bun venit, '+s.label+'! '+(e.phase==='hat'?'Privește Pălăria pe televizor. Casa ta va apărea aici.':e.phase==='arrival'?'După ceremonie, casa ta va apărea aici.':'Cere gazdei să te repartizeze.')

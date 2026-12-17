@@ -10,7 +10,7 @@
 <form id="guess" hidden><input id="code" aria-label="Codul seifului" placeholder="000" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" required autocomplete="off"><button class="primary" id="submit">Descuie</button></form>
 <p id="feedback"></p><button hidden id="start" class="primary">Pornește jaful · 120 s</button>
 <p>5 secunde pauză pentru întreaga casă după fiecare cod greșit. Prima casă care deschide seiful primește 150 de puncte.</p></section>
-<nav><a href="/clasament/">Cupa Caselor</a> · <a href="/quiz/">Pașaport</a></nav></main>
+</main>
 <script src="/event.js?v=6"></script><script>
 const hints=['O cifră la locul ei.','O cifră la loc greșit.','Două cifre la loc greșit.','Nicio cifră corectă.','O cifră la loc greșit.']
 function tick(){
@@ -33,4 +33,5 @@ const act=connect('vault',(v,r)=>{
 $('start').onclick=()=>act('vaultStart',{rev:state.rev})
 $('guess').onsubmit=e=>{e.preventDefault();act('vaultTry',{code:$('code').value,end:state.end})}
 setInterval(tick,200)
-</script></html>
+</script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
+</html>

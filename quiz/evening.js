@@ -61,6 +61,7 @@ window.evening=(()=>{
  function warn(e){by('eventMsg').textContent=e.message}
  function switchTo(name){
   tab=name
+  if(!admin&&location.hash!=='#tab='+name)history.replaceState(null,'','#tab='+name)
   for(const button of document.querySelectorAll('#dock [data-page]')){
    if(button.dataset.page===name)button.setAttribute('aria-current','page')
    else button.removeAttribute('aria-current')
@@ -185,7 +186,10 @@ window.evening=(()=>{
   if(!allowed){window.eveningHide();return}
   const key=s.id+'-'+(admin?'host':s.label)
   if(key!==resetKey){
-   by('mission').classList.remove('stamped');resetKey=key;notified=0;tab=admin?'map':'pass';map=null
+   by('mission').classList.remove('stamped');resetKey=key;notified=0;map=null
+   const target=params.get('tab')
+   tab=admin?'map':['pass','map','post'].includes(target)?target:'pass'
+   params.delete('tab')
    stampKey='party-'+s.id+'-'+(storePlayer.cardNumber||s.label)
    lastSeen=Number(localStorage[stampKey+'read']||0)
    missionIndex=Number(localStorage[stampKey]??((Number(storePlayer.cardNumber)||1)*17%missions.length))
