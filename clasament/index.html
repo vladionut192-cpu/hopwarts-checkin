@@ -7,13 +7,9 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#ffedc5;background:radial-gradient(ellipse at 50% 20%,#392718 0%,#181312 51%,#0d0b0b 100%);min-height:100svh;text-align:center;font-family:'EB Garamond',Georgia,serif;display:grid;align-content:center;padding:3vh 4vw}
-body:before{content:'';position:fixed;inset:10px;pointer-events:none;border:1px solid #a87d424d;outline:1px solid #a87d4226;outline-offset:4px}
 button{color:#e8c78b;background:none;border:1px solid #917243;border-radius:50%;width:42px;height:42px;cursor:pointer;position:absolute;right:26px;top:24px;font-size:23px}
-header,footer{display:flex;align-items:center;justify-content:center;gap:14px}
-header{color:#e5bc7b;text-transform:uppercase;letter-spacing:.25em;font:600 clamp(12px,1vw,20px) Cinzel,Georgia}
-header:before,header:after{content:'';width:7vw;height:1px;background:#986d39}
+footer{display:flex;align-items:center;justify-content:center;gap:14px}
 h1{font:600 clamp(42px,min(5.5vw,9vh),145px)/1.2 Cinzel,Georgia;margin:1.6vh 0 .4vh;letter-spacing:-.03em}
-#state{font-size:clamp(18px,1.65vw,38px);font-style:italic;color:#e5cbaa;margin:0 0 3vh}
 main{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;width:min(90vw,158vh);margin:auto}
 article{position:relative;isolation:isolate;padding:1.7vh 0 5vh;background:linear-gradient(110deg,#ffffff10,transparent 35%,#0002),linear-gradient(var(--c),color-mix(in srgb,var(--c),black 48%));clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);border-top:5px solid #c59c5e}
 article:before{content:'';inset:0 6px 11%;border-inline:1px solid #efcf8466;position:absolute;z-index:-1}
@@ -27,9 +23,8 @@ article span{font-size:clamp(16px,1.3vw,34px);font-style:italic}
 footer{color:#d2b88e;font-size:clamp(15px,1.15vw,26px);margin-top:3vh;flex-wrap:wrap}
 b{color:#daa458}
 @media(max-width:800px) and (orientation:portrait){
-body{padding:38px 6vw}main{grid-template-columns:1fr 1fr;width:100%;gap:14px 10px}h2{font-size:3.35vw;margin-top:12px}strong{font-size:10vw}figure{width:min(22vw,13vh);margin:10px auto}article{padding:11px 0 32px}button{display:none}header{font-size:11px;gap:6px;letter-spacing:.14em}footer{gap:5px;font-size:14px}h1{font-size:9vw}#state{margin-bottom:16px}}
+body{padding:38px 6vw}main{grid-template-columns:1fr 1fr;width:100%;gap:14px 10px}h2{font-size:3.35vw;margin-top:12px}strong{font-size:10vw}figure{width:min(22vw,13vh);margin:10px auto}article{padding:11px 0 32px}button{display:none}footer{gap:5px;font-size:14px}h1{font-size:9vw}}
 
-body:before{z-index:3}
 .games{width:min(100%,1040px);min-width:0;margin:clamp(36px,6vh,72px) auto 0;text-align:left}
 .games h2{display:flex;gap:18px;align-items:center;text-align:center;justify-content:center;margin:0 auto 24px;font:600 clamp(24px,3vw,40px) Cinzel,Georgia}
 .games h2:before,.games h2:after{content:"";flex:1;height:1px;background:#a77b4280}
@@ -53,12 +48,11 @@ body:before{z-index:3}
 .game p,.game details,.game a{grid-column:1/-1}
 .game a{justify-self:start}
 .game small{font-size:12px;letter-spacing:.04em}.game h3{font-size:18px}.games h2{margin-bottom:4px}.game p,.game li{font-size:17px}.game a{padding:12px 16px}}
-</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css?v=12"><link rel="stylesheet" href="/assets/midnight.css">
-<header>Hops Gallery ✦ Galați</header>
+</style><link rel="stylesheet" href="/assets/letter.css?v=5"><link rel="stylesheet" href="cup.css?v=13"><link rel="stylesheet" href="/assets/midnight.css">
 <button title="Ecran complet" aria-label="Ecran complet" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button>
-<h1 class="eventLogo"><img src="/assets/hopwarts.svg" alt="Hopwarts"><img src="/assets/revelion.svg" alt="Revelion 2027"></h1>
-<p id="state" aria-live="polite">Se încarcă punctajul…</p>
-<main></main>
+<h1 class="eventLogo"><img src="revelion.svg" width="260" height="114" alt="Revelion Hopwarts"></h1>
+<main aria-label="Clasamentul caselor" aria-live="polite"></main>
+<p id="connection" role="status" hidden></p>
 
 <section class="games" aria-labelledby="games-title">
 <h2 id="games-title">Jocurile serii</h2>
@@ -145,10 +139,10 @@ body:before{z-index:3}
 <p>Fii cu ochii pe ecran! Când apare bila înaripată, ai 8 secunde să o atingi înainte să dispară.</p>
 <details><summary>Reguli și punctaj</summary><ul><li>Bila apare automat în timp ce explorezi platforma.</li><li>Fiecare captură aduce 5 puncte casei tale. Poți prinde cel mult 3 bile, pentru un total de 15 puncte.</li></ul></details></div></div>
 </div></section>
-<footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
+<footer><img src="/assets/hops_logo.webp" width="520" height="128" alt="Hops Gallery Beer Pub"></footer>
 <script src="/vraji/scor.js?v=6"></script><script>
 const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'], colors=['#85222b','#15523e','#203f69','#9b640e'];
-const main=document.querySelector('main'),note=document.querySelector('#time');
+const main=document.querySelector('main'),note=document.querySelector('#connection');
 let last='',previous
 const boardMode=new URLSearchParams(location.search)
 const preview=boardMode.has('asteptare'),tvMode=boardMode.has('tv')
@@ -185,14 +179,11 @@ function draw(data){
   item.querySelectorAll('a').forEach(a=>a.hidden=!night.available(data,step)||preview)
  }
 
- note.textContent=data.updated?'Actualizat la '+new Date(data.updated).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'}):'31 decembrie 2026';
 
+ note.hidden=true;
  if(last===key)return;
  last=key;
- const best=Math.max(...s),winners=houses.filter((h,i)=>s[i]===best),start=s.every(x=>!x);
- document.getElementById('state').textContent=start?(data.phase==='games'?'Alege o probă și joacă!':'Cele patru case așteaptă prima probă'):winners.length===4?'Egalitate între cele patru case':winners.length>1?'La egalitate pe primul loc · '+winners.join(' · '):winners[0]+' conduce competiția';
- if(['hat','pause'].includes(data.phase))document.getElementById('state').textContent=night.phases[data.phase]
- if(data.phase==='final')document.getElementById('state').textContent='Rezultat final · '+winners.join(' · ')
+ const start=s.every(x=>!x);
  main.innerHTML=[0,1,2,3].sort((a,b)=>s[b]-s[a]).map(i=>{
  const rank=1+s.filter(n=>n>s[i]).length;
  return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
@@ -211,7 +202,7 @@ function draw(data){
  previous=s
 
 }
-async function refresh(){try{draw(await cupaScores())}catch{note.textContent='Conexiune întreruptă · Reîncercăm automat';if(!last)document.querySelector('#state').textContent='Punctaj temporar indisponibil'}finally{setTimeout(refresh,preview?6000:2500)}}
+async function refresh(){try{draw(await cupaScores())}catch{note.hidden=false;note.textContent='Conexiune întreruptă · Reîncercăm automat'}finally{setTimeout(refresh,preview?6000:2500)}}
 refresh()
 </script>
 <link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
