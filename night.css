@@ -60,4 +60,4 @@ body button.wingedGold,body button.wingedGold:not(.primary){
 @keyframes flutter{to{transform:scaleY(.5)}}
 .socialLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto}
 body .socialLinks a{display:grid;place-items:center;min-height:46px;color:#ffdd97;font:20px Caslon,Georgia;border:1px solid #a87d45;border-radius:9px;padding:8px 14px;text-decoration:none;background:#142136}
-#socialGames{margin:28px auto;text-align:center}#socialGames p{font:17px/1.45 Georgia;color:#efdfc3;max-width:580px}
+#socialGames{margin:28px auto}

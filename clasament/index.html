@@ -2,7 +2,7 @@
 <html lang="ro">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cupa Caselor · Hopwarts 2027</title><link rel="stylesheet" href="/night.css?v=8"><link rel="stylesheet" href="/assets/magic.css"><script src="/assets/magic.js"></script><script src="/night.js?v=8"></script><script src="/flight.js"></script>
+<title>Cupa Caselor · Hopwarts 2027</title><link rel="stylesheet" href="/night.css?v=9"><link rel="stylesheet" href="/assets/magic.css"><script src="/assets/magic.js"></script><script src="/night.js?v=8"></script><script src="/flight.js"></script>
 <link rel="icon" href="/favicon.ico">
 <style>
 *{box-sizing:border-box}
@@ -35,6 +35,7 @@ body:before{z-index:3}
 .games h2:before,.games h2:after{content:"";flex:1;height:1px;background:#a77b4280}
 .game{display:grid;grid-template-columns:clamp(120px,16vw,172px) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:24px clamp(4px,2vw,24px);align-items:start;border-bottom:1px solid #b68b4c55}
 .game img{height:auto;mix-blend-mode:normal;border-radius:0;filter:drop-shadow(0 6px 6px #0005)}
+#socialGames .game:nth-of-type(odd) img{mask-image:linear-gradient(to bottom,transparent,#000 9% 97%,transparent)}
 .game small{color:#dfb879;font:600 13px/1.5 Cinzel,Georgia;letter-spacing:.08em}
 .game h3{margin:5px 0 8px;font:600 clamp(19px,2.4vw,29px)/1.25 Cinzel,Georgia}
 .game p,.game li{margin:6px 0;color:#eadac0;font-size:clamp(18px,1.6vw,22px);line-height:1.35}
@@ -111,9 +112,33 @@ body:before{z-index:3}
 <details><summary>Reguli și punctaj</summary><ul><li>Folosiți același telefon pentru toate casele. Porniți cronometrul și treceți la următoarea frică după fiecare răspuns corect.</li><li>30 de puncte pentru fiecare frică ghicită, maximum 5 pe rundă. Puteți sări peste un bilet fără puncte.</li></ul></details><a href="/boggart/">Extrage bilete</a></div></div>
 <div id="socialGames" hidden>
 <h2>Jocuri între prieteni</h2>
-<div class="socialLinks"><a href="/duel/">⚔ Duelul vrăjitorilor</a><a href="/album/">✦ Albumul meu</a><a href="/meniu/laborator/">⚗ Laborator</a></div>
-<p>În duel, prima vrajă corectă aduce 5 puncte casei. În album, scanează codurile invitaților pentru a le descoperi cărțile.</p>
-<p>Vezi o bilă aurie cu aripi? Ai 8 secunde să o prinzi. Primești câte 5 puncte pentru cel mult 3 capturi.</p>
+<div class="game">
+<img src="/clasament/probe/duel.webp" width="384" height="384" loading="lazy" decoding="async" alt="Două baghete încrucișate cu scântei roșii și albastre">
+<div><small>10 ✦ 2 jucători din case diferite</small>
+<h3>Duelul vrăjitorilor</h3>
+<p>Deschideți amândoi duelul pe telefon. Alege-ți adversarul și provoacă-l să traseze vraja mai repede decât tine.</p>
+<details><summary>Reguli și punctaj</summary><ul><li>După ce adversarul acceptă, trasați simbolul de pe ecran.</li><li>Primul care reușește corect aduce 5 puncte casei sale.</li></ul></details>
+<a href="/duel/">Intră în duel</a></div></div>
+<div class="game">
+<img src="/clasament/probe/album.webp" width="384" height="384" loading="lazy" decoding="async" alt="Album deschis cu portrete în rame aurii">
+<div><small>11 ✦ Colecție de portrete</small>
+<h3>Albumul vrăjitorilor</h3>
+<p>Cine se ascunde în spatele siluetelor? Fă cunoștință cu ceilalți invitați și scanează-le codurile QR ca să le descoperi cărțile.</p>
+<details><summary>Cum faceți schimb</summary><ul><li>Unul dintre voi alege „Codul meu” și arată codul, iar celălalt apasă „Scanează”.</li><li>Inversați rolurile ca să aveți fiecare cartea celuilalt. Portretul este opțional.</li></ul></details>
+<a href="/album/">Deschide albumul</a></div></div>
+<div class="game">
+<img src="/clasament/probe/laborator.webp" width="384" height="384" loading="lazy" decoding="async" alt="Cazan cu poțiune violetă">
+<div><small>12 ✦ 9 rețete secrete</small>
+<h3>Laboratorul de poțiuni</h3>
+<p>Combină trei ingrediente, controlează focul și dă un nume poțiunii tale. Poți descoperi Elixirul de la miezul nopții?</p>
+<details><summary>Cum deblochezi ingredientele</summary><ul><li>Urmează indiciile din cartea de rețete. Primele opt rețete îți aduc câte un ingredient rar.</li><li>Progresul se păstrează în acest browser. Joci de distracție, fără puncte pentru casă.</li></ul></details>
+<a href="/meniu/laborator/">Intră în laborator</a></div></div>
+<div class="game">
+<img src="/clasament/probe/bila.webp" width="384" height="384" loading="lazy" decoding="async" alt="Bilă aurie cu aripi și rotițe dințate">
+<div><small>13 ✦ 8 secunde</small>
+<h3>Bila aurie</h3>
+<p>Fii cu ochii pe ecran! Când apare bila înaripată, ai 8 secunde să o atingi înainte să dispară.</p>
+<details><summary>Reguli și punctaj</summary><ul><li>Bila apare automat în timp ce explorezi platforma.</li><li>Fiecare captură aduce 5 puncte casei tale. Poți prinde cel mult 3 bile, pentru un total de 15 puncte.</li></ul></details></div></div>
 </div></section>
 <footer>Hops Gallery · Galați <b>✦</b> <span id="time">31 decembrie 2026</span></footer>
 <script src="/vraji/scor.js?v=6"></script><script>
@@ -122,7 +147,7 @@ const main=document.querySelector('main'),note=document.querySelector('#time');
 let last='',previous
 const boardMode=new URLSearchParams(location.search)
 const preview=boardMode.has('asteptare'),tvMode=boardMode.has('tv')
-const list=document.querySelectorAll('.game')
+const list=document.querySelectorAll('.games > .game')
 document.querySelector('.games').hidden=tvMode
 if(preview||tvMode)document.querySelector('body>button').hidden=true
 if(tvMode)document.querySelector('footer').hidden=true
