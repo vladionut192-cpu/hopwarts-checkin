@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2070 1940">
+<title>Hops Gallery · Planul barului</title>
+<defs>
+ <pattern id="brick" width="36" height="22" patternUnits="userSpaceOnUse"><rect width="36" height="22" fill="#502710"/><path d="M0 0H36M0 11H36M9 0V11M28 11V22" fill="none" stroke="#b4814c" stroke-width="2"/></pattern>
+ <pattern id="wood" width="46" height="24" patternUnits="userSpaceOnUse"><rect width="46" height="24" fill="#d9ab6a"/><path d="M0 1H46M3 9Q16 6 29 10T46 10M13 18H39" stroke="#6b3719" stroke-opacity=".27" stroke-width="2" fill="none"/></pattern>
+ <pattern id="tile" width="65" height="65" patternUnits="userSpaceOnUse"><path d="M0 0L65 65M65 0L0 65" stroke="#5d3518" stroke-width="2"/><path d="M32 25l7 7-7 7-7-7Z" fill="#5d3518"/></pattern>
+ <g id="chair"><circle r="20" fill="#eaca8c"/><path d="M-25 16Q-36 0-25-16" stroke-width="6" fill="none"/></g>
+ <g id="row"><use xlink:href="#chair" y="-62"/><use xlink:href="#chair"/><use xlink:href="#chair" y="62"/></g>
+ <g id="long">
+  <use xlink:href="#row" x="-80"/><use xlink:href="#row" x="-80" transform="rotate(180)"/>
+  <rect x="-55" y="-90" width="110" height="180" rx="8"/><rect x="-46" y="-81" width="92" height="162" rx="4" fill="none" stroke-width="2"/>
+  <path d="M-26 0H26M0-50V50M0-30L13 0 0 30-13 0Z" fill="#944725" stroke-width="3"/>
+ </g>
+ <g id="round"><use xlink:href="#chair" x="-59"/><use xlink:href="#chair" x="-59" transform="rotate(180)"/><circle r="36"/><circle r="28" fill="none" stroke-width="2"/></g>
+ <g id="keg"><circle r="50"/><circle r="41" fill="none"/><circle r="7" cy="-26" fill="#76421e"/><path d="M-28 15H28" stroke-width="2"/></g>
+ <g id="bench"><rect width="360" height="81" rx="5" fill="#ebc78a"/><rect y="-46" width="360" height="33" rx="5"/><rect y="94" width="360" height="33" rx="5"/><path d="M20 40H62M298 40H340" stroke-width="3"/></g>
+ <g id="star"><path d="M0-32L6-6 28 0 6 6 0 32-6 6-28 0-6-6Z" fill="#7c3018"/></g>
+ <g id="foot" fill="#792516"><path d="M-8 1C-11-8-15-23-4-25C9-28 12-10 6 0ZM-7 5H6V14Q0 20-7 14Z"/></g>
+ <g id="steps"><use xlink:href="#foot" x="-15" transform="rotate(-8)"/><use xlink:href="#foot" x="-15" transform="translate(0 -38) scale(-1 1) rotate(-8)"/></g>
+ <g id="orn"><path d="M0 0h215m-215 0v214M10 10Q85 38 14 95Q30 60 60 64T100 14Q65 26 62 57M18 146Q65 110 38 98T20 134M146 18Q110 65 98 38T134 20" fill="none" stroke="#793b19" stroke-width="4"/><use xlink:href="#star" transform="translate(90 90) scale(.64)"/></g>
+ <style>
+ text{font:bold 46px Georgia,serif;text-anchor:middle;fill:#411d0c;stroke:#f6d69d;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
+ .wine{fill:#812612}.fine{font-size:38px}.large{font-size:55px}
+ @media(prefers-reduced-motion:no-preference){.walk use{animation:walk 9s infinite both;animation-delay:var(--d)}@keyframes walk{0%,100%{opacity:.13}8%,30%{opacity:.95}65%{opacity:.3}}}
+ </style>
+</defs>
+<rect x="45" y="45" width="1980" height="1850" rx="25" fill="none" stroke="#753413" stroke-width="4"/>
+<use xlink:href="#orn" x="60" y="60"/><use xlink:href="#orn" transform="translate(2010 60) scale(-1 1)"/>
+<use xlink:href="#orn" transform="translate(60 1880) scale(1 -1)"/><use xlink:href="#orn" transform="translate(2010 1880) scale(-1 -1)"/>
+<path d="M128 174H1940V758H1092V945H128Z" fill="url(#tile)" opacity=".15"/>
+<g stroke="#54290e" stroke-width="4" stroke-linejoin="round" fill="url(#wood)">
+ <path d="M130 949V1682H495M626 1682H1092V948M118 950V1679M1104 950V1680" fill="none"/>
+ <path d="M495 1682H626V1798H495ZM495 1738H626M495 1768H626"/>
+ <use xlink:href="#long" transform="translate(353 316) rotate(13)"/>
+ <use xlink:href="#long" transform="translate(592 306) rotate(13)"/>
+ <use xlink:href="#long" transform="translate(840 313) rotate(13)"/>
+ <use xlink:href="#round" x="338" y="478"/><use xlink:href="#round" x="562" y="478"/><use xlink:href="#round" x="804" y="478"/>
+ <use xlink:href="#round" x="338" y="587"/><use xlink:href="#round" x="562" y="587"/><use xlink:href="#round" x="804" y="587"/>
+ <rect x="965" y="187" width="112" height="78"/>
+ <use xlink:href="#chair" transform="translate(1150 293) rotate(90)"/><use xlink:href="#chair" transform="translate(1215 293) rotate(90)"/>
+ <rect x="1115" y="302" width="143" height="70"/>
+ <path d="M1278 378H1081V630H1104V401H1278Z"/>
+ <use xlink:href="#row" x="1041" y="475"/><use xlink:href="#chair" x="1041" y="599"/>
+ <path d="M140 631H1278" fill="none" stroke-width="2"/>
+ <rect x="150" y="340" width="54" height="279" rx="6" fill="#a8673b"/>
+ <circle cx="177" cy="370" r="18"/><circle cx="177" cy="589" r="18"/>
+ <rect x="495" y="646" width="82" height="85" fill="url(#brick)"/>
+ <g fill="#b67b50"><rect x="154" y="690" width="83" height="175" rx="18"/><path d="M172 700V855M173 747H237M173 806H237"/><rect x="167" y="697" width="35" height="38" transform="rotate(23 185 716)"/><rect x="167" y="819" width="35" height="38" transform="rotate(-25 185 838)"/></g>
+ <rect x="260" y="708" width="78" height="145" rx="8"/><circle cx="299" cy="674" r="21"/><circle cx="299" cy="889" r="21"/><circle cx="371" cy="753" r="21"/><circle cx="371" cy="829" r="21"/>
+ <rect x="650" y="742" width="204" height="172" rx="6"/><rect x="659" y="751" width="186" height="154" fill="#edc886"/>
+ <rect x="888" y="752" width="200" height="185" fill="#d9a569"/>
+ <rect x="1189" y="654" width="80" height="94" fill="#c9905a"/><circle cx="1229" cy="696" r="24"/><path d="M1229 673V719M1206 696H1252"/>
+ <g fill="none"><path d="M1431 181V333M1474 181V333M1452 181V333M1318 333A112 112 0 0 0 1430 445V333M1278 495A110 110 0 0 0 1168 595H1278M464 945A108 108 0 0 0 565 1057V945M1680 505A104 104 0 0 1 1784 401V505M1926 505A104 104 0 0 0 1822 401V505"/>
+ <path d="M1750 744V685Q1726 592 1698 685V744ZM1894 744V685Q1870 592 1842 685V744ZM1698 714H1750M1842 714H1894M1506 744V692C1506 633 1621 633 1621 692V744Z"/><ellipse cx="1563" cy="699" rx="46" ry="31"/></g>
+ <path d="M457 946H129V174H1941V758H1092V946H577M1279 758V604M1279 490V333H1312M1430 333H1463V758M1663 758V505M1804 758V505" stroke="url(#brick)" fill="none" stroke-width="22"/>
+ <use xlink:href="#keg" x="355" y="1036"/>
+ <path d="M167 1124H438V1402H167ZM287 1124V1402M338 1124V1402M388 1124V1402"/>
+ <use xlink:href="#bench" x="656" y="1031"/><use xlink:href="#bench" x="656" y="1217"/><use xlink:href="#bench" x="656" y="1403"/>
+ <use xlink:href="#keg" x="224" y="1515"/><use xlink:href="#keg" x="304" y="1617"/><use xlink:href="#keg" x="406" y="1541"/>
+ <use xlink:href="#keg" x="699" y="1605"/><use xlink:href="#keg" x="842" y="1591"/><use xlink:href="#keg" x="985" y="1602"/>
+</g>
+<g class="walk">
+ <use xlink:href="#steps" x="553" y="1640" style="--d:-8s"/><use xlink:href="#steps" x="545" y="1556" style="--d:-7.4s"/>
+ <use xlink:href="#steps" x="540" y="1472" style="--d:-6.8s"/><use xlink:href="#steps" x="535" y="1388" style="--d:-6.2s"/>
+ <use xlink:href="#steps" x="524" y="1304" style="--d:-5.6s"/><use xlink:href="#steps" x="515" y="1220" style="--d:-5s"/>
+ <use xlink:href="#steps" x="508" y="1136" style="--d:-4.4s"/><use xlink:href="#steps" x="515" y="1052" style="--d:-3.8s"/>
+ <use xlink:href="#steps" x="510" y="968" style="--d:-3.2s"/><use xlink:href="#steps" x="504" y="884" style="--d:-2.6s"/>
+ <use xlink:href="#steps" transform="translate(504 800) rotate(39)" style="--d:-2s"/><use xlink:href="#steps" transform="translate(584 740) rotate(60)" style="--d:-1.4s"/>
+ <use xlink:href="#steps" transform="translate(675 694) rotate(85)" style="--d:-.8s"/>
+</g>
+<g>
+ <text x="1035" y="133" class="wine large" style="font-size:72px">✦  Harta Ștrengarilor  ✦</text>
+ <text transform="translate(191 479) rotate(-90)" class="wine">DJ</text>
+ <text x="1367" y="534" class="fine">Biroul</text><text transform="translate(1367 579) scale(.71 1)" class="fine">Directorului</text>
+ <text x="1698" y="341">Toalete</text>
+ <text x="752" y="818" class="wine large">Open</text><text x="752" y="872" class="wine large">Bar</text>
+ <text x="985" y="831" class="fine">Camera</text><text transform="translate(985 880) scale(.83 1)" class="fine">Secretelor</text>
+ <text x="1108" y="681" class="fine">Seiful</text><text x="1108" y="725" class="fine">cu beri</text>
+ <text transform="translate(250 1263) rotate(-90)">Tribună</text>
+ <text x="836" y="1087">Masa 1</text><text x="836" y="1273">Masa 2</text><text x="836" y="1459">Masa 3</text>
+ <text x="307" y="1461" class="fine">Butoaie</text>
+ <text transform="translate(609 1268) rotate(-90)" class="wine large">Terasă</text>
+ <text x="561" y="1852" class="wine">Intrare</text>
+</g>
+<g transform="translate(1520 1540)">
+ <path d="M-330 0H330M-263 14H263" stroke="#804513" stroke-width="4"/>
+ <use xlink:href="#star" x="-330"/><use xlink:href="#star" x="330"/>
+ <text y="118" style="font-size:94px;font-style:italic" class="wine">Hops Gallery</text>
+ <text y="196" class="fine" letter-spacing="8">GALAȚI ✦ 2027</text>
+ <path d="M-210 251H210" stroke="#804513" stroke-width="4"/><use xlink:href="#star" y="251"/>
+</g>
+</svg>

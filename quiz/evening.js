@@ -1,20 +1,6 @@
 window.evening=(()=>{
  const by=id=>document.getElementById(id)
  const root=by('evening')
- const route=[
- ['Porțile Hopwarts','Pregătește-ți portretul sau descoperă harta serii.'],
- ['Repartizarea pe case','Privește ecranul din sală. Casa ta va apărea în pașaport.'],
- ['Free Dobby','Țintește cercul cu șosetele rulate.','/clasament/'],
- ['Pin the Nose','Ascultă îndrumările casei tale.','/clasament/'],
- ['Quizul Caselor','Rămâi pe pagina aceasta pentru prima întrebare.'],
- ['Poțiunea Polisucc','Citește expresiile adversarilor.','/clasament/'],
- ['Wingardium Leviosa','Ține pana în aer.','/clasament/'],
- ['Rufe fermecate','Adună perechile de șosete.','/clasament/'],
- ['Jaful secolului','Caută cele patru cifre în bar și află ordinea care deschide seiful casei.','/gringotts/'],
- ['Boggart','Trage un bilet și mimează.','/boggart/'],
- ['Miezul nopții','La mulți ani, Hopwarts!'],
- ['Scrisoare către viitor','Deschide capsula timpului.','/capsula/'],
- ['Atelierul de vrăji','Învață 12 vrăji în ritmul tău. Fiecare simbol reușit aduce un punct casei tale.','/vraji/']]
  const missions=[
  'Convinge trei oameni să ți se adreseze cu „Domnule Profesor” sau „Doamnă Profesoară”.',
  'Află câte o tradiție de Revelion de la doi invitați din case diferite.',
@@ -48,8 +34,8 @@ window.evening=(()=>{
  root.innerHTML=`
  <div id="tabs"><button data-tab="pass">Pașaport</button><button data-tab="map">Hartă</button><button data-tab="post">Owl Post</button></div>
  <div role="status" id="eventMsg"></div>
- <div id="passPane"><div class="socialLinks"><a href="/album/">✦ Albumul meu</a><a href="/muzica/" id="musicLink" hidden>♫ Muzică</a><a id="duelLink" hidden href="/duel/">⚔ Duel</a></div><p id="moment"></p><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
- <div id="mapPane" hidden><h2>Harta Ștrengarilor</h2><p>După ceremonie poți alege orice probă. Gazda dă startul quizului.</p><div id="route"></div><button hidden id="restart">Reia harta de la intrare</button></div>
+ <div id="passPane"><div class="socialLinks"><a href="/album/">✦ Albumul meu</a><a href="/muzica/" id="musicLink" hidden>♫ Muzică</a><a id="duelLink" hidden href="/duel/">⚔ Duel</a></div><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
+ <div id="mapPane" hidden></div>
  <div id="postPane" hidden><div class="postForm">
  <h2><img src="/assets/owl.webp" alt="">Owl Post</h2>
  <label>Către<select id="recipient" aria-label="Destinatar"></select></label>
@@ -73,7 +59,7 @@ window.evening=(()=>{
   }
   by('passport').hidden=!!admin||tab!=='pass'||root.hidden
   if(name==='post'){by('owlNotice')?.remove();inbox()}
-  if(name==='map')sync()
+  if(name==='map'&&!by('mapPane').firstElementChild)mountBarMap(by('mapPane'))
  }
  for(const btn of root.querySelectorAll('[data-tab]'))btn.onclick=()=>switchTo(btn.dataset.tab)
  let scoresAt=0,scores=[]
@@ -89,11 +75,6 @@ window.evening=(()=>{
    by('task').animate?.([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'})
  }
  by('complete').onclick=()=>{by('mission').classList.add('stamped');localStorage[stampKey+'done']='1';task()}
- function renderMap(v){
-
-  by('moment').hidden=true
-  drawTrail(v,route)
- }
  let notified=0
  function mailCount(n){
   const post=document.querySelector('#dock [data-page=post]')
@@ -128,7 +109,6 @@ window.evening=(()=>{
     }).catch(()=>{})
    }
    if(root.hidden)return
-   if(!map||map.current!==v.current||map.phase!==v.phase||String(map.opened)!==String(v.opened)||String(map.done)!==String(v.done))renderMap(v)
    map=v
    by('eventMsg').textContent=''
    if(after!==lastSeen)return
@@ -136,12 +116,6 @@ window.evening=(()=>{
    if(tab==='post'&&v.unread)await inbox()
   }catch(e){warn(e)}finally{loading=false}
  }
- async function advance(step,restart=false){
-  if(!admin||!map||!confirm(restart?'Resetezi doar harta?':'Deschizi „'+route[step][0]+'” pentru toată sala?'))return
-  try{await api('mapSet',{step,rev:map.rev,restart});await sync()}catch(e){warn(e)}
- }
- by('route').onclick=e=>{if(e.target.dataset.step!=null)advance(Number(e.target.dataset.step))}
- by('restart').onclick=()=>advance(0,true)
  let reading=false
  async function inbox(){
   if(reading||admin)return
@@ -199,7 +173,6 @@ window.evening=(()=>{
   const wasHidden=root.hidden
   root.hidden=false
   by('tabs').hidden=!!admin
-  by('restart').hidden=!admin
   if(!admin){
    task()
   }
