@@ -20,8 +20,14 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 #pick{width:min(95%,360px)}
 :fullscreen .tools,:fullscreen nav{display:none}
 @media(max-width:560px){#totals{grid-template-columns:1fr 1fr}}
+#songTV{position:fixed;z-index:10;bottom:10vh;left:50%;transform:translateX(-50%);width:min(85vw,1080px);display:flex;align-items:center;justify-content:center;gap:2vw;padding:2vh 3vw;background:linear-gradient(110deg,#3b2115,#101929 60%);box-shadow:0 12px 45px #040610;border:4px double #dfa956;border-radius:14px;pointer-events:none}
+#songTV img{width:12vh}
+#songTV b{display:block;color:#ffde9a;font:clamp(22px,3vw,54px)/1.1 Caslon,Georgia;overflow-wrap:anywhere}
+#songTV span{font:clamp(15px,1.6vw,32px) Georgia}
+@media(prefers-reduced-motion:no-preference){#songTV{animation:songIn .5s ease-out}@keyframes songIn{from{opacity:0;bottom:4vh}}}
 </style>
 <p id="access" role="status">Verificăm accesul…</p>
+<aside id="songTV" hidden><img src="/muzica/gramofon.webp" alt=""><div><small>♫ Se aude acum</small><b></b><span></span></div></aside>
 <main hidden><header>Hopwarts ✦ Revelion 2027</header>
 <section hidden id="quizTV"></section><iframe id="cupTV" hidden src="about:blank" title="Cupa Caselor"></iframe><div id="figure"><img src="hat.png" alt="Pălăria magică cu hamei"><img id="crest" hidden alt=""></div>
 <h1 id="name">Pălăria magică</h1>
@@ -34,4 +40,4 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 <button id="sound">Activează vocea pe TV</button><button id="intro" hidden>Introducere</button><button id="replay" hidden>Repetă anunțul</button><button id="full">Ecran complet</button>
 </div></section>
 <nav><a href="/clasament/">Cupa Caselor</a> · <a href="/quiz/">Panoul gazdei</a></nav></main>
-<script src="/event.js?v=6"></script><script src="hat.js?v=10"></script></html>
+<script src="/event.js?v=6"></script><script src="hat.js?v=11"></script></html>

@@ -1,0 +1,34 @@
+main{max-width:570px;padding:24px 2px}
+.player{position:relative;width:135px;margin:12px auto 0;background:radial-gradient(#e7a74f48,transparent 71%)}
+.player img{display:block;width:100%;filter:drop-shadow(0 6px 6px #05060a77)}
+.player i{position:absolute;left:2%;top:20%;color:#ffd184;font:24px Georgia}
+.player i+i{left:73%;top:15%;animation-delay:-.9s}
+.player i:last-child{left:88%;top:42%;animation-delay:-1.6s}
+@media(prefers-reduced-motion:no-preference){
+ .player i{animation:rise 2.8s infinite ease-out}
+ @keyframes rise{0%,100%{opacity:0}30%{opacity:1}to{transform:translate(15px,-40px) rotate(25deg)}}
+ .disc{animation:spin 6s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+}
+h1{font-size:clamp(31px,7vw,44px);margin:7px auto 16px}
+h2{display:flex;align-items:center;gap:12px;font-size:28px}
+h2:before,h2:after{content:'';flex:1;height:1px;background:#ca9b5660}
+#suggestion{background:#ffdf9f url(/assets/pergament.webp) center/114% 118%;padding:16px;border:4px double #815434;border-radius:10px;color:#52200e;box-shadow:0 10px 24px #02050844}
+#suggestion input{display:block;width:100%;margin:7px auto;background:#fff9dd88;color:#341a10;border-color:#946435;padding:11px}
+input::placeholder{color:#755339}
+#suggestion input:focus{outline:2px solid #88471b}
+#suggestion a{color:#642112}
+#limit,#search,#msg,#guide,#tracks,#filters{font:15px/1.45 system-ui;overflow-wrap:anywhere}
+#msg:not(:empty){padding:12px 0}
+#filters,.controls{display:flex;gap:6px;flex-wrap:wrap}
+#filters{justify-content:center;margin:10px 0}
+#filters button,#tracks button{margin:0;min-height:44px;font:600 14px system-ui;padding:8px 10px;border:1px solid #aa864d88;border-radius:9px}
+#filters [aria-pressed=true],#tracks .approve{color:#2c1908;background:#ffda8f}
+article{display:flex;text-align:left;align-items:center;gap:10px;padding:15px 3px;border-bottom:1px solid #bf955354}
+article section{flex:1;min-width:0}
+article b{display:block;font:22px/1.14 Caslon,Georgia}
+article p{font-size:14px;color:#d9bd92;margin:4px 0}
+article a{display:inline-block;margin:4px 0 8px}
+.disc{width:37px;aspect-ratio:1;border:1px solid #ac8b5a;flex:none;border-radius:50%;background:radial-gradient(circle,#ffe59f 5%,#9f3025 6% 25%,transparent 26%),repeating-radial-gradient(transparent 0 2px,#ffffff14 2px 3px),conic-gradient(#020306,#485066,#020306 28%,#020306 50%,#485066,#020306 78%)}
+#tracks .liked{background:#802429;color:#fff4d1}
+#tracks .vote{min-width:58px;color:#ffe5a7}

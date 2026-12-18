@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gramofonul fermecat · Hopwarts</title>
+<link rel="stylesheet" href="/night.css?v=9"><link rel="stylesheet" href="/event.css">
+<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="music.css">
+<script src="/night.js?v=8"></script><script src="/guard.js?v=10"></script>
+<main>
+<header>Hopwarts ✦ Revelion 2027</header>
+<div class="player" aria-hidden="true"><img src="gramofon.webp" alt=""><i>♪</i><i>♫</i><i>♩</i></div>
+<h1>Gramofonul fermecat</h1>
+<form id="suggestion" hidden>
+<label for="title">Ce vrei să auzi?</label>
+<input id="title" maxlength="110" placeholder="Artist și piesă" autocomplete="off">
+<div id="search" hidden>Caută pe <a id="yt" target="_blank" rel="noopener noreferrer">YouTube ↗</a> · <a id="sp" target="_blank" rel="noopener noreferrer">Spotify ↗</a></div>
+<input type="url" aria-label="Link către piesă" id="link" maxlength="700" placeholder="Sau link de pe orice platformă" autocomplete="off">
+<button class="primary" id="send">Propune piesa</button>
+<div id="limit"></div>
+</form>
+<p id="guide" hidden>Deschide piesa în sursa ei. Când pornești muzica, apasă „Se aude acum” pentru anunțul de pe TV.</p>
+<div id="msg" role="status">Se încarcă sugestiile…</div>
+<h2>Preferatele serii</h2>
+<div id="filters"></div><div id="tracks"></div>
+</main>
+<script src="music.js"></script>
+<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=2"></script></html>

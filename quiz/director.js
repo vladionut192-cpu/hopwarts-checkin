@@ -80,7 +80,7 @@ function director(s){
  const scores=night.houses.map((h,k)=>'<b><i></i>'+h+' <strong>'+s.scores[k]+'</strong></b>').join('')
  const ledger=s.ledger.slice().reverse().map(v=>'<p>'+(v.step?night.names[v.step]:'Corecție')+' · '+(v.auto?'Validare':'Manual')+'<br>'+v.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')+'</p>').join('')
  const test=night.demo?'<a target="_blank" rel="noopener" href="/quiz/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția')+btn('exit','Revino la seara reală'):btn('demo','Intră în repetiție')
- box.innerHTML='<div class="directorHead"><h1>Director</h1><a id="tv" target="_blank" rel="opener" href="/palaria/#proiectie">Deschide TV ↗</a></div>'+
+ box.innerHTML='<div class="directorHead"><h1>Director</h1><a href="/muzica/">♫ Muzică</a><a id="tv" target="_blank" rel="opener" href="/palaria/#proiectie">Deschide TV ↗</a></div>'+
  '<div class="tally">'+s.count+' / '+s.codes.length+' conectați · '+s.assigned+' repartizați</div>'+
  '<div class="panel">'+(phase==='hat'?'':'<small>'+night.phases[phase]+'</small>')+actions+'</div>'+
  (['games','pause','final'].includes(phase)?'<div class="scores">'+scores+'</div>':'')+
@@ -178,6 +178,7 @@ function nightView(s){
   }
   if(s.stage!=='lobby')$('#unveil')?.remove()
   const enabled=e.midnight&&s.now>=e.midnight
+  document.getElementById('musicLink').hidden=!['games','pause'].includes(e.phase)
   document.getElementById('duelLink').hidden=e.phase!=='games'
   $('#capsuleLink').hidden=!enabled||!!night.demo
   const key=[e.phase,e.current,!!enabled].join('/')

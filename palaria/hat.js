@@ -47,6 +47,7 @@ $('sound').onclick=async()=>{
 $('intro').onclick=()=>{stop();play(12)}
 $('replay').onclick=()=>{stop();play(state.h)}
 $('full').onclick=()=>document.documentElement.requestFullscreen()
+let songTimer
 function draw(v){
  if(first){
   $('access').hidden=true
@@ -59,6 +60,14 @@ function draw(v){
   document.body.classList.toggle('television',!showHat)
   if(!$('cupTV').dataset.ready){$('cupTV').src='/clasament/?tv';$('cupTV').dataset.ready='1'}
   $('cupTV').hidden=!!showHat||!!v.question
+  const banner=$('songTV')
+  clearTimeout(songTimer)
+  banner.hidden=!v.song||!!showHat||!!v.question||!!(v.event.midnight&&Math.abs(v.event.midnight-v.now)<15000)
+  if(!banner.hidden){
+   banner.querySelector('b').textContent=v.song.title
+   banner.querySelector('span').textContent='Propusă de '+v.song.by+' · '+H[v.song.house]+' · ♥ '+v.song.votes
+   songTimer=setTimeout(()=>banner.hidden=true,Math.max(0,v.song.until-v.now))
+  }
   $('quizTV').hidden=!v.question
   if(v.question){
    const q=v.question
