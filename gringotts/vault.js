@@ -119,7 +119,7 @@ circle(wheel,51,metal(wheel,gold));band(wheel,48,7,steel);band(wheel,39,5,gold)
 circle(wheel,34,radial(wheel,34,'#c0441c','#7f1310','#280502'))
 wheel.fillStyle='#ffdf86';wheel.font='bold 48px Georgia,serif';wheel.textAlign='center';wheel.fillText('G',0,17)
 patina(wheel,34)
-const fx=surface('goldRain',720),counter=document.getElementById('reward')
+const fx=surface('goldRain',720)
 const coins=Array.from({length:54},()=>({x:rand()*90-45,y:108+rand()*50,vx:rand()*320-160,vy:350+rand()*350,delay:rand()*1.4,r:9+rand()*13,s:rand()*9+4}))
 const sparks=Array.from({length:65},()=>({x:rand()*360-180,y:rand()*320-160,r:rand()*9+3}))
 function shower(t){
@@ -136,7 +136,6 @@ function shower(t){
   if(r>0)star(fx,p.x,p.y,r,'#fff7b2')
  }
  fx.restore()
- counter.textContent='+'+Math.round(150*(1-Math.pow(1-Math.min(1,t/1.65),3)))
  if(t>=3.5)fx.clearRect(-300,-300,600,600)
 }
 let open=false
@@ -144,9 +143,8 @@ window.revealVault=(animate)=>{
  if(open)return
  open=true
  const play=animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches
- if(!play){scene.classList.add('instant','open');counter.textContent='+150';return}
+ if(!play){scene.classList.add('instant','open');return}
  document.activeElement?.blur()
- scene.scrollIntoView({block:'center',behavior:'smooth'})
  scene.classList.add('open')
  const start=performance.now()+1450
  function frame(now){
@@ -156,4 +154,41 @@ window.revealVault=(animate)=>{
  }
  requestAnimationFrame(frame)
 }
+})()
+
+// Two independently moving tongues of fire with a warm halo and rising embers.
+;(()=>{
+ const fires=Array.from(document.querySelectorAll('.torch'),el=>el.getContext('2d'))
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ function draw(c,t){
+  c.clearRect(0,0,180,260)
+  const wave=Math.sin(t*7)+.6*Math.sin(t*15)+.25*Math.sin(t*29)
+  const halo=c.createRadialGradient(90,166,2,90,166,90)
+  halo.addColorStop(0,'#ffb52e');halo.addColorStop(.4,'#ff61005c');halo.addColorStop(1,'#ff410000')
+  c.globalAlpha=.74+.13*wave;c.fillStyle=halo;c.fillRect(0,0,180,260)
+  c.globalAlpha=1
+  for(let i=0;i<5;i++){
+   const x=90+Math.sin(i*4)*12,y=204,w=15-i*1.6
+   const h=(106-13*i)*(1+.12*Math.sin(t*10+i*2)+.09*wave)
+   const tip=x+12*Math.sin(t*5+i)+5*wave
+   const color=c.createLinearGradient(x,y,x,y-h)
+   color.addColorStop(0,'#fff6b8');color.addColorStop(.42,i<2?'#ff8b0a':'#ffe64c');color.addColorStop(1,'#ff490015')
+   c.fillStyle=color;c.beginPath();c.moveTo(x,y)
+   c.bezierCurveTo(x-w*2,y-h*.28,x+w*wave,y-h*.45,tip,y-h)
+   c.bezierCurveTo(tip+4,y-h*.62,x+w*2,y-h*.24,x,y);c.fill()
+  }
+  for(let i=0;i<7;i++){
+   const u=(t*(.53+i*.06)+i*.37)%1
+   c.globalAlpha=Math.sin(Math.PI*u);c.fillStyle='#ffae42'
+   c.fillRect(90+Math.sin(i*6.7+u*5)*(10+18*u),166-u*154,2,3)
+  }
+  c.globalAlpha=1
+ }
+ let last=-100,frame
+ function paint(now){
+  if(now-last>32||motion.matches){fires.forEach((c,i)=>draw(c,now/1000+i*13.4));last=now}
+  if(!motion.matches)frame=requestAnimationFrame(paint)
+ }
+ motion.addEventListener('change',()=>{cancelAnimationFrame(frame);paint(performance.now())})
+ paint(performance.now())
 })()

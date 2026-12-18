@@ -1,12 +1,9 @@
-body{overflow-x:clip}
-main{padding-top:18px}
-main h1{margin:6px auto 0}
 #vault{
- position:absolute;width:66%;aspect-ratio:1;left:16.5%;top:12.4%;
+ position:absolute;width:68%;aspect-ratio:1;left:16%;top:28.2%;
  perspective:1800px;isolation:isolate;pointer-events:none;
  background:radial-gradient(closest-side,#e5b16135,transparent);
 }
-#vault canvas,#door,#prize{position:absolute;inset:0;width:100%;height:100%}
+#vault canvas,#door{position:absolute;inset:0;width:100%;height:100%}
 #chamber{filter:drop-shadow(0 10px 9px #010613bb)}
 #door{transform-style:preserve-3d;transform-origin:13% 50%;transform:translateZ(1px);transition:transform 1.45s .78s cubic-bezier(.45,.02,.17,1)}
 #doorFace{transform:translateZ(13px)}
@@ -16,25 +13,33 @@ main h1{margin:6px auto 0}
 #vault .hinge{position:absolute;left:8.7%;width:7.6%;top:32%;height:36%;border-radius:12%;border:1px solid #38210c;background:linear-gradient(90deg,#2c1807,#be822e 16%,#ffea99 31%,#8d5011 75%,#321d09);box-shadow:0 4px 5px #0009;transform:translateZ(0);transition:opacity .28s .85s ease-in}
 #vault.open .hinge{opacity:0}
 .hinge:after{content:'';position:absolute;inset:13% -8%;border-block:4px double #341902;background:linear-gradient(90deg,#121723,#b5b8b2 32%,#4e5965 65%,#131923);border-radius:8%}
-#prize{display:flex;flex-direction:column;justify-content:center;align-items:center;padding-bottom:11%;opacity:0;color:#ffefb0;text-shadow:0 3px 4px #280c00,0 0 24px #542500;transition:opacity .4s 1.48s}
-#reward{font:clamp(42px,min(18vw,12svh),112px)/1 Caslon,Georgia,serif}
-#prize span{font:700 clamp(11px,3.4vw,18px) Georgia,serif;letter-spacing:.18em;text-transform:uppercase}
 #vault.open #wheel{transform:translateZ(22px) rotate(215deg)}
 #vault.open #door .bolt{transform:rotate(var(--angle)) translateX(-19%)}
 #vault.open #door{transform:translateZ(1px) rotateY(-78deg)}
-#vault.open #prize{opacity:1}
 #vault.instant *{transition:none!important}
 #vault.shake{animation:rattle .36s ease}
 @keyframes rattle{25%,75%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){#vault *,#vault.shake{transition:none!important;animation:none!important}}
 #msg:empty,#feedback:empty{display:none}
-#result:not(:empty){font-size:clamp(21px,5vw,30px);margin:12px auto}
-@media(prefers-reduced-motion:no-preference){#vault.open:not(.instant)~#live #result{animation:rewardIn .48s 1.5s backwards}}
-@keyframes rewardIn{from{opacity:0;transform:translateY(10px)}}
-
-.crypt{position:relative;width:min(98vw,72svh,650px);margin:8px 0 0;left:50%;transform:translateX(-50%);aspect-ratio:1;background:#12141d url(crypt.webp) center/cover;border-radius:12px;box-shadow:0 0 0 1px #b58d50,0 12px 30px #03071277;overflow:hidden}
+html,html body{margin:0;padding:0!important;height:100%;overflow:hidden;background:#030609}
+body:before{display:none}
+body main{position:fixed;inset:0 0 var(--dock-height,70px);width:100%;max-width:none;padding:0;margin:0;overflow:hidden;container-type:size}
+main:before{content:"";position:absolute;inset:-28px;background:url(depths.webp) center/cover;filter:blur(16px) brightness(.42)}
+.crypt{position:absolute;width:min(100%,72cqh);aspect-ratio:911/1726;left:50%;top:46%;transform:translate(-50%,-46.14%);background:url(depths.webp) center/100% 100%;mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+@container (aspect-ratio > 0.72){.crypt{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}}
 .inscription{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#engraving{font:bold 65px Georgia,serif;fill:#512a0f;text-shadow:1px 3px 1px #ffe29499}
-.crypt:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 11% 36%,#ffc55455,transparent 11%),radial-gradient(circle at 89% 36%,#ffc55455,transparent 11%)}
-@media(prefers-reduced-motion:no-preference){.crypt:after{animation:lantern 2.7s ease-in-out infinite alternate}}
-@keyframes lantern{0%,62%{opacity:.26}40%,100%{opacity:.96}75%{opacity:.52}}
+#engraving{font:bold 47px Georgia,serif;fill:#bd945e;text-shadow:0 2px 3px #000;opacity:.81}
+.torch{position:absolute;width:20%;height:15%;top:32%;pointer-events:none;mix-blend-mode:screen}
+.torch.left{left:-3.3%}
+.torch.right{right:-3.1%}
+.controls{position:absolute;bottom:7%;width:100%;padding:0 12px;color:#ead8ba;text-shadow:0 1px 5px #000,0 0 12px #000;font:16px/1.35 Georgia,serif}
+#result{font:italic clamp(14px,4vw,18px)/1.45 Georgia,serif;text-wrap:balance}
+#guess{display:grid;grid-template-columns:162px 50px;justify-content:center;gap:6px}
+#guess #code,#guess #submit{margin:0;width:100%;max-width:none;height:50px;border:1px solid #a87d45;background:#090a0cdf;color:#f6ce8b;box-shadow:0 3px 14px #000a,inset 0 0 10px #d6973322;border-radius:8px;font:26px/1 Georgia,serif;padding:0;text-align:center}
+#guess #code{letter-spacing:.43em;padding-left:.43em}
+#code::placeholder{color:#b69a72}
+#guess #submit:disabled{font-size:18px}
+#feedback{grid-column:1/-1;font-size:14px}
+@container (height < 500px){.controls{bottom:2%}.crypt{width:min(100%,62cqh);top:40%}}
+@media(prefers-reduced-motion:no-preference){main:has(#vault.open:not(.instant)) #result{animation:rewardIn .6s 1.5s backwards}}
+@keyframes rewardIn{from{opacity:0;transform:translateY(8px)}}

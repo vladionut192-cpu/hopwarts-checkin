@@ -1,41 +1,31 @@
-<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gringotts · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=7"></script>
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Gringotts · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=7"></script>
 <link rel="stylesheet" href="/event.css">
-<style>
-
-#code{display:block;width:8em;font:32px Georgia;letter-spacing:.48em;padding-left:.85em;margin:12px auto;text-align:center;color:#ffdc95;background:#101929;font-variant-numeric:tabular-nums}
-#account,#result{color:#ffdc95}
-#feedback{min-height:1.4em}
-#guess p{font:16px/1.45 Georgia;margin:12px auto;max-width:38ch}
-#submit:disabled{opacity:.65}
-</style>
-<script src="/guard.js?v=9"></script><main><header>Hopwarts ✦ Proba 08</header>
-<h1>Gringotts</h1><small>Jaful secolului</small>
-<link rel="stylesheet" href="/gringotts/vault.css?v=3">
+<link rel="stylesheet" href="/gringotts/vault.css?v=4">
+<script src="/guard.js?v=9"></script><main aria-label="Gringotts">
 <div class="crypt">
-<svg viewBox="0 0 1254 1254" class="inscription" role="img" aria-label="Sala tezaurului">
-<text id="engraving" x="1141" y="819" text-anchor="middle"></text></svg>
+<svg viewBox="0 0 911 1726" class="inscription" role="img" aria-label="Sala tezaurului">
+<text id="engraving" x="855" y="936" text-anchor="middle"></text></svg>
+<canvas class="torch left" width="180" height="260" aria-hidden="true"></canvas>
+<canvas class="torch right" width="180" height="260" aria-hidden="true"></canvas>
 <div id="vault" aria-hidden="true">
  <canvas id="chamber"></canvas><canvas id="goldRain"></canvas>
- <div id="prize"><strong id="reward">+0</strong><span>puncte</span></div>
  <div class="hinge"></div>
  <div id="door"><canvas id="doorFace"></canvas><canvas id="wheel"></canvas></div>
 </div>
 </div>
-<script src="/gringotts/vault.js"></script>
+<script src="/gringotts/vault.js?v=4"></script>
+<div class="controls">
 <div hidden id="preview"><p>Previzualizare · Scorurile rămân neschimbate</p>
 <button type="button" class="primary" id="demoVault">Deschide seiful</button></div>
 <p role="status" id="msg"></p>
-<section id="live" hidden><small id="account"></small>
+<section id="live" hidden>
 <div id="result" role="status"></div>
 <form id="guess" hidden>
-<p>Găsiți cele patru cifre diferite și încercați-le în ordinea potrivită. Uneori, comoara e chiar sub nasul vostru. Codul poate începe cu zero.</p>
-<label for="code">Codul seifului</label>
-<input id="code" placeholder="••••" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
-<button class="primary" id="submit">Descuie seiful</button>
+<input id="code" aria-label="Codul seifului" placeholder="••••" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
+<button id="submit" aria-label="Descuie seiful">→</button>
 <div id="feedback" role="status"></div>
-<p>O singură reușită aduce 150 de puncte întregii case. După un cod greșit, toți colegii așteaptă 5 secunde.</p>
 </form>
-</section></main>
+</section></div></main>
 <script src="/event.js?v=6"></script><script>
 function engrave(d){
  if(!/^[0-9]$/.test(d))return
@@ -46,7 +36,7 @@ function tick(){
  if(!state||$('guess').hidden)return
  const seconds=Math.max(0,Math.ceil((state.wait-Date.now()-offset)/1000))
  $('submit').disabled=seconds>0
- $('submit').textContent=seconds?'Reîncearcă în '+seconds+' s':'Descuie seiful'
+ $('submit').textContent=seconds?seconds+'s':'→'
 }
 if(admin&&new URLSearchParams(location.search).has('preview')){
  $('preview').hidden=false
@@ -60,7 +50,7 @@ if(admin&&new URLSearchParams(location.search).has('preview')){
 let seenClosed=false
 const act=connect('vault',(v,r)=>{
  engrave(v.engraving)
- $('account').textContent=admin?'Organizator':H[v.h]||''
+
  $('guess').hidden=!!admin||v.h==null||v.unlocked
  $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei '+H[v.h]+' este deschis! +150 de puncte.':''
  if(v.unlocked)window.revealVault?.(seenClosed)
@@ -80,10 +70,14 @@ $('guess').onsubmit=e=>{
  e.preventDefault()
  if($('submit').disabled)return
  if(new Set($('code').value).size!==4){$('feedback').textContent='Folosește patru cifre diferite.';return}
+ $('code').blur()
  $('submit').disabled=true
  act('vaultTry',{code:$('code').value})
 }
 setInterval(tick,200)
 }
 </script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
-</html>
+<script>
+const dockBar=document.getElementById('dock')
+new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dockBar.offsetHeight+'px')).observe(dockBar)
+</script></html>
