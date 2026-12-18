@@ -1,0 +1,67 @@
+#lab{--pen:#462513;--ruby:#7a221b;--sage:#244f38;--icon:clamp(39px,min(7.7svh,16vw),78px)}
+#lab main,#pages{
+ width:min(98%,520px);margin:8px auto;padding:16px clamp(15px,5vw,25px);
+ background:linear-gradient(#fff0bd66,#dab06533),url('/assets/pergament.webp') center/118% 119%,#edd09a;
+ color:var(--pen);border:3px double #653416;outline:1px solid #884d28;outline-offset:-10px;
+ box-shadow:inset 0 0 35px #81401190,0 8px 26px #0006;border-radius:8px
+}
+#lab button,#lab .top a{display:grid;place-items:center;margin:0;padding:0;max-width:none;color:inherit;background:transparent;border:none;font:inherit;min-height:44px;text-decoration:none}
+#lab :is(button,a,input):focus-visible{outline:3px solid #22665e;outline-offset:1px}
+#lab button:active:not(:disabled){transform:scale(.94)}
+#lab img{display:block;max-width:100%;user-select:none;pointer-events:none}
+.top,.stage{display:grid;align-items:center;justify-items:center}
+.top{grid-template-columns:44px 1fr 44px;border-bottom:3px double #81431780;padding-bottom:7px}
+#lab .top a,#lab #sound{width:44px;font:26px Georgia;border:1px solid #834e3277;border-radius:50%}
+.top small,#lab label{font:700 10px Georgia;letter-spacing:.17em;text-transform:uppercase;color:var(--ruby)}
+#lab h1{font-size:clamp(19px,6.35vw,34px);margin:0}
+.stage{grid-template-columns:1fr 2fr 1fr;position:relative;margin:9px auto 4px}
+#lab #book{width:100%;font-size:17px;line-height:1.05}
+#book img{height:var(--icon);object-fit:contain;filter:drop-shadow(0 3px 2px #62370944)}
+#count{font:700 13px Georgia}
+#pot{width:min(100%,calc(var(--icon)*2.22));position:relative;isolation:isolate}
+#pot:before{content:'';position:absolute;inset:2% -8%;border-radius:50%;border:4px double #98572466;outline:1px dashed #98572488;outline-offset:4px;background:repeating-conic-gradient(#a56a302e 0deg 1deg,transparent 1deg 15deg);z-index:-1}
+#pot img{width:100%;filter:drop-shadow(0 5px 3px #50271166)}
+#brew{position:absolute;left:22%;top:15%;width:56%;height:11%;border-radius:50%;background:radial-gradient(ellipse at 38% 30%,#fff8,transparent 65%),var(--liquid);box-shadow:0 0 10px var(--liquid)}
+#brew i{position:absolute;bottom:15%;left:18%;width:10%;aspect-ratio:1;border:1px solid #fffa;border-radius:50%;background:var(--liquid);animation:steam 1.9s infinite ease-out}
+#brew i+i{left:52%;animation-delay:-.7s}
+#brew i:last-child{left:73%;animation-delay:-1.35s}
+@keyframes steam{to{transform:translate(5px,-32px) scale(.5);opacity:0}}
+#slots{display:grid;gap:3px}
+#slots span{height:calc(var(--icon)*.62);aspect-ratio:1;border-radius:50%;border:1px solid #78452380;display:grid;place-items:center;background:#ad702922;color:#8f5c2f;font:18px Georgia}
+#slots img{width:82%;height:82%;object-fit:contain}
+#lab #msg{color:var(--ruby);font-size:clamp(18px,5vw,24px);margin:6px auto 9px}
+#msg:before,#msg:after{content:' ✦ ';font:14px Georgia}
+#ingredients{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#lab #ingredients button{position:relative;background:linear-gradient(#fff4d054,#b3691d1a);border:1px solid #87502388;box-shadow:inset 0 0 0 2px #fff3c84d,0 2px 0 #83440e30;font-size:clamp(14px,4vw,20px);padding:3px 0;transition:background .2s}
+#ingredients img{height:var(--icon);width:100%;object-fit:contain;filter:drop-shadow(0 2px 1px #71351244)}
+#lab #ingredients [aria-pressed=true]{background:#cfda92aa;box-shadow:inset 0 0 0 2px var(--sage)}
+#ingredients [aria-pressed=true]:after{content:'✓';position:absolute;top:-3px;right:-2px;border-radius:50%;width:19px;color:white;background:var(--sage);font:bold 14px/19px system-ui}
+#lab .action{display:block;width:94%;margin:12px auto 2px;padding:8px;background:linear-gradient(#963b27,#661912);border:3px double #ffd681;box-shadow:0 2px 4px #54210088;color:#fff1c9;text-decoration:none;font:23px/1.2 Caslon,Georgia;border-radius:8px}
+#lab .action:disabled{background:#734828;opacity:.73}
+#lab footer{font:13px Georgia;color:#efd09d;padding:4px}
+#pages{margin:auto;max-height:88svh;font-size:17px}
+#pages::backdrop{background:#08080bd6}
+#lab #close{float:right;width:44px;font-size:30px}
+#list article{border-top:1px solid #97581f66;text-align:left;padding:9px;font:16px Georgia}
+#list strong{display:block;color:var(--ruby);font:22px Caslon,Georgia}
+#timing img{height:84px;margin:auto}
+#lab :is(#skip,#again){margin:6px auto;text-decoration:underline;font-size:18px}
+#meter{position:relative;height:32px;margin:32px 12px;border:3px double #d99b59;background:#622e1e;border-radius:5px}
+#zone{position:absolute;height:100%;background:#79ba70;border-inline:2px solid #fff4ad}
+#needle{position:absolute;top:-9px;bottom:-9px;width:6px;background:#fff2ad;box-shadow:0 0 0 2px #371506,0 0 9px #fff;transform:translateX(-50%)}
+#lab input{display:block;width:95%;margin:7px auto;color:var(--pen);background:#fff8db77;text-align:center;border-color:#946035;font:22px Caslon,Georgia}
+#lab h2{margin:8px auto}
+#lab p{font:17px/1.35 Georgia}
+@media(max-height:740px){#lab{--icon:clamp(35px,6.7svh,50px)}#lab main{margin:2px auto;padding-block:12px}.stage{margin:4px auto}.top{padding-bottom:2px}#lab #msg{margin:4px auto}#lab .action{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){#brew i{animation:none}}
+@media(max-height:620px){
+ #lab{--icon:35px}
+ #lab main{padding-block:10px}
+ #lab .top small{display:none}
+ #lab #ingredients button{font-size:14px;padding-block:1px}
+ #lab #book{font-size:14px}
+ #timing img{height:44px}
+ #meter{margin:18px 10px}
+ #lab h2{font-size:22px}
+ #lab p{margin:5px auto;font-size:15px}
+}

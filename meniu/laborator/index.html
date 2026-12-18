@@ -2,21 +2,46 @@
 <html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorul de poțiuni · Hopwarts</title>
 <link rel="stylesheet" href="/night.css?v=8"><link rel="stylesheet" href="/event.css">
-<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/social.css">
+<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/meniu/laborator/game.css?v=1">
 <script src="/night.js?v=8"></script><script src="/flight.js"></script><script src="/guard.js?v=10"></script>
-<main><header>Hopwarts ✦ Revelion 2027</header><h1>Laboratorul de poțiuni</h1>
-<a href="/meniu/">← Meniul de poțiuni</a>
-<p>Inventează o rețetă virtuală. Alege trei ingrediente.</p>
-<div id="cauldron"><div id="brew"><i></i><i></i><i></i></div><b id="level">0 / 3</b></div>
-<div id="ingredients"></div>
-<form id="mix"><label for="title">Numele creației tale</label>
-<input id="title" maxlength="32" placeholder="Ex. Sărutul dragonului" required autocomplete="off">
-<button class="primary" disabled id="create">Amestecă</button></form>
-<section hidden id="recipe"><canvas width="840" height="1050" id="label"></canvas>
-<a id="save" download="Potiunea-mea.png">Descarcă eticheta ↓</a></section>
-<button id="clear">De la zero</button>
-<p>Doar pentru distracție · fără puncte sau comandă la bar.</p>
+<body id="lab">
+<main>
+<div class="top">
+<a href="/meniu/" aria-label="Înapoi la meniu">←</a>
+<div><small>Hopwarts ✦ 2027</small><h1>Laboratorul de poțiuni</h1></div>
+<button id="sound" aria-label="Sunet" aria-pressed="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+</div>
+<div class="stage">
+<button id="book"><img src="art/13.webp" alt="">Rețete <span id="count"></span></button>
+<div id="pot"><img src="art/12.webp" alt="Cazan"><div id="brew"><i></i><i></i><i></i></div></div>
+<div id="slots" aria-hidden="true"></div>
+</div>
 <div id="msg" role="status"></div>
+<section id="pick">
+<div id="ingredients"></div>
+<button class="action" id="start" disabled>Amestecă</button>
+</section>
+<section hidden id="timing">
+<img src="art/15.webp" alt="">
+<h2 id="round"></h2>
+<p>Apasă când acul ajunge în zona verde.</p>
+<div id="meter"><div id="zone"></div><div id="needle"></div></div>
+<button class="action" id="hit">Prinde momentul</button>
+<button id="skip">Încheie fără probă</button>
+</section>
+<section hidden id="result">
+<h2 id="grade"></h2><p id="formula"></p>
+<label for="title">Numele creației tale</label>
+<input id="title" maxlength="32" autocomplete="off">
+<a class="action" id="save" download="Potiunea-mea.png">Descarcă eticheta ↓</a>
+<button id="again">Prepară altă poțiune</button>
+</section>
 </main>
-<script src="/meniu/laborator/mix.js"></script>
-<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=2"></script></html>
+<footer>Doar de distracție · fără puncte sau comenzi la bar</footer>
+<dialog id="pages" aria-labelledby="heading">
+<button id="close" aria-label="Închide">×</button><h2 id="heading">Cartea de rețete</h2>
+<p>Descifrează indiciile și combină ingredientele în orice ordine.</p>
+<div id="list"></div>
+</dialog>
+<script src="/meniu/laborator/mix.js?v=3"></script>
+<nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=2"></script></body></html>
