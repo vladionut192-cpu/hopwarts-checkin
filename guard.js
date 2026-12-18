@@ -15,11 +15,14 @@
    if(!preview&&((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo)))){
     location.replace('/quiz/');return
    }
-   document.documentElement.classList.remove('checking')
+   document.documentElement.classList.remove('checking','retrying')
    if(!host)night.update(e,v.now,v.scores)
-  }catch{location.replace('/quiz/')}
+   }catch(err){
+   if(err.name==='TimeoutError'||err.name==='AbortError'||err instanceof TypeError||!navigator.onLine||err instanceof SyntaxError){document.documentElement.classList.add('retrying');return}
+   location.replace('/quiz/')}
   finally{checking=false}
  }
+ window.addEventListener("online",guard)
  guard()
  setInterval(()=>{if(!document.hidden)guard()},4000)
 })()

@@ -44,7 +44,7 @@ function director(s){
  const key=JSON.stringify([e,s.codes,hat,locked,s.scores,s.eligible,s.safe])
  if(panelKey===key)return
  panelKey=key
- const draft=['team','delta','searchGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
+ const draft=['team','delta','searchGuest','directorMsg'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
  const box=$('#director'),keep=[...box.querySelectorAll('details[open]')].map(n=>n.id)
  const btn=(action,text)=>'<button data-command="'+action+'">'+text+'</button>'
  const toggle=(action,text,on,disabled=false)=>'<button role="switch" aria-checked="'+on+'" data-command="'+action+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
@@ -77,6 +77,16 @@ function director(s){
    actions+='<details id="awards"><summary>Premiere</summary>'+btn('final','Închide Cupa și începe premierea')+'</details>'
   }
  }
+ if(phase==='games'&&!live){
+  actions+='<details id="party"><summary>Surprize în sală</summary>'+
+   (e.surprise?'<p>Surpriză activă</p>'+btn('stop','Oprește surpriza'):
+   btn('frost','Înghețul umbrelor')+btn('rain','Ploaia de aur · 20 s')+btn('eclipse','Eclipsă · Lumos')+
+   '<input id="directorMsg" maxlength="220" aria-label="Mesajul Directorului" placeholder="Mesaj pentru toată sala">'+btn('message','Trimite pe ecrane'))+'</details>'
+ }
+ if(s.undo&&['games','pause'].includes(phase)){
+  const changes=s.undo.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')
+  actions+='<details id="undoScore"><summary>Corectează ultimul punctaj manual</summary>'+btn('undo','Anulează · '+changes)+'</details>'
+ }
  const scores=night.houses.map((h,k)=>'<b><i></i>'+h+' <strong>'+s.scores[k]+'</strong></b>').join('')
  const ledger=s.ledger.slice().reverse().map(v=>'<p>'+(v.step?night.names[v.step]:'Corecție')+' · '+(v.auto?'Validare':'Manual')+'<br>'+v.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')+'</p>').join('')
  const test=night.demo?'<a target="_blank" rel="noopener" href="/quiz/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția')+btn('exit','Revino la seara reală'):btn('demo','Intră în repetiție')
@@ -84,7 +94,7 @@ function director(s){
  '<div class="tally">'+s.count+' / '+s.codes.length+' conectați · '+s.assigned+' repartizați</div>'+
  '<div class="panel">'+(phase==='hat'?'':'<small>'+night.phases[phase]+'</small>')+actions+'</div>'+
  (['games','pause','final'].includes(phase)?'<div class="scores">'+scores+'</div>':'')+
- (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case</summary><a class="entry" href="/gringotts/?preview">Vezi animația seifului</a><p>O cifră e gravată în decor. Ascunde celelalte trei separat în bar.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong><p>În decor · '+esc(s.safe.engraving)+'</p><p>De ascuns în bar · '+esc(s.safe.code.replace(s.safe.engraving,'').split('').sort().join(' · '))+'</p></details>'+night.houses.map((name,i)=>'<p>'+name+(s.safe.unlocked[i]?' · ✓ +150 puncte':' · Seif închis')+'</p>').join('')+'</details>':'')+
+ (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case</summary><a class="entry" href="/gringotts/?preview">Vezi animația seifului</a><p>O cifră e pe medalion și una în Camera Secretelor de pe hartă. Ascunde celelalte două în bar.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong><p>În decor · '+esc(s.safe.engraving)+' · Hartă · '+esc(s.safe.mapDigit)+'</p><p>De ascuns în bar · '+esc(s.safe.code.replace(s.safe.engraving,'').replace(s.safe.mapDigit,'').split('').sort().join(' · '))+'</p></details>'+night.houses.map((name,i)=>'<p>'+name+(s.safe.unlocked[i]?' · ✓ +150 puncte':' · Seif închis')+'</p>').join('')+'</details>':'')+
  (past?'<details id="announced"><summary>Repartizați · '+hat.seen.length+'</summary>'+past+'</details>':'')+
  (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful, vrăjile, duelurile și bila aurie se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
  '<details id="extras"><summary>Mai multe opțiuni</summary><details id="history"><summary>Ultimele scoruri</summary>'+ledger+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
@@ -128,6 +138,15 @@ function director(s){
   }
   const fields={action,rev:e.rev}
   let prompt=ev.target.textContent+'?'
+  if(action==='undo')fields.at=s.undo.at
+  if(['rain','eclipse','message','frost','stop'].includes(action)){
+   fields.action='surprise';fields.kind=action
+   if(action==='message'){
+    fields.text=$('#directorMsg').value.trim()
+    if(!fields.text)return alert('Scrie un mesaj.')
+    prompt='Trimiți tuturor participanților „'+fields.text+'”?'
+   }
+  }
   if(action==='start'){fields.step=4;prompt='Deschizi „'+night.names[fields.step]+'” pentru toată sala?'}
   if(action==='adjust'){
    fields.house=Number($('#team').value);fields.delta=Number($('#delta').value)
@@ -143,6 +162,7 @@ function director(s){
   busy=true
   try{
    await api(action==='demoReset'?action:'control',fields)
+   if(action==='message'&&$('#directorMsg'))$('#directorMsg').value=''
    if(action==='demoReset')location.reload()
    last='';panelKey=''
   }catch(err){alert(err.message)}finally{busy=false}

@@ -143,7 +143,8 @@ pad.onpointerup=async e=>{
  }
  progress()
  mark=success?1:-1
- if(success){spark(...path.at(-1),55);navigator.vibrate?.(35)}
+ window.charm?.(success?'win':'fail')
+ if(success)spark(...path.at(-1),55)
  const finished=completed.size===runes.length
  announce(!success?'Mai încearcă!':points?(finished?'Toate vrăjile învățate! +1 ✦':'+1 punct pentru casă'):'Vrajă reușită!',success?'yes':'no')
  const submitted=path

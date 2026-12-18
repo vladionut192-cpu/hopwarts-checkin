@@ -10,3 +10,27 @@ main:has(#evening:not([hidden]) #mapPane:not([hidden])) > :is(header,#app,#alert
 #evening #mapPane #fitMap{font:17px Caslon,Georgia;padding:8px 14px}
 #mapPane .lens button:disabled{opacity:.42}
 #mapViewport:focus-visible{outline:2px solid #ffdc96}
+#mapSheet.sealed :is(img,.spot){visibility:hidden}
+#evening #oath{position:absolute;inset:30% 10%;width:80%;background:none;color:#70271a;border:0;font:clamp(23px,6vw,36px)/1.2 Caslon,Georgia}
+#oath::before{display:block;content:'✦';margin-bottom:10px}
+#evening #mapSheet .spot{position:absolute;display:block;margin:0;padding:0;min-height:0;border:0;background:transparent;box-shadow:none;border-radius:4px;cursor:pointer}
+#mapSheet .spot::after{content:'✦';position:absolute;top:-8px;right:0;font:19px/1 Georgia;color:#972415;text-shadow:0 0 3px #ffd978;pointer-events:none}
+#mapSheet .spot:focus-visible{outline:2px solid #79250c}
+#mapSheet .dj{left:5%;top:17%;width:9%;height:15%}
+#mapSheet .bar{left:31%;top:38%;width:11%;height:10%}
+#mapSheet .safe{left:51%;top:31%;width:11%;height:7%}
+#mapSheet .secret{left:42%;top:38%;width:11%;height:10%}
+#chamberNote{border:1px solid #c09554;background:#0f1b28;color:#f4d197;width:min(90%,400px);font:22px Caslon,Georgia;text-align:center;padding:32px}
+#chamberNote::backdrop{background:#010610cc}
+#chamberNote b{display:block;font:74px Georgia;color:#ffdd91;text-shadow:0 0 24px #d99240}
+@media(prefers-reduced-motion:no-preference){
+ #mapSheet:not(.sealed) img{animation:mapInk 1.15s ease-out}
+ #mapSheet .spot::after{animation:mapPulse 2.8s ease-in-out infinite alternate}
+ @keyframes mapInk{from{opacity:0;filter:blur(8px)}}
+ @keyframes mapPulse{to{opacity:.45;transform:scale(.8)}}
+}
+.footpath{position:absolute;width:15%;display:flex;justify-content:space-between;pointer-events:none;transform-origin:left center}
+.footpath i{width:7%;aspect-ratio:1/2;background:linear-gradient(#682617 63%,transparent 63% 73%,#682617 73%);border-radius:55% 55% 35% 35%;animation:sneak 3s both}
+.footpath i:nth-child(odd){transform:translateY(-56%) rotate(82deg)}
+.footpath i:nth-child(even){transform:translateY(56%) rotate(98deg)}
+@keyframes sneak{0%,100%{opacity:0}10%,60%{opacity:.82}}

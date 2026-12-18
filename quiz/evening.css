@@ -138,3 +138,23 @@ main{max-width:580px}header{font:600 11px system-ui;letter-spacing:.26em;margin:
  #postPane label{font-size:18px}
  #postPane #recipient{font-size:16px}
 }
+#inbox article::before{filter:var(--tone,none)}
+#inbox article[data-tone="1"]{--tone:hue-rotate(42deg) saturate(.72)}
+#inbox article[data-tone="2"]{--tone:hue-rotate(165deg) saturate(.42)}
+#inbox article[data-tone="0"]{--tone:hue-rotate(-19deg)}
+#inbox details{padding:0}
+#inbox summary{display:flex;align-items:center;justify-content:center;gap:14px;color:#391e12;font:19px Caslon,Georgia}
+#inbox summary::-webkit-details-marker{display:none}
+#inbox summary i{flex:none;display:grid;place-items:center;width:50px;height:48px;color:#ffe4a0;background:radial-gradient(circle,#fff1 48%,#0005 50%,#fff3 58%,transparent 63%),var(--wax);box-shadow:inset 2px 2px 4px #fff5,inset -3px -4px 6px #0006,0 3px 4px #25130755;border-radius:48% 54% 46% 52%;font:bold 23px Georgia}
+#inbox summary span{overflow-wrap:anywhere}
+#inbox details[open] summary i{clip-path:polygon(0 0,58% 0,41% 42%,58% 47%,35% 100%,0 100%,0 0,70% 0,51% 37%,69% 46%,45% 100%,100% 100%,100% 0)}
+#inbox article .remove{font:13px system-ui}
+#inbox article .reply,#inbox article .saveLetter{color:var(--wax);font:600 16px Georgia}
+body #owlNotice{display:flex;align-items:center;justify-content:center;position:fixed;inset:10% auto auto 50%;transform:translateX(-50%);z-index:90;width:min(92%,380px);padding:16px;background:#ffe1a5 url(/assets/pergament.webp) center/100% 100%;color:#351605;border:0;box-shadow:0 8px 24px #0007;font:20px Caslon,Georgia}
+#owlNotice img{width:32%;height:auto}
+#owlNotice span{display:block;font:14px system-ui}
+@media(prefers-reduced-motion:no-preference){
+ #inbox details[open] div{animation:unfold .55s both;transform-origin:top}
+ #owlNotice img{animation:owlArrival 1.2s ease-out both}
+ @keyframes owlArrival{from{transform:translate(96vw,-8vh) rotate(15deg)}65%{transform:translate(-10vw,1vh) rotate(-8deg)}}
+}
