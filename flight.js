@@ -40,7 +40,7 @@
     b.disabled=true;clearTimeout(end)
     try{
      const r=await night.ask('ballCatch',{key:v.key,token:player})
-     full=r.count>=3;b.textContent='+5 ✦';navigator.vibrate?.(25)
+     full=r.count>=3;b.textContent=r.capped?'Prinsă! ✦':'+5 ✦';navigator.vibrate?.(25)
     }catch{b.textContent='A zburat!'}
     setTimeout(()=>{if(ball===b){clear();schedule(90000+Math.random()*120000)}},1400)
    }

@@ -6,7 +6,7 @@ if(location.hash)history.replaceState(null,'',location.pathname)
 const admin=sessionStorage.hostKey||'',token=admin?'':night.player()||''
 let busy=false,state,offset=0
 async function api(op,data={}){
- const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,demo:night.demo,...data}),signal:AbortSignal.timeout(12000)})
+ const r=await fetch('https://hopwarts-api.vladionut192.workers.dev/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,demo:night.demo,...data}),signal:AbortSignal.timeout(12000)})
  const v=await r.json()
  if(v.error)throw Error(v.error)
  return v

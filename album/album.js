@@ -18,7 +18,7 @@ async function openCard(card){
  const data=new FormData()
  for(const [key,val] of Object.entries({op:'albumPhoto',k:card.k,token}))data.set(key,val)
  try{
-  const res=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/cards',{method:'POST',body:data})
+  const res=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:data})
   if(!res.ok)return
   const blob=await res.blob()
   if(!$('cardView').open||opened!==card)return

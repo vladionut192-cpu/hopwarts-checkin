@@ -33,7 +33,7 @@ const fight=(()=>{
   }
   if(match.result){
    ptr=null
-   $('verdict').textContent=match.result==='cancel'?'Invitație anulată':match.result==='time'?'Timp expirat':match.winner===v.me?'Victorie! +5 puncte pentru casă':match.opponent+' a câștigat duelul.'
+   $('verdict').textContent=match.result==='cancel'?'Invitație anulată':match.result==='time'?'Timp expirat':match.winner===v.me?(match.capped?'Victorie! Casa ta are deja maximum de 50 de puncte.':'Victorie! +5 puncte pentru casă'):match.opponent+' a câștigat duelul.'
    return
   }
   const receive=match.b===v.me

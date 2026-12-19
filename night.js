@@ -13,7 +13,7 @@ window.night=(()=>{
  const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint']
  const routes={4:'/quiz/',8:'/gringotts/',9:'/boggart/',12:'/vraji/'}
  const phases={closed:'Porți închise',arrival:'Primirea invitaților',hat:'Ceremonia Pălăriei',games:'Competiția',pause:'Pauză',final:'Decernarea premiilor'}
- const url='https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play'
+ const url='https://hopwarts-api.vladionut192.workers.dev/play'
  async function ask(op,data={}){
   const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,demo,...data}),signal:AbortSignal.timeout(10000)})
   const v=await res.json()

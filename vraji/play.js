@@ -128,14 +128,14 @@ pad.onpointerup=async e=>{
  const normalized=sampleTrace(path,128).line.map(p=>p.map(Math.round))
  if(duel){if(fight.canPlay())await fight.cast(normalized);return}
  const k=rune
- let success=grade(k,normalized)>0,points=0
+ let success=grade(k,normalized)>0,points=0,capped=false
  if(success&&!admin&&!completed.has(k)){
   waiting=true;announce('Se verifică…')
   const buttons=document.querySelectorAll('#practice button')
   buttons.forEach(b=>b.disabled=true)
   try{
    const v=await ask('spellCast',{rune:k,path:normalized})
-   success=v.success;points=v.points
+   success=v.success;points=v.points;capped=!!v.capped
    if(success)completed.add(k)
    $('msg').textContent=''
   }catch(err){path=[];announce(err.message);return}
@@ -146,7 +146,7 @@ pad.onpointerup=async e=>{
  window.charm?.(success?'win':'fail')
  if(success)spark(...path.at(-1),55)
  const finished=completed.size===runes.length
- announce(!success?'Mai încearcă!':points?(finished?'Toate vrăjile învățate! +1 ✦':'+1 punct pentru casă'):'Vrajă reușită!',success?'yes':'no')
+ announce(!success?'Mai încearcă!':points?(finished?'Toate vrăjile învățate! +1 ✦':'+1 punct pentru casă'):capped?'Vrajă reușită! Casa ta are deja maximum de 60 de puncte.':'Vrajă reușită!',success?'yes':'no')
  const submitted=path
  advanceTimer=setTimeout(()=>{
   if(path!==submitted||ptr!==null)return

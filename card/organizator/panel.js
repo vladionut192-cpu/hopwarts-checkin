@@ -4,7 +4,7 @@ async function api(op,id){
  const form=new FormData()
  form.set('admin',admin);form.set('op',op)
  if(id)form.set('id',id)
- const res=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/cards',{method:'POST',body:form,signal:AbortSignal.timeout(45000)})
+ const res=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:form,signal:AbortSignal.timeout(45000)})
  if(op==='download'&&res.status===404)return null
  if(!res.ok)throw Error(res.status===403?'Deschide această pagină din panoul organizatorului.':'Verifică internetul și reîncearcă.')
  return op==='download'?res.blob():res.json()
