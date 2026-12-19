@@ -39,7 +39,7 @@ function music(on){
  if(on&&!musicSource){
   musicGain=ctx.createGain();musicGain.gain.value=0
   musicGain.gain.setTargetAtTime(MUSIC,ctx.currentTime,1.2)
-  musicSource=ctx.createBufferSource();musicSource.buffer=musicBuffer;musicSource.loop=true
+  musicSource=ctx.createBufferSource();musicSource.buffer=musicBuffer;musicSource.loop=true;musicSource.loopStart=.03;musicSource.loopEnd=musicBuffer.duration-.03
   musicSource.connect(musicGain).connect(ctx.destination);musicSource.start()
  }else if(!on&&musicSource){
   const src=musicSource,g=musicGain
