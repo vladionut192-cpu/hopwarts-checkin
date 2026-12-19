@@ -3,9 +3,8 @@ const $=id=>document.getElementById(id)
 const token=night.player(),api=(op,fields)=>night.ask('album'+op,{token,...fields})
 let stream,scanTimer,ticket,mode='',busy=false,request=0,until=0
 let latest,onlyKnown=false,opened
-const share=()=>!night.demo&&$('photo').checked
+const share=()=>true
 const say=t=>$('notice').textContent=t
-$('photoLine').hidden=!!night.demo
 const blobs=new Map(),thumbs=new Map(),pending=new Set()
 let chain=Promise.resolve()
 async function cardPhoto(k){
@@ -94,7 +93,6 @@ function render(v){
  if(ticket&&ticket.code===v.ticket?.code)return
  ticket=v.ticket
  $('ticket').hidden=!ticket;$('make').hidden=!!ticket
- $('photoLine').hidden=!!night.demo||!!mode||!!ticket
  if(ticket&&mode==='')show('offer')
  if(ticket){
   until=Date.now()+ticket.until-v.now
@@ -121,8 +119,6 @@ function show(next){
  stop();mode=next
  $('offer').hidden=mode!=='offer';$('reader').hidden=mode!=='reader'
  $('actions').hidden=!!mode
- if(!mode)$('photo').checked=false
- $('photoLine').hidden=!!night.demo||!!mode||!!ticket
 }
 async function run(op,fields={}){
  if(busy)return
@@ -149,14 +145,14 @@ async function run(op,fields={}){
 function tick(){
  if(!ticket||mode!=='offer')return
  const left=Math.ceil((until-Date.now())/1000)
- $('expires').textContent=(ticket.photo?'Cu portret':'Fără portret')+' · '+Math.max(0,left)+' s'
+ $('expires').textContent='Codul expiră în '+Math.max(0,left)+' s'
  if(left<=0){$('ticket').hidden=true;run('State')}
 }
 setInterval(tick,500)
 setInterval(()=>{if(mode==='offer'&&ticket&&!document.hidden)run('State')},2000)
 $('show').onclick=()=>{if(busy)return;say('');show('offer');if(ticket)run('State');else run('Ticket',{photo:share()})}
 $('close').onclick=()=>{if(busy)return;if(ticket)run('Cancel');else show('')}
-$('make').onclick=()=>{say('');run('Ticket',{photo:$('photo').checked&&!night.demo})}
+$('make').onclick=()=>{say('');run('Ticket',{photo:share()})}
 $('stop').onclick=()=>show('')
 function collect(code){if(busy)return;stop();$('cameraHint').textContent='';say('');run('Collect',{code,photo:share()})}
 $('manual').onsubmit=e=>{e.preventDefault();collect($('pin').value)}

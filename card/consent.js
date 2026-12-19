@@ -4,12 +4,6 @@
  if(!$('app'))return
  const version='hopwarts-group-2027-v1'
  const finish=$('finish')
- finish.lastChild.textContent='Confirmă și trimite portretul'
- finish.setAttribute('aria-describedby','postInfo')
- const info=document.createElement('p')
- info.id='postInfo'
- info.textContent='Prin confirmare, accepți ca Hops Gallery să păstreze portretul cu numele tău și să îl publice în postarea de grup pe rețelele sociale. Dacă te răzgândești, spune-ne.'
- finish.before(info)
  const area=document.createElement('section')
  area.id='sharing'
  area.innerHTML='<div role="status" id="sharingStatus"></div>'
