@@ -107,7 +107,7 @@ body{padding:38px 6vw}main{grid-template-columns:1fr 1fr;width:100%;gap:14px 10p
 <div id="socialGames" hidden>
 <div class="game">
 <img src="/muzica/gramofon.webp" width="384" height="384" loading="lazy" decoding="async" alt="Gramofon auriu">
-<div><small>♫ ✦ Muzica serii</small><h3>Gramofonul fermecat</h3>
+<div><small>♫ ✦ Muzica serii · fără puncte</small><h3>Gramofonul fermecat</h3>
 <p>Ce piesă te aduce pe ring? Trimite titlul sau un link și votează propunerile prietenilor.</p>
 <a href="/muzica/">Propune o piesă</a></div></div>
 <h2>Jocuri între prieteni</h2>
@@ -167,9 +167,23 @@ function openRules(){
 }
 window.addEventListener('hashchange',openRules)
 window.addEventListener('load',openRules)
+const valid=s=>Array.isArray(s)&&s.length===4&&s.every(Number.isSafeInteger)
+function banners(s,start){
+ return [0,1,2,3].sort((a,b)=>s?s[b]-s[a]:0).map(i=>{
+ const rank=s?1+s.filter(n=>n>s[i]).length:0;
+ return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+(s?s[i]:'–')+'</strong><span>'+(s&&Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
+ }).join('')
+}
+function offline(){
+ if(main.children.length)return
+ let saved=null
+ try{saved=JSON.parse(localStorage.hopCup||'null')}catch{}
+ main.innerHTML=valid(saved)?banners(saved,saved.every(x=>!x)):banners(null,true)
+}
 function draw(data){
  const s=data.scores;
- if(!Array.isArray(s)||s.length!==4||!s.every(Number.isSafeInteger))throw Error();
+ if(!valid(s))throw Error();
+ try{localStorage.hopCup=JSON.stringify(s)}catch{}
  const key=JSON.stringify([s,data.phase,data.current,data.done,data.midnight,data.finalAt])
  document.getElementById("socialGames").hidden=preview||tvMode||data.phase!=="games"
  if(!tvMode)night.update(data,data.now,s)
@@ -184,10 +198,7 @@ function draw(data){
  if(last===key)return;
  last=key;
  const start=s.every(x=>!x);
- main.innerHTML=[0,1,2,3].sort((a,b)=>s[b]-s[a]).map(i=>{
- const rank=1+s.filter(n=>n>s[i]).length;
- return '<article style="--pos:'+i*100/3+'%" data-house="'+i+'" class="'+(!start&&rank===1?'lead':'')+'"><small>'+(start?'✦':(rank===1?'✦ ':'')+'Locul '+rank+(rank===1?' ✦':''))+'</small><h2>'+houses[i]+'</h2><strong>'+s[i]+'</strong><span>'+(Math.abs(s[i])===1?'punct':'puncte')+'</span></article>'
- }).join('')
+ main.innerHTML=banners(s,start)
  if(!previous&&location.hash.startsWith('#proba-'))requestAnimationFrame(openRules)
  if(previous){
   for(const node of main.children){
@@ -202,7 +213,18 @@ function draw(data){
  previous=s
 
 }
-async function refresh(){try{draw(await cupaScores())}catch{note.hidden=false;note.textContent='Conexiune întreruptă · Reîncercăm automat'}finally{setTimeout(refresh,preview?6000:2500)}}
+// Ecranele mari (TV, proiector) cer mereu; telefoanele se opresc când tab-ul e ascuns.
+// După erori, intervalul crește treptat până la 30 s.
+let fails=0,timer,busy=false
+async function refresh(){
+ clearTimeout(timer);timer=null
+ if(busy||document.hidden&&!tvMode&&!preview)return
+ busy=true
+ try{draw(await cupaScores());fails=0}
+ catch{fails++;offline();note.hidden=false;note.textContent='Conexiune întreruptă · Reîncercăm automat'}
+ finally{busy=false;timer=setTimeout(refresh,Math.min(30000,(preview?6000:2500)*2**Math.min(fails,4)))}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!timer)refresh()})
 refresh()
 </script>
 <link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js"></script>
