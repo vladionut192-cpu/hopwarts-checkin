@@ -94,7 +94,7 @@ function director(s){
  const key=JSON.stringify([e,s.codes,hat,hatLocked,quizDone,finalLocked,s.scores,s.eligible,s.safe,s.count])
  if(panelKey===key)return
  panelKey=key
- const draft=['team','delta','searchGuest','directorMsg'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
+ const draft=['team','delta','searchGuest','directorMsg','newGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
  const box=$('#director'),keep=[...box.querySelectorAll('details[open]')].map(n=>n.id)
  const btn=(action,text,cls='',disabled=false)=>'<button data-command="'+action+'"'+(cls?' class="'+cls+'"':'')+(disabled?' disabled':'')+'>'+text+'</button>'
  const toggle=(action,text,on,disabled=false,help='')=>'<button role="switch" aria-checked="'+on+'" data-command="'+action+'" '+(disabled?'disabled':'')+'><span>'+text+(help?'<small>'+help+'</small>':'')+'</span></button>'
@@ -156,6 +156,7 @@ function director(s){
  box.innerHTML='<div class="panel">'+actions+'<p id="dirStatus" role="status"'+(note?'':' hidden')+'>'+esc(note)+'</p></div>'+
  (['games','pause','final'].includes(phase)?'<h3 class="label">Cupa Caselor · în timp real</h3><div class="scores">'+scores+'</div>'+(live&&game===4&&!quizDone?'<p class="hint">Punctele quizului apar după ultima întrebare.</p>':''):'')+
  (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case'+(s.safe.order?.length?' · '+s.safe.order.map(h=>night.houses[h]).join(', '):'')+'</summary><a class="entry" href="/gringotts/?preview">Vezi animația seifului</a><p>O cifră e pe medalion și una în Camera Secretelor de pe hartă. Ascunde celelalte două în bar.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong><p>În decor · '+esc(s.safe.engraving)+' · Hartă · '+esc(s.safe.mapDigit)+'</p><p>De ascuns în bar · '+esc(s.safe.code.replace(s.safe.engraving,'').replace(s.safe.mapDigit,'').split('').sort().join(' · '))+'</p></details>'+night.houses.map((name,i)=>{const k=(s.safe.order||[]).indexOf(i);return '<p>'+name+(s.safe.unlocked[i]?' · ✓ locul '+(k+1)+' · +'+([150,100,75,50][k]??150)+' puncte':' · Seif închis')+'</p>'}).join('')+'</details>':'')+
+ (!final?'<details id="addGuest"><summary>Adaugă un invitat neanunțat</summary><p class="hint">Apare imediat în lista de pe telefoane și în lista Pălăriei. Casa se alege automat, ca să rămână echilibrate.</p><input id="newGuest" maxlength="40" autocomplete="off" aria-label="Numele invitatului" placeholder="Numele complet">'+btn('guestAdd','Adaugă invitatul')+'</details>':'')+
  (past?'<details id="announced"><summary>Repartizați · '+hat.seen.length+'</summary>'+past+'</details>':'')+
  (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful, vrăjile, duelurile și bila aurie se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
  '<details id="extras"><summary>Mai multe opțiuni</summary><details id="history"><summary>Ultimele scoruri</summary>'+(ledger||'<p>Încă nimic.</p>')+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
@@ -203,6 +204,11 @@ function director(s){
   const fields={action,rev:e.rev}
   let prompt=target.textContent+'?'
   if(action==='undo')fields.at=s.undo.at
+  if(action==='guestAdd'){
+   fields.name=$('#newGuest').value.trim()
+   if(fields.name.length<2)return setNote('Scrie numele invitatului.')
+   prompt='Adaugi „'+fields.name+'” în lista invitaților?'
+  }
   if(['rain','eclipse','message','frost','stop'].includes(action)){
    fields.action='surprise';fields.kind=action
    if(action==='message'){
@@ -229,10 +235,11 @@ function director(s){
   box.querySelectorAll('[data-command]').forEach(b=>b.disabled=true)
   setNote('Se salvează…',true)
   try{
-   await api(action==='demoReset'?action:'control',fields)
+   await api(['demoReset','guestAdd'].includes(action)?action:'control',fields)
    if(action==='message'&&$('#directorMsg'))$('#directorMsg').value=''
    if(action==='demoReset')return location.reload()
-   setNote('Salvat ✓')
+   if(action==='guestAdd'){$('#newGuest').value='';setNote(fields.name+' a fost adăugat. Își poate alege numele pe telefon.')}
+   else setNote('Salvat ✓')
   }catch(err){setNote(err.message)}
   finally{busy=false;panelKey='';await refresh()}
  }
