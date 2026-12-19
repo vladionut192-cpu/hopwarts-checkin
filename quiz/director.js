@@ -1,3 +1,4 @@
+const hatLines=[4,5,6,7,9,10,11,13,14,8]
 let panelKey='',noticeKey='',voiceContext,recordings,waitingForRev=-1,until=0,note='',noteTimer
 const serverNow=()=>Date.now()+offset
 const secondsTo=t=>Math.max(0,Math.ceil((t-serverNow())/1000))
@@ -26,8 +27,8 @@ async function readyVoice(){
  voiceContext??=new AudioContext()
  await voiceContext.resume()
  if(!recordings){
-  recordings=Promise.all(Array.from({length:12},async(_,i)=>{
-   const r=await fetch('/palaria/audio/'+i+'.mp3')
+  recordings=Promise.all(Array.from({length:15},async(_,i)=>{
+   const r=await fetch('/palaria/audio/'+i+'.mp3?v=2')
    if(!r.ok)throw Error('Voce indisponibilă')
    return voiceContext.decodeAudioData(await r.arrayBuffer())
   })).catch(e=>{recordings=null;throw e})
@@ -57,7 +58,7 @@ async function announceOne(k,hat,name){
   if(v.speaker==='local'){
    const clips=await voice
    if(!clips){setNote('Repartizarea a fost salvată, dar vocea nu a pornit. Poți repeta anunțul din lista celor repartizați.');return}
-   const delay=(v.at-Date.now()-offset)/1000,i=4+(v.n-1)%8
+   const delay=(v.at-Date.now()-offset)/1000,i=hatLines[(v.n-1)%hatLines.length]
    if(delay+4.8>clips[i].duration)say(clips,i,delay)
    else if(delay+4.8>clips[8].duration)say(clips,8,delay)
    say(clips,v.h,delay+4.9)

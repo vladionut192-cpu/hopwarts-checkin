@@ -65,7 +65,7 @@ $('sound').onclick=async()=>{
   await ctx.resume()
   $('sound').disabled=true
   $('sound').textContent='Se pregătește vocea…'
-  clips??=await Promise.all(Array.from({length:13},async(_,i)=>ctx.decodeAudioData(await (await fetch('/palaria/audio/'+i+'.mp3')).arrayBuffer())))
+  clips??=await Promise.all(Array.from({length:15},async(_,i)=>ctx.decodeAudioData(await (await fetch('/palaria/audio/'+i+'.mp3?v=2')).arrayBuffer())))
   await registerVoice(!enabled)
   enabled=!enabled
   stop()
@@ -145,7 +145,7 @@ function tick(){
  }
  if(audible&&thinking&&elapsed>=0&&lastLine!==at){
   lastLine=at
-  const i=4+(n-1)%8
+  const lines=[4,5,6,7,9,10,11,13,14,8],i=lines[(n-1)%lines.length]
   if(enabled&&elapsed+clips[i].duration*1000<4850)play(i)
   else if(enabled&&elapsed+clips[8].duration*1000<4850)play(8)
  }
