@@ -58,7 +58,7 @@ async function selectProfile(){
  const names=j.profiles.sort((a,b)=>a[1].localeCompare(b[1],'ro'));
  const render=()=>{
   const query=fold($('#filter').value)
-  const found=names.filter(v=>query.split(/\s+/).every(word=>fold(v[1]).includes(word)))
+  const found=names.filter(v=>query.split(/\s+/).every(word=>fold(v[1]+' '+(v[3]||'')).includes(word)))
   $('#matches').textContent=found.length?(query?(found.length===1?'Un rezultat':found.length+' rezultate'):'Apasă pe numele tău pentru a intra.'):'Nu te găsești? Încearcă alt nume sau întreabă gazda.'
   $('#names').innerHTML=found.map(v=>'<button data-id="'+v[0]+'" '+(v[2]?'disabled':'')+'>'+esc(v[1])+(v[2]?'<span>Ocupat · cere ajutorul gazdei</span>':'')+'</button>').join('')
  }
