@@ -86,3 +86,4 @@ main>header button{background:#121d31;color:#f6da9e;border-color:var(--line);mar
 #app .eventLogo{width:min(64vw,36vh,320px);margin:0 auto 18px}
 #app .eventLogo img{display:block;width:100%;height:auto;margin:auto;border-radius:0}
 main>header:empty{display:none}
+#waiting #notMe{width:100%;min-height:40px;margin:0;padding:8px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#182639;color:#ffdc94;font:500 14px system-ui;text-decoration:underline;text-underline-offset:3px}

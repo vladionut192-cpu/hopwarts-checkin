@@ -258,6 +258,21 @@ function nightView(s){
   if(!$('#waiting iframe'))$('#waiting').innerHTML='<p role="status"></p><iframe title="Cupa și probele" src="/clasament/?asteptare"></iframe>'
   const note='Bun venit, '+s.label+'! '+(e.phase==='hat'?'Privește Pălăria pe televizor. Casa ta va apărea aici.':e.phase==='arrival'?'După ceremonie, casa ta va apărea aici.':'Cere gazdei să te repartizeze.')
   if($('#waiting p').textContent!==note)$('#waiting p').textContent=note
+  if(!$('#notMe')){
+   const b=document.createElement('button');b.id='notMe';b.className='quiet'
+   $('#waiting p').after(b)
+   b.onclick=async()=>{
+    if(!confirm('Nu ești '+state.label+'? Eliberezi acest nume și îl alegi pe al tău.'))return
+    b.disabled=true
+    try{
+     await api('leave')
+     storePlayer.removeItem(playerField);token='';listing=false;last=''
+     $('#waiting').replaceChildren()
+    }catch(err){b.disabled=false;alert(err.message)}
+   }
+  }
+  const other='Nu ești '+s.label+'? Schimbă numele'
+  if($('#notMe').textContent!==other)$('#notMe').textContent=other
  }else if($('#waiting iframe'))$('#waiting').replaceChildren()
  if(blocked){
   window.eveningHide();window.portraitEditor?.hide()
