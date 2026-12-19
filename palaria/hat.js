@@ -23,11 +23,41 @@ function stop(){
  for(const s of sources)s.stop()
  sources=[]
 }
+// Muzica de fundal a ceremoniei: încet, în buclă, și mai încet cât vorbește Pălăria.
+const MUSIC=0.14
+let musicBuffer,musicGain,musicSource,musicTried=false
+async function loadMusic(){
+ if(musicTried)return
+ musicTried=true
+ try{
+  const r=await fetch('/palaria/audio/fundal.mp3')
+  if(r.ok)musicBuffer=await ctx.decodeAudioData(await r.arrayBuffer())
+ }catch{}
+}
+function music(on){
+ if(!ctx||!musicBuffer)return
+ if(on&&!musicSource){
+  musicGain=ctx.createGain();musicGain.gain.value=0
+  musicGain.gain.setTargetAtTime(MUSIC,ctx.currentTime,1.2)
+  musicSource=ctx.createBufferSource();musicSource.buffer=musicBuffer;musicSource.loop=true
+  musicSource.connect(musicGain).connect(ctx.destination);musicSource.start()
+ }else if(!on&&musicSource){
+  const src=musicSource,g=musicGain
+  musicSource=null
+  g.gain.setTargetAtTime(0,ctx.currentTime,.6)
+  setTimeout(()=>{try{src.stop()}catch{}},3000)
+ }
+}
 function play(i,delay=0){
  if(!enabled)return
  const s=ctx.createBufferSource()
  s.buffer=clips[i];s.connect(ctx.destination);s.start(ctx.currentTime+delay)
  sources.push(s)
+ if(musicSource){
+  const t=ctx.currentTime+delay
+  musicGain.gain.setTargetAtTime(MUSIC*.3,t,.12)
+  musicGain.gain.setTargetAtTime(MUSIC,t+clips[i].duration+.3,.5)
+ }
 }
 $('sound').onclick=async()=>{
  try{
@@ -39,6 +69,7 @@ $('sound').onclick=async()=>{
   await registerVoice(!enabled)
   enabled=!enabled
   stop()
+  if(enabled)loadMusic();else music(false)
 
   $('intro').hidden=!enabled
  }catch{$('sound').textContent='Reîncearcă activarea vocii'}
@@ -86,6 +117,7 @@ function draw(v){
  }
  $('totals').innerHTML=H.map((h,i)=>'<div style="--tone:'+tones[i]+'">'+h+'<b>'+v.counts[i]+'</b></div>').join('')
  $('count').textContent=v.total?v.counts.reduce((a,b)=>a+b,0)+' din '+v.total+' repartizați':'Ceremonia începe în curând'
+ music(enabled&&v.event.phase==='hat')
  tick()
 }
 function tick(){
