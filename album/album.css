@@ -17,15 +17,19 @@ main p,#photoLine,main label,#notice{font:16px/1.45 Georgia,serif;text-wrap:pret
 .filter button[aria-pressed=true]{color:#ffda88;border-color:#efbb67}
 #collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2.4vw,16px)}
 @media(max-width:480px){#collection{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#collection .slot{width:100%;max-width:none;min-width:0;margin:0;padding:0;aspect-ratio:2/3;border:none;border-radius:5%;position:relative;background:#0d192a url(mister.webp) center/cover;box-shadow:0 6px 12px #0006;overflow:hidden;container-type:inline-size}
-.slot span{position:absolute;inset:auto 6% 9%;color:#ffe0a2;font:17px Georgia;font-size:13cqw;letter-spacing:.06em;text-shadow:0 2px 3px #000}
-#collection button.slot{background:radial-gradient(ellipse at 50% 25%,var(--house),#100f19);outline:3px double #e7bb78;outline-offset:-4px}
-#collection button.slot:focus-visible{outline:3px solid white;outline-offset:1px}
-.slot:before,#emblem{border-radius:50%;background:var(--crest) 0% center/300% auto no-repeat;box-shadow:0 0 0 2px #dca855,0 0 0 5px #342514,0 0 0 6px #b0844d,0 6px 15px #0009}
-button.slot:before{content:'';position:absolute;inset:18% 16% auto;aspect-ratio:1}
-button.slot span{font:16cqw/1.1 Caslon,Georgia;letter-spacing:0;bottom:7%;height:25%;display:grid;align-content:center;overflow-wrap:anywhere;overflow:hidden}
-#emblem{width:142px;aspect-ratio:1;margin:24px auto}
-#camera,#qr svg,#portrait{display:block;width:min(100%,310px);height:auto;margin:auto}
+#collection .slot{width:100%;max-width:none;min-width:0;margin:0;padding:0;aspect-ratio:1;border:0;border-radius:0;position:relative;background:none;box-shadow:none;outline:none;overflow:visible;container-type:inline-size;filter:drop-shadow(0 5px 7px #000a)}
+#collection .slot.mystery:before{content:'';position:absolute;inset:0;clip-path:polygon(50% 1%,98.3% 40%,83% 98.5%,17% 98.5%,1.7% 40%);background:#0d192a url(mister.webp) center 28%/cover}
+.slot.mystery span{position:absolute;inset:auto 0 9%;color:#ffe0a2;font:15cqw Georgia;letter-spacing:.06em;text-shadow:0 2px 3px #000}
+#collection button.slot:enabled:is(:hover,:focus-visible){transform:translateY(-3px);filter:drop-shadow(0 8px 10px #000c) brightness(1.08)}
+#collection button.slot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.slot .me{position:absolute;top:-4%;right:-2%;padding:2px 7px;border-radius:9px;background:#f1c47b;color:#2d1a09;font:700 11px system-ui;z-index:2}
+.face{position:absolute;inset:0;container-type:inline-size}
+.face>img{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0;border-radius:0}
+.face .win{position:absolute;inset:0;clip-path:polygon(20.4% 31.9%,49.9% 16.7%,79.4% 31.9%,79.4% 82.7%,20.4% 82.7%);background:radial-gradient(circle at 50% 50%,#3a2a1c,#120c08 70%)}
+.face .crest{position:absolute;left:31%;top:36%;width:38%;aspect-ratio:1;border-radius:50%;background:var(--crest) 0% center/300% auto no-repeat;box-shadow:0 0 0 1.5cqw #dca855,0 0 0 3cqw #342514}
+.face b{position:absolute;left:28%;right:28%;top:84.3%;height:6.8cqw;display:block;text-align:center;font:700 5.6cqw/6.8cqw Georgia,serif;color:#2e190e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bigCard{position:relative;width:min(78vw,330px);aspect-ratio:1;margin:8px auto 0}
+#camera,#qr svg{display:block;width:min(100%,310px);height:auto;margin:auto}
 #camera{max-height:28svh}#qr svg{background:white;width:min(62vw,235px);border-radius:6px}
 #digits{display:block;letter-spacing:.16em;font:26px Georgia;margin-top:8px}
 #manual{display:grid;justify-items:center}
@@ -35,3 +39,23 @@ button.slot span{font:16cqw/1.1 Caslon,Georgia;letter-spacing:0;bottom:7%;height
 #cardView::backdrop{background:#010716de}
 #guest{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){#cardView[open]{animation:reveal .42s ease-out}@keyframes reveal{from{transform:perspective(650px) rotateY(75deg) scale(.8);opacity:0}}}
+/* Pagina de album din pergament */
+#collection{position:relative;padding:clamp(16px,4vw,28px) clamp(12px,3.5vw,26px) clamp(22px,5vw,34px);border-radius:3px 6px 6px 3px;
+ background:
+  linear-gradient(90deg,#5a3a1a55,#5a3a1a00 5%,#5a3a1a00 95%,#5a3a1a33),
+  radial-gradient(ellipse at 18% 12%,#fff6dc99,transparent 45%),
+  radial-gradient(ellipse at 85% 90%,#b9874a55,transparent 50%),
+  radial-gradient(ellipse at 70% 30%,#c99a5833,transparent 40%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  #e8d3a4;
+ box-shadow:inset 0 0 0 1px #fff3d455,inset 0 0 38px #7a4d1f99,inset 0 0 90px #a06a3333,0 14px 32px #000a,0 2px 0 #c9a46a,0 5px 0 #8f6b3d,0 7px 0 #e2c894,0 10px 0 #7d5a30}
+@media(min-width:481px){#collection{background-image:
+  linear-gradient(90deg,#5a3a1a00 48.6%,#5a3a1a40 49.6%,#3b250f66 50%,#5a3a1a40 50.4%,#5a3a1a00 51.4%),
+  linear-gradient(90deg,#5a3a1a55,#5a3a1a00 5%,#5a3a1a00 95%,#5a3a1a33),
+  radial-gradient(ellipse at 18% 12%,#fff6dc99,transparent 45%),
+  radial-gradient(ellipse at 85% 90%,#b9874a55,transparent 50%),
+  radial-gradient(ellipse at 70% 30%,#c99a5833,transparent 40%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}}
+#collection .slot{filter:drop-shadow(0 4px 5px #3b220c88)}
+#collection .slot.mystery{opacity:.92}
+#collection:empty:after{content:'Încă nicio carte. Scanează codul unui prieten!';grid-column:1/-1;text-align:center;font:italic 18px Georgia;color:#5a3a1a;padding:30px 0}

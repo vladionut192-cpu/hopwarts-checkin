@@ -1,32 +1,71 @@
 ;(()=>{
 const $=id=>document.getElementById(id)
 const token=night.player(),api=(op,fields)=>night.ask('album'+op,{token,...fields})
-let stream,scanTimer,ticket,photoUrl,mode='',busy=false,request=0,until=0
+let stream,scanTimer,ticket,mode='',busy=false,request=0,until=0
 let latest,onlyKnown=false,opened
 const share=()=>!night.demo&&$('photo').checked
 const say=t=>$('notice').textContent=t
 $('photoLine').hidden=!!night.demo
+const blobs=new Map(),thumbs=new Map(),pending=new Set()
+let chain=Promise.resolve()
+async function cardPhoto(k){
+ if(blobs.has(k))return blobs.get(k)
+ const data=new FormData()
+ for(const [key,val] of Object.entries({op:'albumPhoto',k,token}))data.set(key,val)
+ const res=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:data})
+ if(!res.ok)return null
+ const url=URL.createObjectURL(await res.blob())
+ blobs.set(k,url)
+ return url
+}
+function ownMini(c){
+ try{
+  const v=JSON.parse((night.demo?sessionStorage:localStorage).hopCardMini||'null')
+  return v&&v.label===c.name?v.src:null
+ }catch{return null}
+}
+// Cardul exact cum l-a făcut invitatul; fără portret, rama casei cu numele.
+function face(c,big=false){
+ const f=document.createElement('div'),house=night.houses[c.house]
+ f.className='face'
+ const ready=(c.k===latest?.me&&ownMini(c))||(big?blobs.get(c.k):thumbs.get(c.k))
+ if(ready){const img=new Image();img.src=ready;img.alt='Cardul lui '+c.name;f.append(img);return f}
+ f.style.setProperty('--crest','url("/quiz/banners/'+house+'.webp")')
+ f.innerHTML='<i class="win"></i><i class="crest"></i><img alt="" src="/card/mini/'+house+'.webp"><b></b>'
+ const label=f.querySelector('b');label.textContent=c.name.toLocaleUpperCase('ro')
+ label.style.fontSize=Math.min(5.6,40/(c.name.length*.7))+'cqw'
+ if(c.photo&&!big)queueThumb(c)
+ return f
+}
+function queueThumb(c){
+ if(thumbs.has(c.k)||pending.has(c.k))return
+ pending.add(c.k)
+ chain=chain.then(async()=>{
+  try{
+   const url=await cardPhoto(c.k)
+   if(!url)return
+   const img=new Image();img.src=url;await img.decode()
+   const cv=document.createElement('canvas');cv.width=cv.height=360
+   cv.getContext('2d').drawImage(img,0,0,360,360)
+   thumbs.set(c.k,cv.toDataURL('image/webp',.85))
+   document.querySelector('[data-k="'+c.k+'"] .face')?.replaceWith(face(c))
+  }catch{}finally{pending.delete(c.k)}
+ })
+}
 async function openCard(card){
  opened=card
- $('emblem').style.backgroundImage='url("/quiz/banners/'+night.houses[card.house]+'.webp")'
- $('emblem').hidden=false
- $('portrait').hidden=true
+ $('bigCard').replaceChildren(face(card,true))
  $('guest').textContent=card.name
  $('house').textContent=night.houses[card.house]||''
  $('cardView').showModal()
- if(!card.photo)return
- const data=new FormData()
- for(const [key,val] of Object.entries({op:'albumPhoto',k:card.k,token}))data.set(key,val)
+ if(!card.photo||(card.k===latest?.me&&ownMini(card)))return
  try{
-  const res=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:data})
-  if(!res.ok)return
-  const blob=await res.blob()
-  if(!$('cardView').open||opened!==card)return
-  $('emblem').hidden=true
-  photoUrl=URL.createObjectURL(blob);$('portrait').src=photoUrl;$('portrait').hidden=false
+  const url=await cardPhoto(card.k)
+  if(!url||!$('cardView').open||opened!==card)return
+  $('bigCard').replaceChildren(face(card,true))
  }catch{}
 }
-$('cardView').onclose=()=>{opened=null;if(photoUrl)URL.revokeObjectURL(photoUrl)}
+$('cardView').onclose=()=>{opened=null}
 function render(v){
  latest=v
  $('count').textContent=v.cards.length+' / '+v.total+' cărți'
@@ -34,16 +73,21 @@ function render(v){
  const list=$('collection')
  list.replaceChildren()
  for(let k=0;k<v.total;k++){
-  const c=v.cards.find(a=>a.k===k),slot=document.createElement(c?'button':'div'),label=document.createElement('span')
+  const c=v.cards.find(a=>a.k===k)
   if(!c&&onlyKnown)continue
-  slot.className='slot'
-  if(c)slot.dataset.house=c.house
-  label.textContent=c?(k===v.me?'Tu':c.name):String(k+1).padStart(2,'0')
-  slot.append(label)
+  const slot=document.createElement(c?'button':'div')
+  slot.className='slot'+(c?'':' mystery')
   if(c){
-   slot.style.setProperty('--crest','url("/quiz/banners/'+night.houses[c.house]+'.webp")')
+   slot.dataset.k=k
+   slot.append(face(c))
+   if(k===v.me){const me=document.createElement('em');me.className='me';me.textContent='Tu';slot.append(me)}
    slot.title=c.name+' · '+night.houses[c.house]
+   slot.setAttribute('aria-label',(k===v.me?'Cardul tău · ':'')+slot.title)
    slot.onclick=()=>openCard(c)
+  }else{
+   const label=document.createElement('span')
+   label.textContent=String(k+1).padStart(2,'0')
+   slot.append(label)
   }
   list.append(slot)
  }

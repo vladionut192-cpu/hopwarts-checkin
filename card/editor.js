@@ -152,12 +152,19 @@ window.portraitEditor=(()=>{
  el('#erase').onclick=()=>{
   if(!confirm('Ștergi poza de pe acest dispozitiv?'))return
   if(!demo)sessionStorage.removeItem('hopSelfie')
+  localStorage.removeItem('hopCardMini');sessionStorage.removeItem('hopCardMini')
   status.textContent=''
   clear()
  }
  el('#finish').onclick=()=>{
   if(!editing||!photo||!frame||replacing||root.hidden)return
   editing=false;paint();remember()
+  // O copie mică a cardului, ca albumul să îl arate exact cum l-ai făcut.
+  try{
+   const m=document.createElement('canvas');m.width=m.height=560
+   m.getContext('2d').drawImage(c,0,0,560,560)
+   ;(demo||window.night?.demo?sessionStorage:localStorage).hopCardMini=JSON.stringify({label,src:m.toDataURL('image/webp',.85)})
+  }catch{}
   window.sendConfirmedPortrait?.()
   el('#download').focus({preventScroll:true})
  }
