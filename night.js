@@ -20,7 +20,8 @@ window.night=(()=>{
   if(v.error)throw Error(v.error)
   return v
  }
- if(demo)document.documentElement.classList.add('rehearsal')
+ // Banda de repetiție apare o singură dată, nu și în ferestrele încorporate.
+ if(demo&&window.top===window.self)document.documentElement.classList.add('rehearsal')
  const available=(e,i)=>e.phase==='games'&&games.includes(i)&&!e.done.includes(i)&&(i!==4||e.current===4)
  function status(e,i){return e.done.includes(i)?'Finalizată':e.current===i?'În desfășurare':available(e,i)?'Joacă liber':e.phase==='final'?'Închisă':e.phase==='pause'?'Pauză':'Urmează'}
  const label=e=>games.includes(e.current)?names[e.current]:phases[e.phase]

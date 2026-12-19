@@ -1,5 +1,6 @@
 [hidden]{display:none!important}
 .rehearsal body{padding-top:40px}
+.rehearsal body:has(#waiting:not([hidden])){padding-top:26px}
 .rehearsal body:after{content:"REPETIȚIE · DATE FICTIVE";position:fixed;inset:0 0 auto;z-index:5000;background:#683359;color:white;font:700 12px system-ui;letter-spacing:2px;text-align:center;padding:6px;pointer-events:none}
 #celebrate{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#ffedc8;background:radial-gradient(ellipse,#462613,#100c0b 75%);z-index:1000;overflow:hidden;padding:15px;pointer-events:none}
 #celebrate h1{font:clamp(34px,7vw,100px)/1.1 Caslon,Georgia;margin:14px auto;animation:openNight .42s both}

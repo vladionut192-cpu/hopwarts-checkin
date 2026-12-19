@@ -83,3 +83,6 @@ main>header button{background:#121d31;color:#f6da9e;border-color:var(--line);mar
 #passport #tools,#passport #result{max-width:440px;margin-inline:auto}
 #app #names button:disabled{opacity:.78}
 @media(max-width:350px){#names{grid-template-columns:1fr}}
+#app .eventLogo{width:min(64vw,36vh,320px);margin:0 auto 18px}
+#app .eventLogo img{display:block;width:100%;height:auto;margin:auto;border-radius:0}
+main>header:empty{display:none}
