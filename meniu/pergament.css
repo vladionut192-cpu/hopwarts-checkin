@@ -57,7 +57,7 @@ li strong{display:block;font:400 25px/1.05 Caslon,Georgia,serif;color:var(--red)
  figure{animation:ink .48s ease-out}
  @keyframes ink{from{opacity:.3}}
 }
-main a.lab{display:inline-block;margin:0 auto 16px;padding:11px 22px;background:#752618;color:#fff4d2;border:3px double #dbb26c;border-radius:8px;font:22px Caslon,Georgia}
+main a.lab{display:block;margin:0 auto 16px}
 .recipe{margin:22px auto 0;padding-top:12px;border-top:3px double var(--rule);text-align:left}
 .recipe h2{text-align:center;margin-bottom:8px}
 .recipe ol{list-style:none;counter-reset:pas;padding:0}
