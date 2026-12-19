@@ -6,6 +6,12 @@ main{width:min(96%,1050px)}
 #figure{position:relative;margin:1vh auto;width:min(34vh,64vw);aspect-ratio:1}
 #figure:before,#figure:after{content:'';position:absolute;inset:5%;border-radius:50%;border:1px solid #e6ac5266;transform:rotate(20deg);box-shadow:0 0 46px #ffae3414,inset 0 0 44px #ffae341a}
 #figure:after{inset:2%;border:2px dotted #e6ac5255}
+#hatLive{position:absolute;left:50%;top:50%;height:150%;aspect-ratio:16/9;transform:translate(-50%,-50%);z-index:1;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 66%,transparent 99%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 66%,transparent 99%);mix-blend-mode:lighten}
+#hatLive video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+#hatTalk{opacity:0}
+#figure.talking #hatTalk{opacity:1}
+#figure:has(#hatLive:not([hidden])):before,#figure:has(#hatLive:not([hidden])):after{display:none}
+#figure{margin:5vh auto 6vh}
 #figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #08050199);z-index:1}
 #crest{border-radius:50%;mix-blend-mode:normal;box-shadow:0 0 0 .5vh #f3d48a,0 0 0 1.1vh #3a2710,0 0 9vh 1vh color-mix(in srgb,var(--tone,#e6ac52) 80%,#fff)}
 #aura{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;overflow:hidden;
@@ -65,7 +71,7 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 <p id="access" role="status">Verificăm accesul…</p>
 <aside id="songTV" hidden><img src="/muzica/gramofon.webp" alt=""><div><small>♫ Se aude acum</small><b></b><span></span></div></aside>
 <main hidden>
-<section hidden id="quizTV"></section><iframe id="cupTV" hidden src="about:blank" title="Cupa Caselor"></iframe><div id="figure"><img src="/palaria/hat.png" alt="Pălăria magică cu hamei"><img id="crest" hidden alt=""></div>
+<section hidden id="quizTV"></section><iframe id="cupTV" hidden src="about:blank" title="Cupa Caselor"></iframe><div id="figure"><div id="hatLive" role="img" aria-label="Pălăria magică"><video id="hatIdle" src="/palaria/video/asteapta.mp4" poster="/palaria/video/poster.jpg" muted loop autoplay playsinline preload="auto"></video><video id="hatTalk" src="/palaria/video/vorbeste.mp4" muted loop playsinline preload="auto"></video></div><img id="crest" hidden alt=""></div>
 <h1 id="name">Pălăria magică</h1>
 <h2 id="verdict" aria-live="polite"></h2>
 <p id="msg" role="status"></p>
@@ -76,4 +82,4 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 <button id="sound">Activează vocea pe TV</button><button id="intro" hidden>Introducere</button><button id="replay" hidden>Repetă anunțul</button><button id="full">Ecran complet</button>
 </div></section>
 <nav><a href="/clasament/">Cupa Caselor</a> · <a href="/seara/">Panoul gazdei</a></nav></main>
-<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=16"></script></html>
+<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=17"></script></html>

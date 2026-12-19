@@ -75,7 +75,8 @@ $('sound').onclick=async()=>{
  }catch{$('sound').textContent='Reîncearcă activarea vocii'}
  finally{$('sound').disabled=false}
 }
-$('intro').onclick=()=>{stop();play(12)}
+let introUntil=0
+$('intro').onclick=()=>{stop();play(12);introUntil=Date.now()+clips[12].duration*1000}
 $('replay').onclick=()=>{stop();play(state.h)}
 $('full').onclick=()=>document.documentElement.requestFullscreen()
 let songTimer
@@ -129,6 +130,12 @@ function tick(){
  $('replay').hidden=!enabled||!reveal
  $('name').textContent=n?label:'Pălăria magică'
  $('figure').classList.toggle('thinking',thinking)
+ const talking=thinking||Date.now()<introUntil
+ if($('figure').classList.contains('talking')!==talking){
+  $('figure').classList.toggle('talking',talking)
+  if(talking){$('hatTalk').currentTime=0;$('hatTalk').play().catch(()=>{})}else setTimeout(()=>$('hatTalk').pause(),400)
+ }
+ if(!reveal&&$('hatIdle').paused)$('hatIdle').play().catch(()=>{})
  $('verdict').textContent=reveal?H[h]:thinking?'Să vedem…':''
  $('crest').hidden=reveal===false
  $('figure').firstElementChild.hidden=reveal
