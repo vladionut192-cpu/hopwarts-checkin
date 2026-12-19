@@ -45,7 +45,7 @@ if(admin){
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 }
 async function api(op,data={}){
- const r=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,demo:night.demo,...data}),signal:AbortSignal.timeout(15000)});let j=await r.json();if(j.error)throw Error(j.error);return j
+ const r=await fetch('https://hopwarts-api.vladionut192.workers.dev/play',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,admin,token,demo:night.demo,...data}),signal:AbortSignal.timeout(15000)});let j=await r.json();if(j.error)throw Error(j.error);return j
 }
 function warn(e){msg.textContent=e.message||'Verifică rețeaua.'}
 async function selectProfile(){

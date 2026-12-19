@@ -20,7 +20,7 @@
   const form=new FormData()
   form.set('op',op)
   for(const [key,value] of Object.entries(fields))form.set(key,value)
-  const response=await fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/cards',{method:'POST',body:form,signal:AbortSignal.timeout(45000)})
+  const response=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:form,signal:AbortSignal.timeout(45000)})
   if(!response.ok)throw Error('Eroare de trimitere')
   return response.json()
  }

@@ -14,7 +14,7 @@ function opreste(name){
 }
 function cere(op,job){
   const payload=JSON.stringify({op:op,key:PropertiesService.getScriptProperties().getProperty('key'),job:job});
-  const response=UrlFetchApp.fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'post',contentType:'text/plain',payload:payload,muteHttpExceptions:true});
+  const response=UrlFetchApp.fetch('https://hopwarts-api.vladionut192.workers.dev/play',{method:'post',contentType:'text/plain',payload:payload,muteHttpExceptions:true});
   if(response.getResponseCode()!==200)throw Error('Conectează curierul în panoul Hopwarts.');
   return JSON.parse(response.getContentText());
 }

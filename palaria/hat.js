@@ -123,6 +123,6 @@ else {
  setInterval(tick,100)
  setInterval(()=>{if(enabled)registerVoice(true).catch(()=>{$('sound').textContent='Reconectare voce…'})},6000)
  window.addEventListener('pagehide',()=>{
-  if(enabled)fetch('https://hopwarts-quiz-2027.vladionutz.chatgpt.site/play',{method:'POST',keepalive:true,body:JSON.stringify({admin,demo:night.demo,op:'hatSpeaker',device,enabled:false})}).catch(()=>{})
+  if(enabled)fetch('https://hopwarts-api.vladionut192.workers.dev/play',{method:'POST',keepalive:true,body:JSON.stringify({admin,demo:night.demo,op:'hatSpeaker',device,enabled:false})}).catch(()=>{})
  })
 }
