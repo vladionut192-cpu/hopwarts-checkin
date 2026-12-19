@@ -1,0 +1,14 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Card de colecție • Hopwarts</title>
+<link rel="stylesheet" href="/event.css?v=2">
+<main><header>Hopwarts ✦ Class of 2027</header><h1>Portretul tău</h1>
+<input id="nickname" aria-label="Nume pe card" maxlength="48" placeholder="Numele tău">
+<select id="team" aria-label="Casa"><option>Gryffindraft</option><option>SlytherIPA</option><option>Ravenclager</option><option>Hufflepint</option></select>
+<section id="portrait"></section>
+<p>Pentru postarea de grup, creează cardul după ce îți alegi profilul în quiz.</p></main>
+<link rel="stylesheet" href="/card/portrait.css?v=16"><script src="/card/editor.js?v=18"></script><script src="/card/consent.js?v=17"></script><script>
+const updateCard=()=>portraitEditor.show(document.querySelector('#nickname').value.trim()||'Hopwarts',document.querySelector('#team').value)
+document.querySelector('#nickname').oninput=updateCard
+document.querySelector('#team').onchange=updateCard
+updateCard()
+</script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=3"></script>
+</html>

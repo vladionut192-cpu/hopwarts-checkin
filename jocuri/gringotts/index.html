@@ -1,0 +1,83 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Gringotts · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=14"></script>
+<link rel="stylesheet" href="/event.css?v=2">
+<link rel="stylesheet" href="/gringotts/vault.css?v=4">
+<script src="/guard.js?v=12"></script><main aria-label="Gringotts">
+<div class="crypt">
+<svg viewBox="0 0 911 1726" class="inscription" role="img" aria-label="Sala tezaurului">
+<text id="engraving" x="855" y="936" text-anchor="middle"></text></svg>
+<canvas class="torch left" width="180" height="260" aria-hidden="true"></canvas>
+<canvas class="torch right" width="180" height="260" aria-hidden="true"></canvas>
+<div id="vault" aria-hidden="true">
+ <canvas id="chamber"></canvas><canvas id="goldRain"></canvas>
+ <div class="hinge"></div>
+ <div id="door"><canvas id="doorFace"></canvas><canvas id="wheel"></canvas></div>
+</div>
+</div>
+<script src="/gringotts/vault.js?v=4"></script>
+<div class="controls">
+<div hidden id="preview"><p>Previzualizare · Scorurile rămân neschimbate</p>
+<button type="button" class="primary" id="demoVault">Deschide seiful</button></div>
+<p role="status" id="msg"></p>
+<section id="live" hidden>
+<div id="result" role="status"></div>
+<form id="guess" hidden>
+<input id="code" aria-label="Codul seifului" placeholder="••••" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
+<button id="submit" aria-label="Descuie seiful">→</button>
+<div id="feedback" role="status"></div>
+</form>
+</section></div></main>
+<script src="/event.js?v=6"></script><script>
+function engrave(d){
+ if(!/^[0-9]$/.test(d))return
+ $('engraving').textContent=d
+ document.querySelector('.inscription').setAttribute('aria-label','Sala tezaurului. Pe coloana din dreapta, sub felinar, un medalion de alamă gravat cu '+d+'.')
+}
+function tick(){
+ if(!state||$('guess').hidden)return
+ const seconds=Math.max(0,Math.ceil((state.wait-Date.now()-offset)/1000))
+ $('submit').disabled=seconds>0
+ $('submit').textContent=seconds?seconds+'s':'→'
+}
+if(admin&&new URLSearchParams(location.search).has('preview')){
+ $('preview').hidden=false
+ api('state').then(s=>engrave(s.safe?.engraving)).catch(e=>$('msg').textContent=e.message)
+ $('demoVault').onclick=()=>{
+  if($('vault').classList.contains('open')){location.reload();return}
+  window.revealVault(true)
+  $('demoVault').textContent='Închide seiful'
+ }
+}else{
+let seenClosed=false
+const act=connect('vault',(v,r)=>{
+ engrave(v.engraving)
+
+ $('guess').hidden=!!admin||v.h==null||v.unlocked
+ $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei '+H[v.h]+' este deschis! +'+(v.points??150)+' de puncte.':''
+ if(v.unlocked)window.revealVault?.(seenClosed)
+ else seenClosed=true
+ if(r&&!r.correct){
+  const scene=$('vault')
+  scene.classList.remove('shake')
+  void scene.offsetWidth
+  scene.classList.add('shake')
+ }
+ if(v.unlocked||r)$('code').value=''
+ if(r)$('feedback').textContent=r.correct?'':'Încearcă o altă ordine.'
+ tick()
+})
+$('code').oninput=e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'');$('feedback').textContent=''}
+$('guess').onsubmit=e=>{
+ e.preventDefault()
+ if($('submit').disabled)return
+ if(new Set($('code').value).size!==4){$('feedback').textContent='Folosește patru cifre diferite.';return}
+ $('code').blur()
+ $('submit').disabled=true
+ act('vaultTry',{code:$('code').value})
+}
+setInterval(tick,200)
+}
+</script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=3"></script>
+<script>
+const dockBar=document.getElementById('dock')
+new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dockBar.offsetHeight+'px')).observe(dockBar)
+</script></html>

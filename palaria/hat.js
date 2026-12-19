@@ -3,7 +3,7 @@ const projection=params.has('proiectie')||location.search==='?tv'
 if(projection)window.opener=null
 function leaveCeremony(){
  document.querySelector('main').hidden=true
- location.replace('/quiz/')
+ location.replace('/seara/')
 }
 function accessError(e){
  if(e.message==='Sesiune expirată.'){sessionStorage.removeItem('hostKey');sessionStorage.removeItem('testNight');location.replace('/director/?expirat');return}
@@ -35,7 +35,7 @@ $('sound').onclick=async()=>{
   await ctx.resume()
   $('sound').disabled=true
   $('sound').textContent='Se pregătește vocea…'
-  clips??=await Promise.all(Array.from({length:13},async(_,i)=>ctx.decodeAudioData(await (await fetch('audio/'+i+'.mp3')).arrayBuffer())))
+  clips??=await Promise.all(Array.from({length:13},async(_,i)=>ctx.decodeAudioData(await (await fetch('/palaria/audio/'+i+'.mp3')).arrayBuffer())))
   await registerVoice(!enabled)
   enabled=!enabled
   stop()

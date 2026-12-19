@@ -6,7 +6,7 @@ window.mountBarMap=(pane,key)=>{
  <img class="tavern" src="/quiz/taverna.webp" alt="">
  <a class="spot dj" href="/muzica/" aria-label="DJ · Propune o piesă"></a>
  <a class="spot bar" href="/meniu/" aria-label="Open Bar · Poțiuni"></a>
- <a class="spot safe" href="/gringotts/" aria-label="Seiful cu beri · Gringotts"></a>
+ <a class="spot safe" href="/jocuri/gringotts/" aria-label="Seiful cu beri · Gringotts"></a>
  <button class="spot secret" aria-label="Camera Secretelor"></button>
  <button id="oath">Jur solemn că sunt pus pe șotii</button>
  </div></div>

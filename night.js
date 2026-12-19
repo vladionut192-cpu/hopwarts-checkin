@@ -11,7 +11,7 @@ window.night=(()=>{
  const names=['Porțile Hopwarts','Repartizarea pe case','Free Dobby','Pin the Nose','Quizul Caselor','Poțiunea Polisucc','Wingardium Leviosa','Rufe fermecate','Gringotts','Boggart','Miezul nopții','Capsula timpului','Atelierul de vrăji']
  const games=[2,3,4,5,6,12,7,8,9]
  const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint']
- const routes={4:'/quiz/',8:'/gringotts/',9:'/boggart/',12:'/vraji/'}
+ const routes={4:'/seara/',8:'/jocuri/gringotts/',9:'/jocuri/boggart/',12:'/jocuri/vraji/'}
  const phases={closed:'Porți închise',arrival:'Primirea invitaților',hat:'Ceremonia Pălăriei',games:'Competiția',pause:'Pauză',final:'Decernarea premiilor'}
  const url='https://hopwarts-api.vladionut192.workers.dev/play'
  async function ask(op,data={}){
@@ -126,7 +126,7 @@ window.night=(()=>{
    b.onclick=()=>{enabled=!enabled;localStorage.hopSound=enabled?'yes':'no';sync();unlock();window.charm('page')}
    sync();area.append(b)
   }
-  if(location.pathname==='/quiz/'){
+  if(location.pathname==='/seara/'){
    const f=()=>{if(!document.hidden&&navigator.onLine)for(const src of ['/quiz/bar.svg?v=2','/quiz/taverna.webp','/gringotts/depths.webp','/assets/owl.webp','/clasament/medalioane.webp']){const img=new Image();img.fetchPriority='low';img.src=src}}
    if(!navigator.connection?.saveData)setTimeout(f,3000)
   }
