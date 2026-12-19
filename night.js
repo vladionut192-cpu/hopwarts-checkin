@@ -127,7 +127,7 @@ window.night=(()=>{
    sync();area.append(b)
   }
   if(location.pathname==='/quiz/'){
-   const f=()=>{if(!document.hidden&&navigator.onLine)for(const src of ['/quiz/bar.svg','/quiz/taverna.webp','/gringotts/depths.webp','/assets/owl.webp','/clasament/medalioane.webp']){const img=new Image();img.fetchPriority='low';img.src=src}}
+   const f=()=>{if(!document.hidden&&navigator.onLine)for(const src of ['/quiz/bar.svg?v=2','/quiz/taverna.webp','/gringotts/depths.webp','/assets/owl.webp','/clasament/medalioane.webp']){const img=new Image();img.fetchPriority='low';img.src=src}}
    if(!navigator.connection?.saveData)setTimeout(f,3000)
   }
   sparks()

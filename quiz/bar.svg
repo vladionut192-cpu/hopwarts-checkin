@@ -13,7 +13,7 @@
  </g>
  <g id="round"><use xlink:href="#chair" x="-59"/><use xlink:href="#chair" x="-59" transform="rotate(180)"/><circle r="36"/><circle r="28" fill="none" stroke-width="2"/></g>
  <g id="keg"><circle r="50"/><circle r="41" fill="none"/><circle r="7" cy="-26" fill="#76421e"/><path d="M-28 15H28" stroke-width="2"/></g>
- <g id="bench"><rect width="360" height="81" rx="5" fill="#ebc78a"/><rect y="-46" width="360" height="33" rx="5"/><rect y="94" width="360" height="33" rx="5"/><path d="M20 40H62M298 40H340" stroke-width="3"/></g>
+ <g id="bench"><rect width="360" height="163" rx="5" fill="#ebc78a"/><rect y="-46" width="360" height="33" rx="5"/><rect y="176" width="360" height="33" rx="5"/><path d="M20 81H62M298 81H340" stroke-width="3"/></g>
  <g id="star"><path d="M0-32L6-6 28 0 6 6 0 32-6 6-28 0-6-6Z" fill="#7c3018"/></g>
  <g id="foot" fill="#792516"><path d="M-8 1C-11-8-15-23-4-25C9-28 12-10 6 0ZM-7 5H6V14Q0 20-7 14Z"/></g>
  <g id="steps"><use xlink:href="#foot" x="-15" transform="rotate(-8)"/><use xlink:href="#foot" x="-15" transform="translate(0 -38) scale(-1 1) rotate(-8)"/></g>
@@ -55,7 +55,7 @@
  <path d="M457 946H129V174H1941V758H1092V946H577M1279 758V604M1279 490V333H1312M1430 333H1463V758M1663 758V505M1804 758V505" stroke="url(#brick)" fill="none" stroke-width="22"/>
  <use xlink:href="#keg" x="355" y="1036"/>
  <path d="M167 1124H438V1402H167ZM287 1124V1402M338 1124V1402M388 1124V1402"/>
- <use xlink:href="#bench" x="656" y="1031"/><use xlink:href="#bench" x="656" y="1217"/><use xlink:href="#bench" x="656" y="1403"/>
+ <use xlink:href="#bench" x="656" y="1031"/><use xlink:href="#bench" x="656" y="1321"/>
  <use xlink:href="#keg" x="224" y="1515"/><use xlink:href="#keg" x="304" y="1617"/><use xlink:href="#keg" x="406" y="1541"/>
  <use xlink:href="#keg" x="699" y="1605"/><use xlink:href="#keg" x="842" y="1591"/><use xlink:href="#keg" x="985" y="1602"/>
 </g>
@@ -77,7 +77,7 @@
  <text x="985" y="831" class="fine">Camera</text><text transform="translate(985 880) scale(.83 1)" class="fine">Secretelor</text>
  <text x="1108" y="681" class="fine">Seiful</text><text x="1108" y="725" class="fine">cu beri</text>
  <text transform="translate(250 1263) rotate(-90)">Tribună</text>
- <text x="836" y="1087">Masa 1</text><text x="836" y="1273">Masa 2</text><text x="836" y="1459">Masa 3</text>
+ <text x="836" y="1128">Masa 1</text><text x="836" y="1418">Masa 2</text>
  <text x="307" y="1461" class="fine">Butoaie</text>
  <text transform="translate(609 1268) rotate(-90)" class="wine large">Terasă</text>
  <text x="561" y="1852" class="wine">Intrare</text>

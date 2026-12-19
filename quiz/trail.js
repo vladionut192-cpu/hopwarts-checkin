@@ -2,7 +2,7 @@ window.mountBarMap=(pane,key)=>{
  pane.innerHTML=`
  <div id="mapViewport" tabindex="0" role="region" aria-label="Harta Ștrengarilor · Hops Gallery">
  <div id="mapSheet">
- <img src="/quiz/bar.svg" width="2070" height="1940" alt="De la intrare traversezi terasa, cu tribuna în stânga și mesele 1–3 în dreapta. În sală, DJ-ul este la stânga. La dreapta sunt Open Bar, Camera Secretelor, Seiful cu beri, Biroul Directorului și toaletele.">
+ <img src="/quiz/bar.svg?v=2" width="2070" height="1940" alt="De la intrare traversezi terasa, cu tribuna în stânga și mesele 1 și 2 în dreapta. În sală, DJ-ul este la stânga. La dreapta sunt Open Bar, Camera Secretelor, Seiful cu beri, Biroul Directorului și toaletele.">
  <img class="tavern" src="/quiz/taverna.webp" alt="">
  <a class="spot dj" href="/muzica/" aria-label="DJ · Propune o piesă"></a>
  <a class="spot bar" href="/meniu/" aria-label="Open Bar · Poțiuni"></a>
