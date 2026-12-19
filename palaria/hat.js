@@ -101,12 +101,14 @@ function tick(){
  $('crest').hidden=reveal===false
  $('figure').firstElementChild.hidden=reveal
  document.body.style.setProperty('--glow',reveal?tones[h]:'#a34c0c')
+ if(reveal&&elapsed<30000){if(document.body.dataset.house!==String(h))document.body.dataset.house=h}
+ else delete document.body.dataset.house
  if(reveal&&lastHouse!==at){
   lastHouse=at
-  if(elapsed<9000){if(audible)play(h);magic.burst($('figure'),h)}
+  if(elapsed<9000){if(audible)play(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
  }
  if(reveal&&$('crest').dataset.house!==String(h)){
-  $('crest').src='/clasament/'+'GSRH'[h]+'.png'
+  $('crest').src='/palaria/crest/'+'GSRH'[h]+'.webp'
   $('crest').dataset.house=h
  }
  if(audible&&thinking&&elapsed>=0&&lastLine!==at){
@@ -116,6 +118,26 @@ function tick(){
   else if(enabled&&elapsed+clips[8].duration*1000<4850)play(8)
  }
 }
+// Ploaie de steluțe în culoarea casei, la anunț.
+function shower(h){
+ const box=$('sparks');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ box.replaceChildren()
+ for(let k=0;k<46;k++){
+  const i=document.createElement('i')
+  i.style.cssText='left:'+Math.random()*100+'%;--w:'+(1+Math.random()*2.4)+'vh;--t:'+(2.6+Math.random()*2.6)+'s;--d:'+Math.random()*1.6+'s;--c:'+(k%3?'#ffe9b0':magic.palette[h])
+  box.append(i)
+ }
+ setTimeout(()=>box.replaceChildren(),7500)
+}
+// Butoanele apar doar când miști mouse-ul; pe TV ecranul rămâne curat.
+let idleTimer
+function wake(){
+ document.body.classList.remove('idle')
+ clearTimeout(idleTimer)
+ idleTimer=setTimeout(()=>document.body.classList.add('idle'),3500)
+}
+for(const type of ['mousemove','pointerdown','keydown'])addEventListener(type,wake)
+wake()
 if(!admin)leaveCeremony()
 else if(!projection)location.replace('/director/')
 else {

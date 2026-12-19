@@ -7,7 +7,42 @@ main{width:min(96%,1050px)}
 #figure:before,#figure:after{content:'';position:absolute;inset:5%;border-radius:50%;border:1px solid #e6ac5266;transform:rotate(20deg);box-shadow:0 0 46px #ffae3414,inset 0 0 44px #ffae341a}
 #figure:after{inset:2%;border:2px dotted #e6ac5255}
 #figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #08050199);z-index:1}
-#crest{border-radius:50%;background:#e8bc78;padding:5%;mix-blend-mode:normal}
+#crest{border-radius:50%;mix-blend-mode:normal;box-shadow:0 0 0 .5vh #f3d48a,0 0 0 1.1vh #3a2710,0 0 9vh 1vh color-mix(in srgb,var(--tone,#e6ac52) 80%,#fff)}
+#aura{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--tone) 92%,#fff) 0%,color-mix(in srgb,var(--tone) 70%,#000) 38%,color-mix(in srgb,var(--tone) 28%,#05060b) 78%,#05060b 100%)}
+#aura:before{content:'';position:absolute;left:50%;top:36%;width:240vmax;height:240vmax;margin:-120vmax;opacity:.2;
+ background:repeating-conic-gradient(from 0deg,#fff 0deg 5deg,transparent 5deg 15deg);mask-image:radial-gradient(circle,#000 0,transparent 58%)}
+body[data-house] #aura{opacity:1}
+body[data-house="0"]{--tone:#9c2226}body[data-house="1"]{--tone:#1f7a45}body[data-house="2"]{--tone:#2a4c9c}body[data-house="3"]{--tone:#d99a1e}
+body[data-house] #verdict{color:#fff3cf;text-shadow:0 .4vh 2.4vh #000a,0 0 5vh color-mix(in srgb,var(--tone) 60%,#fff)}
+body[data-house] #name{text-shadow:0 .3vh 1.6vh #000a}
+body[data-house] #figure:before,body[data-house] #figure:after{border-color:#fff3cf88;inset:-6%}
+body[data-house] #figure:after{inset:-11%}
+#totals div{transition:transform .5s,background .5s;border-radius:0 0 8px 8px;padding-bottom:6px}
+body[data-house="0"] #totals div:nth-child(1),body[data-house="1"] #totals div:nth-child(2),body[data-house="2"] #totals div:nth-child(3),body[data-house="3"] #totals div:nth-child(4){background:#ffffff26;transform:scale(1.12)}
+.tools{transition:opacity .4s}
+body.idle .tools{opacity:0;pointer-events:none}
+body.idle{cursor:none}
+@media(prefers-reduced-motion:no-preference){
+ #aura:before{animation:rays 40s linear infinite}
+ @keyframes rays{to{transform:rotate(360deg)}}
+ body[data-house] #crest{animation:crestIn 1.1s cubic-bezier(.2,1.5,.4,1) both}
+ @keyframes crestIn{0%{transform:scale(.1) rotate(-200deg);opacity:0;filter:brightness(3)}60%{opacity:1;filter:brightness(1.6)}100%{transform:none;filter:none}}
+ body[data-house] #verdict{animation:verdictIn .9s .25s cubic-bezier(.2,1.4,.4,1) both}
+ @keyframes verdictIn{from{transform:scale(2.4);opacity:0;letter-spacing:.4em}}
+ body[data-house] #name{animation:nameIn .6s both}
+ @keyframes nameIn{from{transform:translateY(2vh);opacity:.4}}
+ body[data-house] #figure:before{animation:spin 14s linear infinite}
+ body[data-house] #figure:after{animation:spin 9s linear infinite reverse;border-style:dashed}
+ #figure.thinking img:first-child{animation:ponder 1.1s ease-in-out infinite;transform-origin:50% 90%}
+ @keyframes ponder{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-1.5%)}}
+ #figure.thinking~#verdict{animation:pulse 1.1s ease-in-out infinite}
+ @keyframes pulse{50%{opacity:.45}}
+ #sparks i{position:absolute;top:-4vh;width:var(--w);height:var(--w);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fall var(--t) linear var(--d) both}
+ @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(112vh) rotate(540deg);opacity:0}}
+}
+#sparks{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+main{position:relative;z-index:1}
 #figure.thinking:after{animation:spin 4s infinite linear;border-style:dashed}
 @keyframes spin{to{transform:rotate(380deg)}}
 h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
@@ -26,6 +61,7 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 #songTV span{font:clamp(15px,1.6vw,32px) Georgia}
 @media(prefers-reduced-motion:no-preference){#songTV{animation:songIn .5s ease-out}@keyframes songIn{from{opacity:0;bottom:4vh}}}
 </style>
+<div id="aura" aria-hidden="true"></div><div id="sparks" aria-hidden="true"></div>
 <p id="access" role="status">Verificăm accesul…</p>
 <aside id="songTV" hidden><img src="/muzica/gramofon.webp" alt=""><div><small>♫ Se aude acum</small><b></b><span></span></div></aside>
 <main hidden><header>Hopwarts ✦ Revelion 2027</header>
@@ -40,4 +76,4 @@ h1{font-size:clamp(24px,5.5vw,7.5vh);overflow-wrap:anywhere}
 <button id="sound">Activează vocea pe TV</button><button id="intro" hidden>Introducere</button><button id="replay" hidden>Repetă anunțul</button><button id="full">Ecran complet</button>
 </div></section>
 <nav><a href="/clasament/">Cupa Caselor</a> · <a href="/seara/">Panoul gazdei</a></nav></main>
-<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=12"></script></html>
+<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=13"></script></html>
