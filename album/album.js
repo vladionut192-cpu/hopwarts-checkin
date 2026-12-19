@@ -2,7 +2,18 @@
 const $=id=>document.getElementById(id)
 const token=night.player(),api=(op,fields)=>night.ask('album'+op,{token,...fields})
 let stream,scanTimer,ticket,mode='',busy=false,request=0,until=0
-let latest,onlyKnown=false,opened
+let latest,onlyKnown=false,opened,page=0
+const small=matchMedia('(max-width:480px)')
+const size=()=>small.matches?6:8
+let playing=true
+window.addEventListener('hopnight',({detail})=>{
+ const next=detail.phase==='games'
+ if(playing===next)return
+ playing=next
+ if(!playing)show('')
+ $('actions').hidden=!playing||!!mode
+ if(playing)run('State')
+})
 const share=()=>true
 const say=t=>$('notice').textContent=t
 const blobs=new Map(),thumbs=new Map(),pending=new Set()
@@ -51,12 +62,14 @@ function queueThumb(c){
   }catch{}finally{pending.delete(c.k)}
  })
 }
-async function openCard(card){
+async function openCard(card,award=''){
+ $('prize').hidden=!award
+ $('prize').textContent=award
  opened=card
  $('bigCard').replaceChildren(face(card,true))
  $('guest').textContent=card.name
  $('house').textContent=night.houses[card.house]||''
- $('cardView').showModal()
+ if(!$('cardView').open)$('cardView').showModal()
  if(!card.photo||(card.k===latest?.me&&ownMini(card)))return
  try{
   const url=await cardPhoto(card.k)
@@ -65,20 +78,31 @@ async function openCard(card){
  }catch{}
 }
 $('cardView').onclose=()=>{opened=null}
-function render(v){
- latest=v
- $('count').textContent=v.cards.length+' / '+v.total+' cărți'
- $('bar').max=v.total;$('bar').value=v.cards.length
+function pageCards(){
+ const v=latest
+ if(!v)return
  const list=$('collection')
+ const found=new Map(v.cards.map(c=>[c.k,c]))
+ const keys=Array.from({length:v.total},(_,k)=>k)
+ const order=[v.me,...keys.filter(k=>k!==v.me&&found.has(k))]
+ if(!onlyKnown)order.push(...keys.filter(k=>!found.has(k)))
+ const pages=Math.ceil(order.length/size())
+ page=Math.max(0,Math.min(pages-1,page))
+ $('prev').disabled=!page;$('next').disabled=page>=pages-1
+ $('page').textContent='Pagina '+(page+1)+' din '+pages
+ $('page').parentElement.hidden=pages<=1
  list.replaceChildren()
- for(let k=0;k<v.total;k++){
-  const c=v.cards.find(a=>a.k===k)
-  if(!c&&onlyKnown)continue
+ for(const k of order.slice(page*size(),(page+1)*size())){
+  const c=found.get(k)
   const slot=document.createElement(c?'button':'div')
   slot.className='slot'+(c?'':' mystery')
   if(c){
    slot.dataset.k=k
-   slot.append(face(c))
+   const art=document.createElement('div')
+   art.className='art';art.append(face(c))
+   const name=document.createElement('span')
+   name.className='caption';name.textContent=c.name
+   slot.append(art,name)
    if(k===v.me){const me=document.createElement('em');me.className='me';me.textContent='Tu';slot.append(me)}
    slot.title=c.name+' · '+night.houses[c.house]
    slot.setAttribute('aria-label',(k===v.me?'Cardul tău · ':'')+slot.title)
@@ -90,10 +114,43 @@ function render(v){
   }
   list.append(slot)
  }
- if(ticket&&ticket.code===v.ticket?.code)return
+}
+function turn(delta){
+ const prev=page
+ page+=delta;pageCards()
+ if(page!==prev){
+  window.charm?.('page')
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   $('collection').animate?.([{opacity:.45,transform:'perspective(800px) rotateY('+delta*8+'deg)'},{opacity:1,transform:'none'}],{duration:280})
+ }
+}
+$('prev').onclick=()=>turn(-1)
+$('next').onclick=()=>turn(1)
+small.addEventListener('change',()=>{page=0;pageCards()})
+let touch
+$('collection').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
+$('collection').addEventListener('touchend',e=>{
+ if(!touch)return
+ const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
+ if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1)
+ touch=null
+},{passive:true})
+function render(v){
+ latest=v
+ $('count').textContent=v.cards.length+' / '+v.total+' cărți'
+ $('bar').max=v.total;$('bar').value=v.cards.length
+ if(v.album){
+  $('earned').closest('.totals').hidden=false
+  $('earned').textContent='+'+v.album.earned
+  $('teamScore').textContent=v.album.team+' / '+v.album.cap
+  $('team').textContent=night.houses[v.cards.find(c=>c.k===v.me).house]
+  if(v.album.team>=v.album.cap)document.querySelector('.intro').textContent='Casa ta a strâns toate punctele. Continuă să descoperi cărți!'
+ }
+ pageCards()
+ if(ticket&&ticket.code===v.ticket?.code&&mode==='offer')return
  ticket=v.ticket
  $('ticket').hidden=!ticket;$('make').hidden=!!ticket
- if(ticket&&mode==='')show('offer')
+ if(playing&&ticket&&mode==='')show('offer')
  if(ticket){
   until=Date.now()+ticket.until-v.now
   const qr=qrcode(0,'M');qr.addData('HOP-'+ticket.code);qr.make()
@@ -102,7 +159,7 @@ function render(v){
  }
 }
 function filter(known){
- onlyKnown=known
+ page=0;onlyKnown=known
  $('known').setAttribute('aria-pressed',String(known))
  $('all').setAttribute('aria-pressed',String(!known))
  if(latest)render(latest)
@@ -118,7 +175,7 @@ function stop(){
 function show(next){
  stop();mode=next
  $('offer').hidden=mode!=='offer';$('reader').hidden=mode!=='reader'
- $('actions').hidden=!!mode
+ $('actions').hidden=!playing||!!mode
 }
 async function run(op,fields={}){
  if(busy)return
@@ -133,7 +190,12 @@ async function run(op,fields={}){
   if(v.found!=null||received!=null){
    show('');$('pin').value=''
    const card=v.cards.find(a=>a.k===(v.found??received))
-   say('Schimb reușit! Tu și '+card.name+' aveți acum ambele cărți.');openCard(card)
+   if(!card)return
+   page=Math.floor((1+v.cards.filter(c=>c.k!==v.me&&c.k<card.k).length)/size())
+   pageCards()
+   const award=v.gain?'+1 punct pentru '+night.houses[v.cards.find(c=>c.k===v.me).house]:v.fresh===false?'Carte deja descoperită':v.album?.team>=v.album?.cap?'Carte nouă · plafon atins':'Schimb reușit'
+   say(award);openCard(card,award)
+   if(v.gain)window.charm?.('win')
   }else if(op==='Cancel')show('')
   else if(op==='State'&&mode==='offer'&&!ticket){show('');say('Cod folosit sau expirat.')}
  }catch(e){

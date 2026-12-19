@@ -2,12 +2,14 @@
 <html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Albumul vrăjitorilor · Hopwarts</title>
 <link rel="stylesheet" href="/night.css?v=10"><link rel="stylesheet" href="/event.css?v=2">
-<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/album/album.css?v=4">
+<link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/album/album.css?v=5">
 <script src="/night.js?v=14"></script><script src="/flight.js?v=2"></script><script src="/guard.js?v=12"></script>
 <main><h1>Albumul vrăjitorilor</h1>
+<div class="summary">
 <div class="progress"><span id="count">Se deschide albumul…</span><progress id="bar" aria-label="Cărți descoperite"></progress></div>
-<p class="intro">O singură scanare vă adaugă în ambele albume, cu numele și casa fiecăruia.</p>
-<div class="tools" id="actions"><button id="show" class="primary">Codul meu</button><button id="scan" class="primary">Scanează</button></div>
+<div class="totals" hidden><div><b id="earned"></b> contribuția ta</div><div><b id="teamScore"></b> <span id="team"></span></div></div></div>
+<p class="intro">Fiecare carte nouă aduce <b>+1 punct</b> casei tale. Limita este de 60 de puncte pe casă.</p>
+<div class="tools" id="actions"><button id="show" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4M14 20h2M20 14h2"/></svg>Codul meu</button><button id="scan" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg>Scanează</button></div>
 <section id="offer" hidden class="panel">
 <button id="make" class="primary">Generează codul</button>
 <div id="ticket" hidden><div id="qr"></div><strong id="digits"></strong><p id="expires"></p></div>
@@ -22,8 +24,9 @@
 <div id="notice" role="status"></div>
 <div class="filter"><button id="all" aria-pressed="true">Toate</button><button id="known" aria-pressed="false">Descoperite</button></div>
 <div id="collection"></div>
-<dialog id="cardView"><form method="dialog"><button>Închide</button></form><div id="bigCard"></div><h2 id="guest"></h2><p id="house"></p></dialog>
+<div class="pages" hidden><button id="prev" aria-label="Pagina anterioară">←</button><span id="page" aria-live="polite"></span><button id="next" aria-label="Pagina următoare">→</button></div>
+<dialog id="cardView"><form method="dialog"><button>Închide</button></form><div id="prize" hidden></div><div id="bigCard"></div><h2 id="guest"></h2><p id="house"></p></dialog>
 <div id="msg" role="status"></div>
 </main>
-<script src="/album/qr.js"></script><script src="/album/album.js?v=4"></script>
+<script src="/album/qr.js"></script><script src="/album/album.js?v=5"></script>
 <nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=3"></script></html>
