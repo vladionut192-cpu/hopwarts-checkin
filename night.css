@@ -59,6 +59,7 @@ body button.wingedGold,body button.wingedGold:not(.primary){
 .wingedGold i:last-child{scale:-1 1;transform-origin:bottom center}
 @media(prefers-reduced-motion:no-preference){.wingedGold i{animation:flutter .17s infinite alternate}}
 @keyframes flutter{to{transform:scaleY(.5)}}
-.socialLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto}
-body .socialLinks a{display:grid;place-items:center;min-height:46px;color:#ffdd97;font:20px Caslon,Georgia;border:1px solid #a87d45;border-radius:9px;padding:8px 14px;text-decoration:none;background:#142136}
+.socialLinks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;width:100%;max-width:440px;margin:12px auto}
+body .socialLinks a{display:grid;place-items:center;min-height:48px;color:#ffedc8;font:600 16px/1.3 system-ui;border:1px solid #d5ab69;border-radius:8px;padding:10px 6px;text-decoration:none;background:#17263b}
+body .socialLinks a[hidden]{display:none}
 #socialGames{margin:28px auto}

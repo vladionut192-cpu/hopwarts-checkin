@@ -1,40 +1,11 @@
 window.evening=(()=>{
  const by=id=>document.getElementById(id)
  const root=by('evening')
- const missions=[
- 'Convinge trei oameni să ți se adreseze cu „Domnule Profesor” sau „Doamnă Profesoară”.',
- 'Află câte o tradiție de Revelion de la doi invitați din case diferite.',
- 'Strecoară cuvântul „mandragoră” în trei conversații.',
- 'Inventează împreună cu altcineva o vrajă pentru găsirea cheilor.',
- 'Găsește pe cineva cu aceeași lună de naștere ca tine.',
- 'Convinge un rival să inventeze un motto pentru casa ta.',
- 'Învață un pas de dans de la cineva pe care tocmai l-ai cunoscut.',
- 'Fă un toast în care să apară un dragon, o bufniță și Galațiul.',
- 'Organizează o fotografie cu toate cele patru case, cu acordul tuturor.',
- 'Găsește două persoane cu același animal preferat.',
- 'Convinge trei colegi să salute simultan cu o reverență.',
- 'Află ce superputere ar alege trei invitați.',
- 'Compune un refren de două versuri pentru casa ta.',
- 'Oferă un compliment sincer unui membru din fiecare casă.',
- 'Învață să spui „La mulți ani” în două limbi noi.',
- 'Convinge un grup să mimeze o fotografie mișcătoare.',
- 'Găsește pe cineva care îți poate spune o glumă cu un vrăjitor.',
- 'Inventează un nume de poțiune pornind de la melodia care se aude.',
- 'Fă cunoștință cu doi invitați și prezintă-i unul altuia.',
- 'Descoperă cine a călătorit cel mai mult ca să ajungă aici.'
- ]
- const objects=['o bufniță răgușită','un pahar fermecat','o șosetă pierdută','un bilet de tren','o baghetă ruptă','un castel plutitor','un dragon somnoros','o mătură de curse','o hartă invizibilă','un ceas care merge invers']
- for(const object of objects)missions.push(
-  'Mimează '+object+' până când cineva ghicește.',
-  'Compune alături de cineva o poveste de trei propoziții despre '+object+'.',
-  'Desenează pe un șervețel '+object+' și roagă un coleg să-i dea un nume.',
-  'Găsește pe cineva care să inventeze un slogan publicitar pentru '+object+'.',
-  'Întreabă doi invitați ce ar face dacă ar primi în dar '+object+'.')
- let user,tab='pass',map,lastSeen=0,stampKey='',missionIndex=0,resetKey='',loading=false
+ let user,tab='pass',map,lastSeen=0,stampKey='',resetKey='',loading=false
  root.innerHTML=`
  <div id="tabs"><button data-tab="pass">Pașaport</button><button data-tab="map">Hartă</button><button data-tab="post">Owl Post</button></div>
  <div role="status" id="eventMsg"></div>
- <div id="passPane"><div class="socialLinks"><a href="/album/">✦ Albumul meu</a><a href="/muzica/" id="musicLink" hidden>♫ Muzică</a><a id="duelLink" hidden href="/jocuri/duel/">⚔ Duel</a></div><div id="mission"><small>Misiune secretă</small><details><summary>Privește doar tu</summary><p id="task" aria-live="polite"></p><button id="complete">Am reușit</button><button id="changeTask">Altă misiune</button><p>Doar pentru distracție. Fără dovezi sau puncte.</p></details></div></div>
+ <div id="passPane"><div class="socialLinks"><a href="/album/">✦ Album</a><a href="/muzica/" id="musicLink" hidden>♫ Muzică</a><a id="duelLink" hidden href="/jocuri/duel/">⚔ Duel</a></div></div>
  <div id="mapPane" hidden></div>
  <div id="postPane" hidden><div class="postForm">
  <h2><img src="/assets/owl.webp" alt="">Owl Post</h2>
@@ -63,18 +34,6 @@ window.evening=(()=>{
  }
  for(const btn of root.querySelectorAll('[data-tab]'))btn.onclick=()=>switchTo(btn.dataset.tab)
  let scoresAt=0,scores=[]
- function task(){
-  by('task').textContent=missions[missionIndex]
-  const finished=localStorage[stampKey+'done']==='1'
-  by('complete').textContent=finished?'Misiune îndeplinită':'Am reușit'
-  by('changeTask').hidden=finished
-  by('complete').disabled=finished
- }
- by('changeTask').onclick=()=>{missionIndex=(missionIndex+1)%missions.length;localStorage[stampKey]=missionIndex;task()
-  if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-   by('task').animate?.([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'})
- }
- by('complete').onclick=()=>{by('mission').classList.add('stamped');localStorage[stampKey+'done']='1';task()}
  let notified=0
  function mailCount(n){
   const post=document.querySelector('#dock [data-page=post]')
@@ -106,7 +65,6 @@ window.evening=(()=>{
      const index=H.indexOf(user.house)
      if(!root.hidden&&data.scores[index]>scores[index]){window.charm?.('win');magic.burst(document.querySelector('.welcome .houseBanner'),index)}
      scores=data.scores
-     task()
     }).catch(()=>{})
    }
    if(root.hidden)return
@@ -205,21 +163,17 @@ window.evening=(()=>{
   if(!allowed){window.eveningHide();return}
   const key=s.id+'-'+(admin?'host':s.label)
   if(key!==resetKey){
-   by('mission').classList.remove('stamped');resetKey=key;notified=0;map=null
+resetKey=key;notified=0;map=null
    const target=params.get('tab')
    tab=admin?'map':['pass','map','post'].includes(target)?target:'pass'
    params.delete('tab')
    stampKey='party-'+s.id+'-'+(storePlayer.cardNumber||s.label)
    lastSeen=Number(localStorage[stampKey+'read']||0)
-   missionIndex=Number(localStorage[stampKey]??((Number(storePlayer.cardNumber)||1)*17%missions.length))
    by('recipient').replaceChildren();by('postSigned').checked=sessionStorage[stampKey+'signed']!=='false';by('mapPane').replaceChildren();by('letter').value=sessionStorage[stampKey+'draft']||'';by('inbox').replaceChildren();by('postMsg').textContent=''
   }
   const wasHidden=root.hidden
   root.hidden=false
   by('tabs').hidden=!!admin
-  if(!admin){
-   task()
-  }
   if(wasHidden||!map){switchTo(tab);sync()}
  }
 })()
