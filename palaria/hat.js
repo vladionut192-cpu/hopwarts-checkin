@@ -144,12 +144,13 @@ function tick(){
  else delete document.body.dataset.house
  if(reveal&&lastHouse!==at){
   lastHouse=at
-  if(elapsed<9000){if(audible)play(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
+  if(elapsed<9000){if(audible)play(h,.25);if(elapsed<6000)fanfare(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
  }
  if(reveal&&$('crest').dataset.house!==String(h)){
   $('crest').src='/palaria/crest/'+'GSRH'[h]+'.webp'
   $('crest').dataset.house=h
  }
+ if(thinking&&elapsed>=3500&&lastRiser!==at){lastRiser=at;riser((4900-elapsed)/1000)}
  if(audible&&thinking&&elapsed>=0&&lastLine!==at){
   lastLine=at
   const lines=[4,5,6,7,9,10,11,13,14,8],i=lines[(n-1)%lines.length]
@@ -157,6 +158,59 @@ function tick(){
   else if(enabled&&elapsed+clips[8].duration*1000<4850)play(8)
  }
 }
+// Efecte sonore pentru anunț, generate pe loc: tensiune înainte, lovitură și clopoței la dezvăluire.
+const SFX=0.5
+function noise(seconds){
+ const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*seconds),ctx.sampleRate),d=b.getChannelData(0)
+ for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1
+ const n=ctx.createBufferSource();n.buffer=b;return n
+}
+function riser(seconds){
+ if(!enabled||seconds<.3)return
+ const t=ctx.currentTime,end=t+seconds
+ const n=noise(seconds+.1),f=ctx.createBiquadFilter(),g=ctx.createGain()
+ f.type='bandpass';f.Q.value=2.5
+ f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(5200,end)
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(SFX*.35,end-.03);g.gain.linearRampToValueAtTime(0,end)
+ n.connect(f).connect(g).connect(ctx.destination);n.start(t);n.stop(end+.05)
+ // tremolo de tobă mică, din ce în ce mai deasă
+ const o=ctx.createOscillator(),og=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain()
+ o.type='triangle';o.frequency.setValueAtTime(82,t);o.frequency.linearRampToValueAtTime(110,end)
+ lfo.frequency.setValueAtTime(9,t);lfo.frequency.linearRampToValueAtTime(22,end)
+ lg.gain.value=SFX*.14;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(SFX*.16,end-.05);og.gain.linearRampToValueAtTime(0,end)
+ lfo.connect(lg).connect(og.gain);o.connect(og).connect(ctx.destination)
+ o.start(t);lfo.start(t);o.stop(end+.05);lfo.stop(end+.05)
+}
+function fanfare(h){
+ if(!enabled)return
+ const t=ctx.currentTime
+ // lovitura gravă
+ const o=ctx.createOscillator(),g=ctx.createGain()
+ o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(38,t+.5)
+ g.gain.setValueAtTime(SFX*.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.9)
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1)
+ const n=noise(.5),nf=ctx.createBiquadFilter(),ng=ctx.createGain()
+ nf.type='lowpass';nf.frequency.value=900
+ ng.gain.setValueAtTime(SFX*.4,t);ng.gain.exponentialRampToValueAtTime(.001,t+.45)
+ n.connect(nf).connect(ng).connect(ctx.destination);n.start(t)
+ // clopoței: un acord diferit pentru fiecare casă
+ const chord=[[523.25,659.25,783.99,1046.5],[440,523.25,659.25,880],[587.33,739.99,880,1174.7],[493.88,622.25,739.99,987.77]][h]||[523.25,659.25,783.99,1046.5]
+ chord.concat(chord[3]*1.5,chord[3]*2).forEach((f,k)=>{
+  const at=t+.06+k*.085
+  for(const [mult,vol,decay] of [[1,.16,1.6],[2.76,.05,.7],[5.4,.02,.35]]){
+   const b=ctx.createOscillator(),bg=ctx.createGain()
+   b.frequency.value=f*mult
+   bg.gain.setValueAtTime(0,at);bg.gain.linearRampToValueAtTime(SFX*vol,at+.008);bg.gain.exponentialRampToValueAtTime(.0005,at+decay)
+   b.connect(bg).connect(ctx.destination);b.start(at);b.stop(at+decay+.05)
+  }
+ })
+ // sclipiri
+ const sh=noise(1.8),sf=ctx.createBiquadFilter(),sg=ctx.createGain()
+ sf.type='highpass';sf.frequency.value=6500
+ sg.gain.setValueAtTime(0,t);sg.gain.linearRampToValueAtTime(SFX*.1,t+.15);sg.gain.exponentialRampToValueAtTime(.0005,t+1.7)
+ sh.connect(sf).connect(sg).connect(ctx.destination);sh.start(t)
+}
+let lastRiser=0
 // Ploaie de steluțe în culoarea casei, la anunț.
 function shower(h){
  const box=$('sparks');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return
