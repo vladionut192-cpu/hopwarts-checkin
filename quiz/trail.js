@@ -13,7 +13,58 @@ window.mountBarMap=(pane,key)=>{
  <dialog id="chamberNote"><form method="dialog"><strong>Camera Secretelor</strong><p role="status"></p><button>Închide</button></form></dialog>
  <div class="lens"><button id="zoomOut" aria-label="Micșorează harta">−</button>
  <button id="fitMap">Harta întreagă</button>
- <button id="zoomIn" aria-label="Mărește harta">+</button></div>`
+ <button id="zoomIn" aria-label="Mărește harta">+</button></div>
+ <section class="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">Regulamentul serii</h2>
+  <h3>Programul de Revelion</h3>
+  <ol>
+   <li><time>21:00–21:30</time><div><b>Sosirea la Hopwarts</b>Scanează codul QR de pe bilet, alege-ți numele și descoperă probele în Cupă.</div></li>
+   <li><time>22:00</time><div><b>Ceremonia Pălăriei</b>Când îți auzi numele, pune-ți pălăria. Vei găsi casa ta în Pașaport. După ceremonie încep jocurile!</div></li>
+   <li><time>00:00</time><div><b>La mulți ani!</b>Numărăm împreună ultimele secunde din 2026. După miezul nopții poți scrie în Capsula timpului. Jocurile continuă până la 03:00.</div></li>
+   <li><time>03:00</time><div><b>Decernarea Cupei</b>Casa cu cele mai multe puncte câștigă. Urmează premiile, diplomele și scrisorile.</div></li>
+  </ol>
+  <div class="notice">Orele sunt orientative. Anunțăm probele și quizul la microfon.</div>
+  <details><summary>Puncte pe telefon</summary>
+   <div class="notice">Punctele tale se adună în <a href="/clasament/">Cupa Caselor</a>. Limitele de mai jos sunt pentru întreaga casă.</div>
+   <dl>
+    <dt>Quizul Caselor <span>max. 150 p.</span></dt>
+    <dd>La anunț, deschide Pașaportul. Ai 15 întrebări contra cronometru. Primul răspuns rămâne definitiv, iar o întrebare ratată valorează zero. Scorul casei este proporțional cu procentul de răspunsuri corecte. De exemplu, 80% înseamnă 120 de puncte.</dd>
+    <dt><a href="/jocuri/gringotts/">Gringotts</a> <span>max. 150 p.</span></dt>
+    <dd>Căutați patru cifre în bar și în aplicație. Folosiți fiecare cifră o dată, inclusiv zero la început dacă e cazul. O greșeală blochează casa 5 secunde. Un coleg deschide seiful pentru toți. În ordinea reușitei, casele câștigă 150, 100, 75 și 50 de puncte.</dd>
+    <dt><a href="/album/">Albumul vrăjitorilor</a> <span>max. 60 p.</span></dt>
+    <dd>Scanează codul unui invitat sau introdu cele 8 cifre. Apăreți în ambele albume și primiți câte 1 punct fiecare la prima întâlnire. Dacă sunteți colegi, casa primește 2 puncte. Puteți continua colecția și după atingerea limitei.</dd>
+    <dt><a href="/jocuri/vraji/">Atelierul de vrăji</a> <span>max. 60 p.</span></dt>
+    <dd>Pornește din punctul auriu și trasează simbolul fără să ridici degetul. Fiecare dintre cele 12 vrăji îți aduce 1 punct la prima reușită. Poți exersa oricât.</dd>
+    <dt><a href="/jocuri/duel/">Duelul vrăjitorilor</a> <span>max. 50 p.</span></dt>
+    <dd>Provoacă un invitat din altă casă. Deschideți amândoi duelul. După acceptare, primul care trasează corect vraja câștigă 5 puncte.</dd>
+    <dt>Bila aurie <span>max. 45 p.</span></dt>
+    <dd>Când vezi bila înaripată pe ecran, atinge-o în 8 secunde. Primești 5 puncte pe captură, până la 3 capturi de persoană.</dd>
+   </dl>
+  </details>
+  <details><summary>Probele din sală</summary>
+   <div class="notice">Organizatorii trec scorurile în Cupă. Fiecare probă poate aduce casei până la 150 de puncte.</div>
+   <dl>
+    <dt>Free Dobby</dt><dd>3 jucători au câte 3 aruncări de la 2 metri. Fiecare șosetă trecută prin țintă aduce 10 puncte. Cine reușește toate cele 3 aruncări mai aduce 20.</dd>
+    <dt>Pin the Nose on Voldemort</dt><dd>3 jucători legați la ochi au câte o încercare, ghidați de colegi prin voce. Până la 2 cm de țintă primiți 50 de puncte, peste 2 până la 5 cm primiți 30, iar peste 5 până la 10 cm primiți 10. Mai departe, zero.</dd>
+    <dt>Polyjuice Potion</dt><dd>Fiecare casă joacă o dată. 4 adulți voluntari care cunosc conținutul paharelor primesc 3 pahare cu apă și unul cu votcă sau apă cu lămâie. Celelalte case votează în secret cine a primit paharul diferit. Câștigați 25 de puncte pentru un vot corect și câte 25 pentru fiecare casă păcălită când jucați voi.</dd>
+    <dt>Wingardium Leviosa</dt><dd>Stai pe loc, cu mâinile la spate, și ține pana în aer suflând. Ultima pană care atinge podeaua câștigă. Schimbați jucătorul în fiecare dintre cele 3 runde. Locurile 1–4 primesc, în ordine, 50, 30, 20 și 10 puncte pe rundă.</dd>
+    <dt>Dobby’s Laundry</dt><dd>Cu mănuși de cuptor, potrivește șosetele în 45 de secunde. Fiecare pereche corectă aduce 10 puncte, până la 15 perechi.</dd>
+    <dt><a href="/jocuri/boggart/">Boggart</a></dt><dd>Doar mimul privește telefonul. Aveți 60 de secunde să ghiciți fără cuvinte până la 5 bilete. Fiecare răspuns corect aduce 30 de puncte. Puteți spune „Pas”.</dd>
+   </dl>
+  </details>
+  <details><summary>Ce mai poți face în aplicație</summary>
+   <dl>
+    <dt>Pașaport</dt><dd>Vezi în ce casă ai intrat, fă un selfie sau alege o poză, potrivește-o în ramă și descarcă portretul. La confirmare, cardul ajunge și la Hops Gallery.</dd>
+    <dt>Hartă</dt><dd>Rostește jurământul apăsând pe el, apoi atinge harta ca să o mărești. Explorează barul, DJ-ul și seiful. Unele locuri ascund surprize.</dd>
+    <dt>Poștă</dt><dd>Trimite o urare semnată sau anonimă. Atinge sigiliul ca să citești o scrisoare. O poți salva, șterge sau, dacă e semnată, îi poți răspunde.</dd>
+    <dt><a href="/muzica/">Gramofonul fermecat</a></dt><dd>Propune o piesă prin titlu sau link și votează propunerile celorlalți.</dd>
+    <dt><a href="/meniu/">Poțiuni</a></dt><dd>Explorează desenele cocktailurilor. În <a href="/meniu/laborator/">Laborator</a>, combină 3 ingrediente, reglează focul și botează poțiunea. Descoperă rețete ca să deblochezi ingrediente. Jocul e virtual și nu trimite comenzi la bar.</dd>
+    <dt>Surprize pe ecran</dt><dd>Poți activa sunetul din aplicație. Dacă ecranul îngheață, unește stelele. Dacă se stinge lumina, desenează Lumos.</dd>
+    <dt>Capsula timpului</dt><dd>După miezul nopții, intră din Pașaport, confirmă adresa de e-mail și scrie-ți un mesaj pentru 31 decembrie 2027.</dd>
+   </dl>
+  </details>
+ </section>
+`
  const view=pane.querySelector('#mapViewport'),sheet=pane.querySelector('#mapSheet')
  const out=pane.querySelector('#zoomOut'),zoom=pane.querySelector('#zoomIn')
  const oath=pane.querySelector('#oath'),seal=key+'oath'
