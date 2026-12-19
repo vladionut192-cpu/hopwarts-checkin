@@ -52,7 +52,7 @@ const act=connect('vault',(v,r)=>{
  engrave(v.engraving)
 
  $('guess').hidden=!!admin||v.h==null||v.unlocked
- $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei '+H[v.h]+' este deschis! +150 de puncte.':''
+ $('result').textContent=admin?'Vezi codul și casele în panoul Directorului.':v.unlocked?'Seiful casei '+H[v.h]+' este deschis! +'+(v.points??150)+' de puncte.':''
  if(v.unlocked)window.revealVault?.(seenClosed)
  else seenClosed=true
  if(r&&!r.correct){
