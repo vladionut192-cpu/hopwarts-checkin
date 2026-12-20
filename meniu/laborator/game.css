@@ -98,3 +98,13 @@
 #lab #list a{color:#6b2617}
 #lab #list h3{margin:18px auto 6px;font-size:24px;color:var(--ruby)}
 #lab #ingredients button[hidden]{display:none}
+#lab #list .heat{display:block;color:#852d16;font:bold 14px/1.5 Georgia;letter-spacing:0;text-transform:none;margin:3px 0}
+#lab #target{font:bold 17px Georgia;color:var(--ruby);margin:4px 0}
+#lab #instructions{margin:6px 0}
+#lab #hit{touch-action:manipulation;user-select:none;min-height:52px}
+#lab #timing.failed :is(#target,#meter),#meter.static :is(#needle,#zone),#meter:not(.static) #signal{display:none}
+#meter.static{color:#fff3cb;font:bold 18px/26px Georgia}
+#meter.static.ready{background:#23633a;color:white}
+#lab #timing.failed h2{color:var(--ruby)}
+#lab #timing.failed img{filter:grayscale(1)}
+#lab #timing.failed #hit{background:linear-gradient(#29614a,#133f30)}

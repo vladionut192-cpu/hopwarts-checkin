@@ -26,14 +26,18 @@ const recipes=[...secrets,...menu]
 const chosen=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const token=window.night?.player?.()
 const found=new Set()
-const registered=new Set()
+const registered=new Set(),proof=new Map()
+function difficulty(recipe){
+ const n=recipes.indexOf(recipe)
+ return n===8?3:[6,7,9,10].includes(n)?2:0
+}
 let syncing=false,server=null
 // Older versions saved the nine secrets on this device before profiles had recipe books.
 function oldBook(){
  try{
   if(window.night?.demo||localStorage.getItem('lab-imported'))return
   secrets.forEach((r,i)=>{
-   if(localStorage.getItem('lab-recipe-'+i)&&r[1].every(n=>n<12||found.has(secrets[n-12])))found.add(r)
+   if(!difficulty(r)&&localStorage.getItem('lab-recipe-'+i)&&r[1].every(n=>n<12||found.has(secrets[n-12])))found.add(r)
   })
  }catch{}
 }
@@ -56,7 +60,7 @@ async function sync(){
   if(server.playing){
    for(const r of found){
     if(registered.has(r))continue
-    merge(await night.ask('labBrew',{token,ingredients:r[1]}))
+    merge(await night.ask('labBrew',{token,ingredients:r[1],taps:proof.get(r)}))
     if(server.gain)window.hopEffect?.('relic')
    }
    if(!night.demo)try{localStorage.setItem('lab-imported','yes')}catch{}
@@ -119,7 +123,14 @@ $('book').onclick=()=>{
   }
   const [name,ids]=recipe,entry=document.createElement('article'),title=document.createElement('strong')
   title.textContent=(found.has(recipe)?'✦ ':'◇ ')+name
-  entry.append(title,found.has(recipe)?names(ids):hint(recipe))
+  entry.append(title)
+  if(difficulty(recipe)){
+   const heat=document.createElement('small')
+   heat.className='heat'
+   heat.textContent=difficulty(recipe)===3?'Maestru · 3 din 3':'Avansat · 2 din 3'
+   entry.append(heat)
+  }
+  entry.append(found.has(recipe)?names(ids):hint(recipe))
   const badge=document.createElement('div')
   badge.className='prize'
   if(recipe[3]){
@@ -203,47 +214,86 @@ ingredients.forEach(([name],i)=>{
 const requested=menu.find(r=>r[3]===new URLSearchParams(location.search).get('reteta'))
 shelf(requested?section(requested[1][0]):'base')
 if(requested)track(requested)
-let frame,round,hits,begin,center,radius,position
+let frame,round,hits,begin,center,radius,position,required,taps,recipe
 function show(step){
  for(const id of ['pick','timing','result'])$(id).hidden=id!==step
 }
 function tick(t){
- const phase=Math.max(0,t-begin)/(1200-round*130)
+ const speed=required===3?900:required===2?1020:1200
+ const phase=Math.max(0,t-begin)/((speed-round*90)*(reduced?1.6:1))
  position=100*Math.abs((phase%2)-1)
- $('needle').style.left=position+'%'
+ if(reduced){
+  const good=Math.abs(position-center)<=radius
+  if(good!==$('meter').classList.contains('ready')){
+   $('meter').classList.toggle('ready',good)
+   $('signal').textContent=good?'✓ Acum!':'Așteaptă…'
+  }
+ }else $('needle').style.left=position+'%'
  frame=requestAnimationFrame(tick)
 }
 function next(){
  $('round').textContent='Fierberea '+(round+1)+' din 3'
- center=[50,72,31][round]
- radius=18-round*3
+ center=[45,68,31][round]
+ radius=(required===3?[9,8,7]:required===2?[12,10,9]:[18,15,12])[round]
  $('zone').style.left=center-radius+'%'
  $('zone').style.width=radius*2+'%'
- begin=performance.now()+200
+ $('target').textContent=required?'Reușite '+hits+' / '+required+' · '+(required===3?'Maestru':'Avansat'):'Reușite '+hits+' / 3 · Probă opțională'
+ begin=performance.now()+240
  tick(begin)
 }
-$('start').onclick=()=>{
+function beginBrew(){
+ if(chosen.size!==3)return
+ cancelAnimationFrame(frame)
+ recipe=recipes.find(([,ids])=>ids.every(i=>chosen.has(i)))
+ required=difficulty(recipe)
  hits=round=0
- if(reduced){finish(true);return}
+ taps=[]
+ if(reduced&&!required){finish(true);return}
  show('timing')
  $('msg').textContent='Controlează focul'
+ $('timing').classList.remove('failed')
+ $('meter').classList.toggle('static',reduced)
+ $('instructions').textContent=reduced?'Apasă când apare „Acum!”.':'Apasă când acul ajunge în zona verde.'
+ $('skip').textContent=required?'Schimbă ingredientele':'Încheie fără probă'
+ $('hit').textContent='Prinde momentul'
  $('hit').focus({preventScroll:true})
  next()
+ $('hit').scrollIntoView?.({block:'nearest'})
 }
-$('hit').onclick=()=>{
+$('start').onclick=beginBrew
+function hit(){
+ if($('timing').hidden)return
+ if($('timing').classList.contains('failed')){beginBrew();return}
  if(performance.now()<begin)return
  cancelAnimationFrame(frame)
+ taps.push(position)
  const good=Math.abs(position-center)<=radius
  if(good)hits++
  bounce()
  $('msg').textContent=good?'Perfect!':'Ai ratat zona verde'
- if(++round===3)finish(false)
+ round++
+ if(hits+3-round<required){
+  $('timing').classList.add('failed')
+  $('msg').textContent='Poțiunea a eșuat!'
+  $('round').textContent=hits+' din '+required+' reușite necesare'
+  $('instructions').textContent='Am păstrat ingredientele. Mai încearcă o dată!'
+  $('hit').textContent='Reîncearcă fierberea'
+  return
+ }
+ if(round===3)finish(false)
  else next()
 }
-$('skip').onclick=()=>finish(true)
+$('hit').onclick=hit
+$('skip').onclick=()=>{
+ if(!required){finish(true);return}
+ cancelAnimationFrame(frame)
+ show('pick');update()
+}
 function finish(skip){
  cancelAnimationFrame(frame)
- const secret=recipes.find(([,ids])=>ids.every(i=>chosen.has(i)))
+ if(required&&(skip||hits<required))return
+ const secret=recipe
+ if(secret&&required)proof.set(secret,taps)
  const fresh=secret&&!found.has(secret)&&(!server||server.playing)
  if(secret&&(!server||server.playing)){found.add(secret);sync()}
  update()

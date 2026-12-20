@@ -38,7 +38,7 @@ window.mountBarMap=(pane,key)=>{
     <dt><a href="/jocuri/duel/">Duelul vrăjitorilor</a> <span>max. 50 p.</span></dt>
     <dd>Provoacă un invitat din altă casă. Deschideți amândoi duelul. După acceptare, primul care trasează corect vraja câștigă 5 puncte.</dd>
     <dt><a href="/meniu/laborator/">Laboratorul de poțiuni</a> <span>max. 60 p.</span></dt>
-    <dd>Descoperă cele 9 rețete secrete și 6 băuturi din meniu. Cartea completă aduce 10 puncte casei tale, o singură dată de persoană. Poți lua ingrediente de pe rafturi diferite.</dd>
+    <dd>Descoperă cele 9 rețete secrete și 6 băuturi din meniu. Cartea completă aduce 10 puncte casei tale, o singură dată de persoană. Prinde zona verde de 2 ori din 3 la rețetele avansate și de 3 ori din 3 la Elixirul de la miezul nopții.</dd>
     <dt>Bila aurie <span>max. 45 p.</span></dt>
     <dd>Când vezi bila înaripată pe ecran, atinge-o în 8 secunde. Primești 5 puncte pe captură, până la 3 capturi de persoană.</dd>
    </dl>
