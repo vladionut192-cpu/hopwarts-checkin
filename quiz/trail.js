@@ -59,7 +59,7 @@ window.mountBarMap=(pane,key)=>{
     <dt>Poștă</dt><dd>Trimite o urare semnată sau anonimă. Atinge sigiliul ca să citești o scrisoare. O poți salva, șterge sau, dacă e semnată, îi poți răspunde.</dd>
     <dt><a href="/muzica/">Gramofonul fermecat</a></dt><dd>Propune o piesă prin titlu sau link și votează propunerile celorlalți.</dd>
     <dt><a href="/meniu/">Poțiuni</a></dt><dd>Explorează desenele cocktailurilor. În <a href="/meniu/laborator/">Laborator</a>, combină 3 ingrediente, reglează focul și botează poțiunea. Descoperă rețete ca să deblochezi ingrediente. Jocul e virtual și nu trimite comenzi la bar.</dd>
-    <dt>Surprize pe ecran</dt><dd>Poți activa sunetul din aplicație. Dacă ecranul îngheață, unește stelele. Dacă se stinge lumina, desenează Lumos.</dd>
+    <dt>Surprize pe ecran</dt><dd>Dacă ecranul îngheață, unește stelele. Dacă se stinge lumina, desenează Lumos.</dd>
     <dt>Capsula timpului</dt><dd>După miezul nopții, intră din Pașaport, confirmă adresa de e-mail și scrie-ți un mesaj pentru 31 decembrie 2027.</dd>
    </dl>
   </details>

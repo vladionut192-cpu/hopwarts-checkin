@@ -17,28 +17,6 @@ const chosen=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').ma
 const read=key=>{try{return localStorage.getItem('lab-'+key)}catch{}}
 const write=(key,val)=>{try{localStorage.setItem('lab-'+key,val)}catch{}}
 const found=new Set(secrets.filter((_,i)=>read('recipe-'+i)))
-let sound=read('sound')!=='off',audio
-function note(f,delay=0,duration=.22,end=f){
- if(!sound)return
- try{
-  audio??=new (window.AudioContext||window.webkitAudioContext)()
-  if(audio.state==='suspended')audio.resume().catch(()=>{})
-  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay
-  o.frequency.setValueAtTime(f,t)
-  o.frequency.exponentialRampToValueAtTime(end,t+duration)
-  g.gain.setValueAtTime(.0001,t)
-  g.gain.exponentialRampToValueAtTime(.09,t+.012)
-  g.gain.exponentialRampToValueAtTime(.0001,t+duration)
-  o.connect(g).connect(audio.destination)
-  o.start(t);o.stop(t+duration)
- }catch{}
-}
-function speaker(){
- $('sound').setAttribute('aria-pressed',String(sound))
- $('waves').setAttribute('d',sound?'M15 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6')
-}
-speaker()
-$('sound').onclick=()=>{sound=!sound;write('sound',sound?'on':'off');speaker();note(660)}
 const names=ids=>ids.map(i=>ingredients[i][0]).join(' · ')
 // The original sprite set reserved files 12–15 for the laboratory props.
 const basic=12,final=secrets.at(-1)
@@ -54,8 +32,8 @@ function shelf(value){
  $('rare').setAttribute('aria-pressed',String(rare))
  for(const [i,b] of [...$('ingredients').children].entries())b.hidden=(i>=basic)!==rare
 }
-$('base').onclick=()=>{shelf(false);note(390)}
-$('rare').onclick=()=>{shelf(true);note(520)}
+$('base').onclick=()=>{shelf(false)}
+$('rare').onclick=()=>{shelf(true)}
 function hint(recipe){
  const locked=missing(recipe)
  return locked.length?'Mai întâi deblochează: '+names(locked)+'.':recipe[2]
@@ -74,7 +52,6 @@ function track(recipe){
 const flask=art(14),paper=new Image()
 paper.src='/assets/pergament.webp'
 $('book').onclick=()=>{
- note(410);note(615,.1)
  $('list').replaceChildren()
  for(const recipe of secrets){
   const [name,ids]=recipe,entry=document.createElement('article'),title=document.createElement('strong')
@@ -141,13 +118,12 @@ ingredients.forEach(([name],i)=>{
  b.append(img,name)
  b.onclick=()=>{
   if(!unlocked(i)){
-   track(secrets[i-basic]);note(290,0,.2,210)
+   track(secrets[i-basic])
    return
   }
   b.classList.remove('new')
-  if(chosen.delete(i))note(330,0,.15,150)
-  else if(chosen.size<3){
-   chosen.add(i);fly(img);note(250+i*25,0,.19,620+i*36);note(160,.35,.13,390)
+  if(!chosen.delete(i)&&chosen.size<3){
+   chosen.add(i);fly(img)
   }
   update()
  }
@@ -174,7 +150,6 @@ function next(){
  tick(begin)
 }
 $('start').onclick=()=>{
- note(210,0,.32,600)
  hits=round=0
  if(reduced){finish(true);return}
  show('timing')
@@ -187,7 +162,6 @@ $('hit').onclick=()=>{
  cancelAnimationFrame(frame)
  const good=Math.abs(position-center)<=radius
  if(good)hits++
- note(good?660:220,0,.24,good?990:110)
  bounce()
  $('msg').textContent=good?'Perfect!':'Ai ratat zona verde'
  if(++round===3)finish(false)
@@ -212,7 +186,6 @@ function finish(skip){
    const i=newIngredient
    reward.append(icon(i),'Ai deblocat ingredientul „'+ingredients[i][0]+'”')
   }
-  note(1046,.52,.65)
  }
  $('again').textContent=fresh&&secret!==final?'Vezi ingredientele rare':'Prepară altă poțiune'
  $('pot').firstElementChild.alt='Poțiune'
@@ -222,7 +195,6 @@ function finish(skip){
  $('grade').textContent=skip?'Poțiunea e gata!':['Fum de ucenic','Abur fermecat','Esență rară','Elixir perfect'][hits]+' · '+hits+'/3'
  $('formula').textContent=names([...chosen])
  $('title').value=secret?secret[0]:'Elixir de '+ingredients[[...chosen][0]][0].toLowerCase()
- ;[392,494,587,784].forEach((v,i)=>note(v,.11*i,.45))
  bounce()
  render()
 }
@@ -233,7 +205,7 @@ $('again').onclick=()=>{
  show('pick');$('brew').hidden=false
  $('pot').firstElementChild.alt='Cazan'
  $('pot').firstElementChild.src='art/12.webp'
- update();note(330)
+ update()
 }
 const canvas=document.createElement('canvas')
 canvas.width=840;canvas.height=1050

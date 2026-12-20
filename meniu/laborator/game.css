@@ -11,7 +11,7 @@
 #lab img{display:block;max-width:100%;user-select:none;pointer-events:none}
 .top,.stage{display:grid;align-items:center;justify-items:center}
 .top{grid-template-columns:44px 1fr 44px;border-bottom:3px double #81431780;padding-bottom:7px}
-#lab .top a,#lab #sound{width:44px;font:26px Georgia;border:1px solid #834e3277;border-radius:50%}
+#lab .top a{width:44px;font:26px Georgia;border:1px solid #834e3277;border-radius:50%}
 .top small,#lab label{font:700 10px Georgia;letter-spacing:.17em;text-transform:uppercase;color:var(--ruby)}
 #lab h1{font-size:clamp(19px,6.35vw,34px);margin:0}
 .stage{grid-template-columns:1fr 2fr 1fr;position:relative;margin:9px auto 4px}

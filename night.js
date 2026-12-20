@@ -71,40 +71,13 @@ window.night=(()=>{
 ;(()=>{
  if(sessionStorage.hostKey||window.self!==window.top||/tv|asteptare/.test(location.search))return
  const css=document.createElement('link')
- css.rel='stylesheet';css.href='/afterdark.css?v=1';document.head.append(css)
+ css.rel='stylesheet';css.href='/afterdark.css?v=2';document.head.append(css)
  const still=matchMedia('(prefers-reduced-motion: reduce)')
- let audio,enabled=localStorage.hopSound==='yes',panel,active,skew=0,loop,previous
+ let panel,active,skew=0,loop,previous
  const key='hop-party-'+(night.demo?'test':'live')
- function unlock(){
-  try{
-   if(!enabled)return
-   audio??=new AudioContext()
-   if(audio.state==='suspended')audio.resume().catch(()=>{})
-  }catch{}
- }
- document.addEventListener('pointerdown',unlock,{passive:true})
  window.charm=function(kind){
   if(document.hidden)return
   if(['win','fail','mail'].includes(kind))navigator.vibrate?.(kind==='fail'?[18,42,18]:28)
-  if(!enabled||audio?.state!=='running')return
-  if(kind==='page'){
-   const buffer=audio.createBuffer(1,Math.floor(audio.sampleRate*.23),audio.sampleRate)
-   const samples=buffer.getChannelData(0)
-   let last=0
-   for(let i=0;i<samples.length;i++){
-    last=last*.77+(Math.random()-.5)*.032
-    samples[i]=last*Math.sin(Math.PI*i/samples.length)
-   }
-   const paper=audio.createBufferSource();paper.buffer=buffer;paper.connect(audio.destination);paper.start()
-  }
-  const notes={mail:[620,470,620],win:[659,988,1318],fail:[170,122],coin:[1200,1680],page:[392,587]}
-  for(const [k,hz] of (notes[kind]||notes.page).entries()){
-   const t=audio.currentTime+k*.085,osc=audio.createOscillator(),gain=audio.createGain()
-   osc.frequency.value=hz;osc.type='sine'
-   if(kind==='mail')osc.frequency.exponentialRampToValueAtTime(hz*.63,t+.24)
-   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.055,t+.016);gain.gain.exponentialRampToValueAtTime(.0001,t+.4)
-   osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+.42)
-  }
  }
  function sparks(){
   if(still.matches||document.hidden||!document.body)return
@@ -119,13 +92,6 @@ window.night=(()=>{
  document.addEventListener('DOMContentLoaded',()=>{
   const post=document.querySelector('#dock [data-page="post"]')
   if(post&&Number(sessionStorage.hopUnread)>0)post.dataset.unread=sessionStorage.hopUnread
-  const area=document.querySelector('#passPane')||(night.player()&&document.querySelector('.games'))
-  if(area){
-   const b=document.createElement('button');b.className='soundSwitch';b.type='button'
-   function sync(){b.textContent=enabled?'♫ Sunet activ':'♫ Pornește sunetul';b.setAttribute('aria-pressed',String(enabled))}
-   b.onclick=()=>{enabled=!enabled;localStorage.hopSound=enabled?'yes':'no';sync();unlock();window.charm('page')}
-   sync();area.append(b)
-  }
   if(location.pathname==='/seara/'){
    const f=()=>{if(!document.hidden&&navigator.onLine)for(const src of ['/quiz/bar.svg?v=2','/quiz/taverna.webp','/gringotts/depths.webp','/assets/owl.webp','/clasament/medalioane.webp']){const img=new Image();img.fetchPriority='low';img.src=src}}
    if(!navigator.connection?.saveData)setTimeout(f,3000)
@@ -133,7 +99,7 @@ window.night=(()=>{
   sparks()
  })
  document.addEventListener('click',ev=>{
-  if(ev.target.closest('#dock a')){window.charm('page');sparks()}
+  if(ev.target.closest('#dock a')){sparks()}
  })
  function close(remember){
   if(remember&&active)sessionStorage[key]=String(active.start)
@@ -147,7 +113,7 @@ window.night=(()=>{
   title.textContent={message:'Mesajul Directorului',rain:'Ploaia de aur',frost:'Înghețul umbrelor',eclipse:'Eclipsă'}[a.kind]
   box.querySelector('button').onclick=()=>close(true)
   box.oncancel=e=>{e.preventDefault();close(true)}
-  document.body.append(box);box.showModal();window.charm('page')
+  document.body.append(box);box.showModal()
   if(a.kind==='message'){desc.textContent=a.text;return}
   if(a.kind==='rain'){
    let n=0,last=0
@@ -159,7 +125,7 @@ window.night=(()=>{
     last=t
     const coin=document.createElement('button');coin.className='goldDrop';coin.textContent='✦';coin.setAttribute('aria-label','Prinde moneda')
     coin.style.left=(5+Math.random()*75)+'%';coin.style.top=(still.matches?28+Math.random()*57:23)+'%'
-    coin.onclick=()=>{n++;coin.remove();window.charm('coin')}
+    coin.onclick=()=>{n++;coin.remove()}
     box.append(coin);setTimeout(()=>coin.remove(),2400)
    }
    step();loop=setInterval(step,100);return
@@ -176,7 +142,6 @@ window.night=(()=>{
   function hit(i){
    if(k!==i)return
    field.querySelectorAll('button')[k++].classList.add('lit')
-   window.charm('coin')
    if(k===points.length){
     box.classList.add('cleared');desc.textContent=frost?'Gheața s-a spart!':'Lumos!'
     window.charm('win');setTimeout(()=>{if(panel===box)close(true)},1000)
