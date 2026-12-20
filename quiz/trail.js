@@ -28,7 +28,7 @@ window.mountBarMap=(pane,key)=>{
    <div class="notice">Punctele tale se adună în <a href="/clasament/">Cupa Caselor</a>. Limitele de mai jos sunt pentru întreaga casă.</div>
    <dl>
     <dt>Quizul Caselor <span>max. 100 p.</span></dt>
-    <dd>Deschide Pașaportul. Fiecare casă răspunde de 4 ori. În 10 secunde, celelalte trei case aleg domeniul, fiecare cu un vot decis de membrii ei. La egalitate sau fără vot decide ordinea trasă la sorți. După numărătoare, doar casa la rând are 6 secunde să răspundă. Prima alegere a fiecăruia e definitivă. Varianta cu cele mai multe voturi aduce +25 p. dacă e corectă sau −15 p. dacă e greșită. Egalitatea sau lipsa răspunsurilor înseamnă 0 p.</dd>
+    <dd>Deschide Pașaportul. Fiecare casă răspunde de 4 ori. În 10 secunde, celelalte trei case aleg domeniul, fiecare cu un vot decis de membrii ei. La egalitate sau fără vot decide ordinea trasă la sorți. După numărătoare, doar casa la rând are 8 secunde să răspundă. Prima alegere a fiecăruia e definitivă. Varianta cu cele mai multe voturi aduce +25 p. dacă e corectă sau −15 p. dacă e greșită. Egalitatea sau lipsa răspunsurilor înseamnă 0 p.</dd>
     <dt><a href="/jocuri/gringotts/">Gringotts</a> <span>max. 150 p.</span></dt>
     <dd>Căutați patru cifre în bar și în aplicație. Folosiți fiecare cifră o dată, inclusiv zero la început dacă e cazul. O greșeală blochează casa 5 secunde. Un coleg deschide seiful pentru toți. În ordinea reușitei, casele câștigă 150, 100, 75 și 50 de puncte.</dd>
     <dt><a href="/album/">Albumul vrăjitorilor</a> <span>max. 60 p.</span></dt>
