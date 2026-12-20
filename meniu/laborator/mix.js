@@ -1,7 +1,8 @@
 ;(()=>{
 const $=id=>document.getElementById(id)
 const ingredients=[['Hibiscus',343],['Lime',93],['Ienupăr',237],['Mentă',161],['Portocală',26],['Miere',42],['Coriandru',61],['Piper roz',325],['Cardamom',121],['Gin',200],['Rom',31],['Vodcă',260],
- ['Chili',3],['Lavandă',267],['Scorțișoară',23],['Rodie',351],['Anason',35],['Mure',285],['Fagure de aur',43],['Cristal',190]]
+ ['Chili',3],['Lavandă',267],['Scorțișoară',23],['Rodie',351],['Anason',35],['Mure',285],['Fagure de aur',43],['Cristal',190],
+ ['Cola',21],['Apă',198],['Gheață',188],['Apă tonică',95],['Portocală roșie',3],['Hamei',86],['Malț',41],['Struguri',287],['Stejar',24],['Drojdie',44],['Lămâie',55],['Bule',185]]
 const secrets=[
  ['Sărutul dragonului',[0,5,7],'Floare roșie, dulceață din stup și boabe roz.'],
  ['Roua pădurii',[1,2,3],'Citrice verzi, boabe albastre și frunze răcoritoare.'],
@@ -13,30 +14,87 @@ const secrets=[
  ['Bruma violetă',[13,15,17],'Flori mov, un fruct cu rubine și boabe negre de pe rug.'],
  ['Elixirul de la miezul nopții',[18,19,4],'Aur din stupul fermecat, un cristal de gheață și un citric portocaliu.']
 ]
+const menu=[
+ ['Felix Felicis',[9,22,23],'Baza de gin, cuburi reci și apă cu bule amărui.','felix-felicis'],
+ ['Amortentia',[11,22,24],'Sticla cu fulg, cuburi înghețate și un citric cu pulpă rubinie.','amortentia'],
+ ['Polyjuice',[1,10,20],'Licoarea piraților, citrice verzi și băutura brună cu pai.','polyjuice'],
+ ['Somnus',[27,28,29],'Ciorchine mov, butoi din lemn și ingredientul care pornește fermentarea.','somnus'],
+ ['Veritaserum',[21,25,26],'Apă simplă, conuri verzi și boabe de orz pentru o bere de poveste.','veritaserum'],
+ ['Wiggenweld',[27,30,31],'Ciorchine mov, citric galben și perle de aer.','wiggenweld']
+]
+const recipes=[...secrets,...menu]
 const chosen=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const read=key=>{try{return localStorage.getItem('lab-'+key)}catch{}}
-const write=(key,val)=>{try{localStorage.setItem('lab-'+key,val)}catch{}}
-const found=new Set(secrets.filter((_,i)=>read('recipe-'+i)))
+const token=window.night?.player?.()
+const found=new Set()
+const registered=new Set()
+let syncing=false,server=null
+// Older versions saved the nine secrets on this device before profiles had recipe books.
+function oldBook(){
+ try{
+  if(window.night?.demo||localStorage.getItem('lab-imported'))return
+  secrets.forEach((r,i)=>{
+   if(localStorage.getItem('lab-recipe-'+i)&&r[1].every(n=>n<12||found.has(secrets[n-12])))found.add(r)
+  })
+ }catch{}
+}
+function status(){
+ const remaining=recipes.length-found.size
+ const goal=remaining?'✦ +10 puncte la 15 rețete · '+remaining+(remaining===1?' rămasă':' rămase'):'✦ Cartea e completă!'
+ $('bonus').textContent=server?.earned?'✦ Ai adus 10 puncte casei tale!':server?.team>=server?.cap?'Casa are deja 60 de puncte · '+(remaining?'Continuă colecția!':'Carte completă!'):!token?'Mod liber · fără puncte':server&&!server.playing?'Jocuri închise · mod liber':!remaining?'Se verifică bonusul…':goal
+}
+async function sync(){
+ if(!token||syncing||night.player()!==token)return
+ syncing=true
+ $('retry').hidden=true
+ try{
+  function merge(v){
+   server=v
+   if(!Array.isArray(v.found))throw Error()
+   for(const i of v.found){registered.add(recipes[i]);found.add(recipes[i])}
+  }
+  if(!server?.playing||!server.found)merge(await night.ask('labState',{token}))
+  if(server.playing){
+   for(const r of found){
+    if(registered.has(r))continue
+    merge(await night.ask('labBrew',{token,ingredients:r[1]}))
+    if(server.gain)window.hopEffect?.('relic')
+   }
+   if(!night.demo)try{localStorage.setItem('lab-imported','yes')}catch{}
+  }
+  if(!$('pick').hidden)update()
+  else counters()
+  status()
+ }catch{
+  $('bonus').textContent='Progres neconfirmat. Reîncearcă înainte să pleci.'
+  $('retry').hidden=false
+ }finally{syncing=false}
+}
+$('retry').onclick=()=>{server=null;sync()}
+window.addEventListener('hopnight',({detail})=>{
+ if(!syncing&&server&&server.playing!==(detail.phase==='games')){server=null;sync()}
+})
+window.addEventListener('online',()=>{if(!$('retry').hidden)sync()})
+oldBook()
 const names=ids=>ids.map(i=>ingredients[i][0]).join(' · ')
 // The original sprite set reserved files 12–15 for the laboratory props.
 const basic=12,final=secrets.at(-1)
-const unlocked=i=>i<basic||found.has(secrets[i-basic])
+const unlocked=i=>i<basic||i>=20||found.has(secrets[i-basic])
 const prize=recipe=>basic+secrets.indexOf(recipe)
 const missing=recipe=>recipe[1].filter(i=>!unlocked(i))
 const icon=i=>art(i<basic?i:i+4)
 const art=i=>{const img=new Image();img.alt='';img.src='art/'+i+'.webp';return img}
-let rare=false,newIngredient=null
-function shelf(value){
- rare=value
- $('base').setAttribute('aria-pressed',String(!rare))
- $('rare').setAttribute('aria-pressed',String(rare))
- for(const [i,b] of [...$('ingredients').children].entries())b.hidden=(i>=basic)!==rare
+let newIngredient=null
+const section=i=>i<basic?'base':i<20?'rare':'barTab'
+function shelf(tab){
+ for(const id of ['base','rare','barTab'])$(id).setAttribute('aria-pressed',String(tab===id))
+ for(const [i,b] of [...$('ingredients').children].entries())b.hidden=section(i)!==tab
 }
-$('base').onclick=()=>{shelf(false)}
-$('rare').onclick=()=>{shelf(true)}
+for(const id of ['base','rare','barTab'])$(id).onclick=()=>shelf(id)
 function hint(recipe){
  const locked=missing(recipe)
- return locked.length?'Mai întâi deblochează: '+names(locked)+'.':recipe[2]
+ if(locked.length)return 'Mai întâi deblochează '+names(locked)+'.'
+ const tabs=[...new Set(recipe[1].map(i=>({base:'De bază',barTab:'Bar',rare:'Rare'})[section(i)]))]
+ return recipe[2]+' ✦ '+tabs.join(' + ')
 }
 function track(recipe){
  $('clue').replaceChildren()
@@ -53,19 +111,29 @@ const flask=art(14),paper=new Image()
 paper.src='/assets/pergament.webp'
 $('book').onclick=()=>{
  $('list').replaceChildren()
- for(const recipe of secrets){
+ for(const recipe of recipes){
+  if(recipe===secrets[0]||recipe===menu[0]){
+   const h=document.createElement('h3')
+   h.textContent=recipe===menu[0]?'Din meniul barului':'Rețetele secrete'
+   $('list').append(h)
+  }
   const [name,ids]=recipe,entry=document.createElement('article'),title=document.createElement('strong')
   title.textContent=(found.has(recipe)?'✦ ':'◇ ')+name
   entry.append(title,found.has(recipe)?names(ids):hint(recipe))
   const badge=document.createElement('div')
   badge.className='prize'
-  if(recipe===final)badge.textContent='✦ Maestru al poțiunilor'
+  if(recipe[3]){
+   const link=document.createElement('a')
+   link.href='/meniu/'+recipe[3]+'/'
+   link.textContent='Vezi băutura din meniu ↗'
+   badge.append(link)
+  }else if(recipe===final)badge.textContent='✦ Maestru al poțiunilor'
   else badge.append(icon(prize(recipe)),ingredients[prize(recipe)][0])
   entry.append(badge)
   if(!found.has(recipe)&&!missing(recipe).length&&!$('pick').hidden){
    const pin=document.createElement('button')
    pin.textContent='Păstrează indiciul'
-   pin.onclick=()=>{track(recipe);shelf(ids.every(i=>i>=basic));$('pages').close()}
+   pin.onclick=()=>{track(recipe);shelf(section(ids.find(i=>!chosen.has(i))??ids[0]));$('pages').close()}
    entry.append(pin)
   }
   $('list').append(entry)
@@ -74,6 +142,10 @@ $('book').onclick=()=>{
  $('pages').scrollTop=0
 }
 $('close').onclick=()=>$('pages').close()
+function counters(){
+ $('total').textContent=ingredients.slice(12,20).filter((_,n)=>unlocked(n+basic)).length+' / 8'
+ $('count').textContent=found.size+' / '+recipes.length
+}
 function update(){
  const ids=[...chosen]
  const hue=ids.reduce((v,i)=>v+ingredients[i][1],0)%360
@@ -84,8 +156,7 @@ function update(){
   slot.append(n<ids.length?icon(ids[n]):'✧')
   $('slots').append(slot)
  }
- $('total').textContent=ingredients.slice(basic).filter((_,n)=>unlocked(n+basic)).length+' / '+(ingredients.length-basic)
- $('count').textContent=found.size+' / '+secrets.length
+ counters()
  $('msg').textContent=['Alege 3 ingrediente','Mai alege 2 ingrediente','Încă un ingredient','Cazanul e pregătit!'][ids.length]
  $('start').disabled=ids.length!==3
  for(const [i,b] of [...$('ingredients').children].entries()){
@@ -129,7 +200,9 @@ ingredients.forEach(([name],i)=>{
  }
  $('ingredients').append(b)
 })
-shelf(false)
+const requested=menu.find(r=>r[3]===new URLSearchParams(location.search).get('reteta'))
+shelf(requested?section(requested[1][0]):'base')
+if(requested)track(requested)
 let frame,round,hits,begin,center,radius,position
 function show(step){
  for(const id of ['pick','timing','result'])$(id).hidden=id!==step
@@ -170,28 +243,32 @@ $('hit').onclick=()=>{
 $('skip').onclick=()=>finish(true)
 function finish(skip){
  cancelAnimationFrame(frame)
- const secret=secrets.find(([,ids])=>ids.every(i=>chosen.has(i)))
- const fresh=secret&&!found.has(secret)
- if(secret){found.add(secret);write('recipe-'+secrets.indexOf(secret),'1')}
+ const secret=recipes.find(([,ids])=>ids.every(i=>chosen.has(i)))
+ const fresh=secret&&!found.has(secret)&&(!server||server.playing)
+ if(secret&&(!server||server.playing)){found.add(secret);sync()}
  update()
  show('result')
  track(null)
  const reward=$('reward')
  reward.replaceChildren()
- newIngredient=fresh&&secret!==final?prize(secret):null
+ newIngredient=fresh&&!secret[3]&&secret!==final?prize(secret):null
  reward.hidden=!fresh
  if(fresh){
-  if(secret===final)reward.textContent='✦ Maestru al poțiunilor · 9 / 9 ✦'
+  if(secret[3]){
+   const drink=new Image()
+   drink.src='/meniu/art/'+secret[3]+'.webp';drink.alt=''
+   reward.append(drink,secret[0]+' · din meniul barului')
+  }else if(secret===final)reward.textContent='✦ Maestru al poțiunilor · 9 / 9 secrete ✦'
   else {
    const i=newIngredient
    reward.append(icon(i),'Ai deblocat ingredientul „'+ingredients[i][0]+'”')
   }
  }
- $('again').textContent=fresh&&secret!==final?'Vezi ingredientele rare':'Prepară altă poțiune'
+ $('again').textContent=newIngredient!==null?'Vezi ingredientele rare':'Prepară altă poțiune'
  $('pot').firstElementChild.alt='Poțiune'
  $('pot').firstElementChild.src=flask.src
  $('brew').hidden=true
- $('msg').textContent=fresh?'Rețetă secretă descoperită!':secret?secret[0]:'Creație proprie'
+ $('msg').textContent=fresh?'Rețetă descoperită!':secret?secret[0]:'Creație proprie'
  $('grade').textContent=skip?'Poțiunea e gata!':['Fum de ucenic','Abur fermecat','Esență rară','Elixir perfect'][hits]+' · '+hits+'/3'
  $('formula').textContent=names([...chosen])
  $('title').value=secret?secret[0]:'Elixir de '+ingredients[[...chosen][0]][0].toLowerCase()
@@ -200,7 +277,7 @@ function finish(skip){
 }
 $('again').onclick=()=>{
  chosen.clear()
- shelf(newIngredient!==null)
+ shelf(newIngredient!==null?'rare':'base')
  for(const [i,b] of [...$('ingredients').children].entries())b.classList.toggle('new',i===newIngredient)
  show('pick');$('brew').hidden=false
  $('pot').firstElementChild.alt='Cazan'
@@ -236,4 +313,6 @@ $('title').oninput=()=>{
 $('save').onclick=()=>{clearTimeout(redraw);render()}
 for(const img of [paper,flask])img.onload=()=>{if(!$('result').hidden)render()}
 update()
+status()
+sync()
 })()

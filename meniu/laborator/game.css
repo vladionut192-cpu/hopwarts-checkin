@@ -90,3 +90,11 @@
  @keyframes unseal{0%{transform:scale(.3) rotate(-24deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
 }
 @media(max-height:800px){#lab{--icon:clamp(34px,6.1svh,49px)}}
+#lab #bonus{font:600 14px/1.35 system-ui;color:#ffe4a0;background:#100b08db;border:1px solid #d5ab5966;border-radius:8px;padding:7px 4px;margin:6px auto}
+#lab #retry{color:#fff3ce;background:#641c12;padding:6px 12px;margin:auto;text-decoration:underline}
+#lab #ingredients button{min-width:0;overflow-wrap:anywhere}
+#lab #shelves button{min-height:44px;font-size:clamp(15px,4.4vw,18px)}
+#lab #shelves #rare{flex:1.35}
+#lab #list a{color:#6b2617}
+#lab #list h3{margin:18px auto 6px;font-size:24px;color:var(--ruby)}
+#lab #ingredients button[hidden]{display:none}

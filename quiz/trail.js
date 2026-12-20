@@ -37,6 +37,8 @@ window.mountBarMap=(pane,key)=>{
     <dd>Pornește din punctul auriu și trasează simbolul fără să ridici degetul. Fiecare dintre cele 12 vrăji îți aduce 1 punct la prima reușită. Poți exersa oricât.</dd>
     <dt><a href="/jocuri/duel/">Duelul vrăjitorilor</a> <span>max. 50 p.</span></dt>
     <dd>Provoacă un invitat din altă casă. Deschideți amândoi duelul. După acceptare, primul care trasează corect vraja câștigă 5 puncte.</dd>
+    <dt><a href="/meniu/laborator/">Laboratorul de poțiuni</a> <span>max. 60 p.</span></dt>
+    <dd>Descoperă cele 9 rețete secrete și 6 băuturi din meniu. Cartea completă aduce 10 puncte casei tale, o singură dată de persoană. Poți lua ingrediente de pe rafturi diferite.</dd>
     <dt>Bila aurie <span>max. 45 p.</span></dt>
     <dd>Când vezi bila înaripată pe ecran, atinge-o în 8 secunde. Primești 5 puncte pe captură, până la 3 capturi de persoană.</dd>
    </dl>
