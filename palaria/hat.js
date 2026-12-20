@@ -181,6 +181,23 @@ function formName(){
  }
 }
 let hold=0,scene='',fire=0
+// Align each expression to the server clock even when the TV joins mid-announcement.
+let shot=null,shotAt=null
+function expression(id,at,ms){
+ const next=id?$(id):null
+ if(next!==shot||at!==shotAt){
+  if(shot){shot.pause();shot.classList.remove('on')}
+  shot=next
+  shotAt=at
+  if(shot&&!shot.error){
+   shot.currentTime=Math.max(0,ms/1000)
+   shot.play().catch(()=>{})
+  }
+ }
+ const ready=!!shot&&!shot.error&&!shot.paused&&shot.readyState>=2
+ if(shot)shot.classList.toggle('on',ready)
+ return ready
+}
 function lipSync(visible,speaking){
  const talk=$('hatTalk'),idle=$('hatIdle')
  if(!visible){$('figure').classList.remove('talking');if(!talk.paused)talk.pause();if(!idle.paused)idle.pause();hold=0;return}
@@ -225,10 +242,16 @@ function tick(){
  if(changed&&thinking)formName()
  $('figure').classList.toggle('thinking',thinking)
  document.body.classList.toggle('suspense',thinking&&elapsed>3200)
- lipSync(!$('figure').hidden&&!reveal,thinking||intro)
+ const verdictShot=active&&elapsed>=3200&&elapsed<5900
+ const funny=thinking&&n%3===0&&elapsed>=0&&elapsed<3200
+ const suspense=thinking&&elapsed<0
+ const acting=expression(verdictShot?'hatVerdict':funny?'hatFunny':suspense?'hatSuspense':null,
+  at,verdictShot?elapsed-3200:suspense?elapsed+1200:elapsed)
+ const medal=reveal&&(!acting||!$('crest').hidden)
+ lipSync(!$('figure').hidden&&!medal,!acting&&(thinking||intro))
  $('verdict').textContent=end?(age<4000?'Destinele au fost pecetluite.':'Cupa Caselor'):reveal?H[h]:''
- $('crest').hidden=!reveal
- $('hatLive').hidden=reveal
+ $('crest').hidden=!medal
+ $('hatLive').hidden=medal
  if(reveal){if(document.body.dataset.house!==String(h))document.body.dataset.house=h}
  else delete document.body.dataset.house
  if(reveal&&lastHouse!==at){

@@ -68,3 +68,6 @@ body:not([data-house]) #sparks{visibility:hidden}
 body[data-scene=thinking] #sparks{visibility:visible}
 #hall:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 68%,#afdbff20,transparent 32%),radial-gradient(ellipse at 70% 70%,#ffe4ba15,transparent 28%);animation:mist 12s ease-in-out infinite alternate}
 @keyframes mist{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+
+#hatLive .expression{opacity:0;transition:opacity .15s ease}
+#hatLive .expression.on{opacity:1}

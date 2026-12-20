@@ -7,13 +7,16 @@
 #songTV span{font:clamp(15px,1.6vw,32px) Georgia}
 @media(prefers-reduced-motion:no-preference){#songTV{animation:songIn .5s ease-out}@keyframes songIn{from{opacity:0;bottom:4vh}}}
 </style>
-<link rel="stylesheet" href="/tv/stage.css?v=1">
+<link rel="stylesheet" href="/tv/stage.css?v=2">
 <div id="hall" aria-hidden="true"><div id="candles"></div></div>
 <div id="aura" aria-hidden="true"></div><div id="sparks" aria-hidden="true"></div>
 <p id="access" role="status">Verificăm accesul…</p>
 <aside id="songTV" hidden><img src="/muzica/gramofon.webp" alt=""><div><small>♫ Se aude acum</small><b></b><span></span></div></aside>
 <main hidden>
-<section hidden id="quizTV"></section><iframe id="cupTV" hidden src="about:blank" title="Cupa Caselor"></iframe><div id="figure"><div id="hatLive" role="img" aria-label="Pălăria magică"><video id="hatIdle" src="/palaria/video/asteapta.mp4" poster="/palaria/video/poster.jpg" muted loop autoplay playsinline preload="auto"></video><video id="hatTalk" src="/palaria/video/vorbeste.mp4" muted loop playsinline preload="auto"></video></div><img id="crest" hidden alt=""></div>
+<section hidden id="quizTV"></section><iframe id="cupTV" hidden src="about:blank" title="Cupa Caselor"></iframe><div id="figure"><div id="hatLive" role="img" aria-label="Pălăria magică"><video id="hatIdle" src="/palaria/video/asteapta.mp4" poster="/palaria/video/poster.jpg" muted loop autoplay playsinline preload="auto"></video><video id="hatTalk" src="/palaria/video/vorbeste.mp4" muted loop playsinline preload="auto"></video>
+<video class="expression" id="hatSuspense" src="/palaria/video/suspans.mp4" muted playsinline preload="auto"></video>
+<video class="expression" id="hatFunny" src="/palaria/video/reactie.mp4" muted playsinline preload="auto"></video>
+<video class="expression" id="hatVerdict" src="/palaria/video/verdict.mp4" muted playsinline preload="auto"></video></div><img id="crest" hidden alt=""></div>
 <img hidden id="opening" src="/clasament/revelion.svg" alt="Revelion Hopwarts">
 <div id="banners" hidden aria-hidden="true"></div>
 <h1 id="name">Pălăria magică</h1>
@@ -26,4 +29,4 @@
 <button id="sound">Activează vocea pe TV</button><button id="intro" hidden>Introducere</button><button id="replay" hidden>Repetă anunțul</button><button id="full">Ecran complet</button>
 </div></section>
 <nav><a href="/clasament/">Cupa Caselor</a> · <a href="/seara/">Panoul gazdei</a></nav></main>
-<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=19"></script></html>
+<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=20"></script></html>
