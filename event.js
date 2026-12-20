@@ -27,6 +27,12 @@ function connect(operation,render,options={}){
   finally{busy=false;if(queued){const next=queued;queued=null;refresh(...next)}}
  }
  refresh()
- setInterval(()=>{if(!document.hidden)refresh()},1400)
+ async function poll(){
+  if(!document.hidden)await refresh()
+  const q=state?.question
+  const stop=q?.stage==='vote'?q.voteEnd:q?.stage==='wait'?q.start:q?.end
+  setTimeout(poll,q&&q.stage!=='done'&&!document.hidden?Math.min(1200,Math.max(100,stop-Date.now()-offset+15)):1400)
+ }
+ setTimeout(poll,1400)
  return refresh
 }

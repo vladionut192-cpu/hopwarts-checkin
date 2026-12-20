@@ -143,9 +143,26 @@ function draw(v){
   $('quizTV').hidden=!v.question
   if(v.question){
    const q=v.question
-   $('quizTV').innerHTML='<small>Quiz · '+(q.i+1)+' / 15</small><h1></h1><h2></h2>'
-   $('quizTV').querySelector('h1').textContent=q.text
-   $('quizTV').querySelector('h2').textContent=q.answer||''
+   const tv=$('quizTV'),done=q.stage==='done'
+   tv.replaceChildren()
+   const line=(tag,text,parent=tv)=>{
+    const el=document.createElement(tag)
+    el.textContent=text
+    parent.append(el)
+    return el
+   }
+   line('small','Runda '+(q.i+1)+' / '+q.total+'  ✦  Răspunde '+H[q.target])
+   if(!done)line('b','').id='tvTime'
+   if(q.category)line('small',q.category)
+   line('h1',q.stage==='vote'?'Trei case aleg domeniul':q.stage==='wait'?'Pregătiți-vă!':q.question)
+   const grid=line('div','')
+   for(const [i,v] of (q.choices||[]).entries()){
+    const item=line('p','ABCD'[i]+' · '+v+(done?'  ('+q.votes[i]+')':''),grid)
+    if(i===q.right){item.className='correct';item.textContent+=' ✓'}
+    else if(i===q.winner)item.className='incorrect'
+   }
+   if(done)line('h2',(q.winner==null?(q.received?'Egalitate':'Fără răspuns'):H[q.target]+' a ales '+'ABCD'[q.winner])+' · '+(q.delta>0?'+':'')+q.delta+' p.')
+
   }
   night.update(v.event,v.now,v.scores)
  }
@@ -213,6 +230,11 @@ function lipSync(visible,speaking){
 }
 function tick(){
  if(!state)return
+ if(state.question&&$('tvTime')){
+  const q=state.question
+  const stop=q.stage==='vote'?q.voteEnd:q.stage==='wait'?q.start:q.end
+  $('tvTime').textContent=Math.max(0,Math.ceil((stop-Date.now()-offset)/1000))+' s'
+ }
  const {n,at,label,h}=state,elapsed=Date.now()+offset-at
  const audible=!state.speaker||state.speaker===device
  const end=finalUntil>0

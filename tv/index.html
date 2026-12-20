@@ -6,6 +6,13 @@
 #songTV b{display:block;color:#ffde9a;font:clamp(22px,3vw,54px)/1.1 Caslon,Georgia;overflow-wrap:anywhere}
 #songTV span{font:clamp(15px,1.6vw,32px) Georgia}
 @media(prefers-reduced-motion:no-preference){#songTV{animation:songIn .5s ease-out}@keyframes songIn{from{opacity:0;bottom:4vh}}}
+#quizTV:not([hidden]){padding:4vh 6vw;gap:2vh;text-align:center;justify-items:center}
+#quizTV small,#tvTime{font:700 3.5vh system-ui;color:#ffd98e}
+#quizTV h1,#quizTV h2{margin:0;font-size:6vh;line-height:1.06}
+#quizTV>div{display:grid;grid-template-columns:repeat(2,1fr);gap:2vh;width:100%}
+#quizTV p{margin:0;padding:2vh 1vw;border:1px solid #deb779;border-radius:1vh;background:#162337;font:600 3.7vh/1.2 system-ui}
+#quizTV p:last-child:nth-child(odd){grid-column:span 2}
+#quizTV p.correct{background:#145337}#quizTV p.incorrect{background:#752933}
 </style>
 <link rel="stylesheet" href="/tv/stage.css?v=2">
 <div id="hall" aria-hidden="true"><div id="candles"></div></div>
@@ -29,4 +36,4 @@
 <button id="sound">Activează vocea pe TV</button><button id="intro" hidden>Introducere</button><button id="replay" hidden>Repetă anunțul</button><button id="full">Ecran complet</button>
 </div></section>
 <nav><a href="/clasament/">Cupa Caselor</a> · <a href="/seara/">Panoul gazdei</a></nav></main>
-<script src="/event.js?v=6"></script><script src="/palaria/hat.js?v=20"></script></html>
+<script src="/event.js?v=7"></script><script src="/palaria/hat.js?v=21"></script></html>
