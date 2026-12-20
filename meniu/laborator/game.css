@@ -94,7 +94,7 @@
 #lab #retry{color:#fff3ce;background:#641c12;padding:6px 12px;margin:auto;text-decoration:underline}
 #lab #ingredients button{min-width:0;overflow-wrap:anywhere}
 #lab #shelves button{min-height:44px;font-size:clamp(15px,4.4vw,18px)}
-#lab #shelves #rare{flex:1.35}
+#lab #start:enabled{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2}
 #lab #list a{color:#6b2617}
 #lab #list h3{margin:18px auto 6px;font-size:24px;color:var(--ruby)}
 #lab #ingredients button[hidden]{display:none}

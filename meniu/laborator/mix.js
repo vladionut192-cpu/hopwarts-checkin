@@ -31,6 +31,27 @@ function difficulty(recipe){
  const n=recipes.indexOf(recipe)
  return n===8?3:[6,7,9,10].includes(n)?2:0
 }
+// Keep unconfirmed brews separate per player and rehearsal, without storing credentials.
+const scope=Array.from(token||'').reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261)
+const pendingKey='lab-pending-'+(window.night?.demo?'demo':'live')+'-'+(token?scope:'guest')
+function savePending(){
+ const pending=[...found].filter(r=>!registered.has(r)).map(r=>[recipes.indexOf(r),proof.get(r)])
+ try{
+  if(pending.length)localStorage.setItem(pendingKey,JSON.stringify(pending))
+  else localStorage.removeItem(pendingKey)
+ }catch{}
+}
+function restorePending(){
+ try{
+  for(const [id,taps] of JSON.parse(localStorage.getItem(pendingKey)||'[]')){
+   const r=recipes[id]
+   if(!r||!Number.isInteger(id))continue
+   if(difficulty(r)&&!Array.isArray(taps))continue
+   found.add(r)
+   if(taps)proof.set(r,taps)
+  }
+ }catch{}
+}
 let syncing=false,server=null
 // Older versions saved the nine secrets on this device before profiles had recipe books.
 function oldBook(){
@@ -52,9 +73,10 @@ async function sync(){
  $('retry').hidden=true
  try{
   function merge(v){
+   if(!Array.isArray(v.found)||night.player()!==token)throw Error()
    server=v
-   if(!Array.isArray(v.found))throw Error()
    for(const i of v.found){registered.add(recipes[i]);found.add(recipes[i])}
+   savePending()
   }
   if(!server?.playing||!server.found)merge(await night.ask('labState',{token}))
   if(server.playing){
@@ -65,19 +87,23 @@ async function sync(){
    }
    if(!night.demo)try{localStorage.setItem('lab-imported','yes')}catch{}
   }
-  if(!$('pick').hidden)update()
-  else counters()
   status()
  }catch{
   $('bonus').textContent='Progres neconfirmat. Reîncearcă înainte să pleci.'
   $('retry').hidden=false
- }finally{syncing=false}
+ }finally{
+  syncing=false
+  if(!$('pick').hidden)update()
+  else counters()
+  if($('pages').open)renderBook()
+ }
 }
 $('retry').onclick=()=>{server=null;sync()}
 window.addEventListener('hopnight',({detail})=>{
  if(!syncing&&server&&server.playing!==(detail.phase==='games')){server=null;sync()}
 })
 window.addEventListener('online',()=>{if(!$('retry').hidden)sync()})
+restorePending()
 oldBook()
 const names=ids=>ids.map(i=>ingredients[i][0]).join(' · ')
 // The original sprite set reserved files 12–15 for the laboratory props.
@@ -88,16 +114,16 @@ const missing=recipe=>recipe[1].filter(i=>!unlocked(i))
 const icon=i=>art(i<basic?i:i+4)
 const art=i=>{const img=new Image();img.alt='';img.src='art/'+i+'.webp';return img}
 let newIngredient=null
-const section=i=>i<basic?'base':i<20?'rare':'barTab'
+const section=i=>i>=basic&&i<20?'rare':'base'
 function shelf(tab){
- for(const id of ['base','rare','barTab'])$(id).setAttribute('aria-pressed',String(tab===id))
+ for(const id of ['base','rare'])$(id).setAttribute('aria-pressed',String(tab===id))
  for(const [i,b] of [...$('ingredients').children].entries())b.hidden=section(i)!==tab
 }
-for(const id of ['base','rare','barTab'])$(id).onclick=()=>shelf(id)
+for(const id of ['base','rare'])$(id).onclick=()=>shelf(id)
 function hint(recipe){
  const locked=missing(recipe)
  if(locked.length)return 'Mai întâi deblochează '+names(locked)+'.'
- const tabs=[...new Set(recipe[1].map(i=>({base:'De bază',barTab:'Bar',rare:'Rare'})[section(i)]))]
+ const tabs=[...new Set(recipe[1].map(i=>({base:'De bază',rare:'Rare'})[section(i)]))]
  return recipe[2]+' ✦ '+tabs.join(' + ')
 }
 function track(recipe){
@@ -113,7 +139,7 @@ function track(recipe){
 }
 const flask=art(14),paper=new Image()
 paper.src='/assets/pergament.webp'
-$('book').onclick=()=>{
+function renderBook(){
  $('list').replaceChildren()
  for(const recipe of recipes){
   if(recipe===secrets[0]||recipe===menu[0]){
@@ -149,6 +175,9 @@ $('book').onclick=()=>{
   }
   $('list').append(entry)
  }
+}
+$('book').onclick=()=>{
+ renderBook()
  $('pages').showModal()
  $('pages').scrollTop=0
 }
@@ -156,6 +185,7 @@ $('close').onclick=()=>$('pages').close()
 function counters(){
  $('total').textContent=ingredients.slice(12,20).filter((_,n)=>unlocked(n+basic)).length+' / 8'
  $('count').textContent=found.size+' / '+recipes.length
+ $('heading').textContent='Rețete · '+$('count').textContent
 }
 function update(){
  const ids=[...chosen]
@@ -294,8 +324,8 @@ function finish(skip){
  if(required&&(skip||hits<required))return
  const secret=recipe
  if(secret&&required)proof.set(secret,taps)
- const fresh=secret&&!found.has(secret)&&(!server||server.playing)
- if(secret&&(!server||server.playing)){found.add(secret);sync()}
+ const fresh=secret&&!found.has(secret)
+ if(secret){found.add(secret);savePending();sync()}
  update()
  show('result')
  track(null)
