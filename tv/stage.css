@@ -1,0 +1,70 @@
+html body{padding:0!important;overflow:hidden;background:#06090e;isolation:isolate}
+main{width:100%;height:100svh;max-width:none;padding:0;position:relative}
+#hall,#aura,#sparks,#candles{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#hall{background:linear-gradient(transparent 36%,#05070b26 46%,#040710c9 66%,#040711fa 97%),url('/palaria/sala.webp') center/100% 100%}
+.television :is(#hall,#aura,#sparks),.vigil{display:none}
+#hall:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#0001 10%,#010206ee 90%);opacity:.2;transition:opacity 1.2s}
+.suspense #hall:after{opacity:1}
+#candles{transition:opacity .9s}
+.suspense #candles{opacity:.08}
+#candles i{position:absolute;background:linear-gradient(90deg,#80532b,#ffe4a8,#aa7635);width:.64vh;height:3.3vh;border-radius:.2vh;animation:float 4s ease-in-out var(--delay) infinite alternate}
+#candles i:before{content:'';position:absolute;top:-1.35vh;left:.04vh;width:.55vh;height:1.35vh;border-radius:90% 30% 50% 50%;background:#fffadc;box-shadow:0 0 .45vh .2vh #ffb34e,0 0 2.2vh .85vh #ff8e27ab;animation:flicker .31s var(--delay) infinite alternate}
+@keyframes float{from{transform:scale(var(--size))}to{transform:translateY(-2.2vh) scale(var(--size))}}
+@keyframes flicker{to{opacity:.68;transform:scaleY(.75) skewX(9deg)}}
+body[data-house="0"]{--tone:#eb3616}
+body[data-house="1"]{--tone:#0aea81}
+body[data-house="2"]{--tone:#458eff}
+body[data-house="3"]{--tone:#ffb128}
+#aura{opacity:0;transition:opacity .65s;background:radial-gradient(ellipse at 50% 32%,var(--tone,#98682d),transparent 58%);mix-blend-mode:screen}
+body[data-house] #aura{opacity:.54}
+#figure,#opening,#banners{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);height:44vh;width:min(78vw,78vh)}
+#hatLive,#hatLive video{position:absolute;inset:0;width:100%;height:100%}
+#hatLive{mask-image:radial-gradient(ellipse 42% 60%,#000 66%,transparent 99%);-webkit-mask-image:radial-gradient(ellipse 42% 60%,#000 66%,transparent 99%)}
+#hatLive video{object-fit:contain;filter:brightness(1.25) contrast(1.06)}
+#hatTalk{opacity:0;transition:opacity .1s}
+.talking #hatTalk{opacity:1}
+#figure:has(#crest:not([hidden])){top:29%;width:39vh;height:39vh;perspective:115vh}
+#crest{width:100%;height:100%;object-fit:contain;border-radius:50%;box-shadow:0 0 0 .45vh #fee195,0 0 0 .85vh #6f401c,0 0 5vh var(--tone);animation:coin 1.05s cubic-bezier(.15,.64,.26,1) both}
+#figure:has(#crest:not([hidden])):after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 42%,#fff8 50%,transparent 58%) 160% 0/300% 100%;animation:shine 1.25s .6s both}
+@keyframes shine{to{background-position:-50% 0}}
+@keyframes coin{from{transform:translateZ(-90vh) rotateY(-295deg);opacity:0}70%{transform:translateZ(6vh) rotateY(12deg)}to{transform:none}}
+#name,#verdict{position:absolute;left:4%;width:92%;margin:0;text-shadow:0 .25vh 1vh #000,0 0 2vh #000;line-height:1.03}
+#name{top:55%;font-size:min(7.7vh,5vw)}
+#name.long{font-size:min(5.1vh,3.5vw)}
+#verdict{top:64%;font-size:min(10.3vh,8vw);color:#ffdc91}
+[data-scene=thinking] #name,[data-scene=reveal] #verdict{animation:appear .72s both}
+@keyframes appear{from{filter:blur(8px);opacity:0;transform:translateY(1.8vh);text-shadow:0 0 4vh #ffbf3e}}
+#live{position:absolute;bottom:3.5vh;width:100%}
+#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;width:86%;margin:auto}
+#totals div{display:flex;align-items:center;justify-content:center;gap:.65vw;border-block:1px solid #efbd624d;padding:1vh 0;font-size:min(2.15vw,3.8vh);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tone) 21%,transparent),transparent)}
+#totals img{width:5.7vh;border-radius:50%}
+#totals b{font:normal 3.9vh Georgia;color:#ffdc91}
+#count{font:500 1.8vh system-ui;letter-spacing:.14em;text-transform:uppercase;color:#dcc496;margin:1.7vh auto 0}
+#msg{position:fixed;top:3%;width:100%;z-index:5}
+.tools{position:fixed;bottom:1vh;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#07101ef5;padding:6px 12px;border-radius:12px;transition:opacity .3s;z-index:20}
+.idle .tools{opacity:0;pointer-events:none}
+.idle{cursor:none}
+#opening{object-fit:contain;animation:logo 5.4s both}
+@keyframes logo{0%,100%{opacity:0;filter:blur(10px)}30%,80%{opacity:1;filter:none}}
+#banners{display:flex;justify-content:center;gap:2vw;top:28%;width:92%}
+#banners img{height:100%;max-width:20%;object-fit:contain;animation:unfold 1.35s both}
+#banners img:nth-child(2){animation-delay:.15s}
+#banners img:nth-child(3){animation-delay:.3s}
+#banners img:nth-child(4){animation-delay:.45s}
+@keyframes unfold{from{clip-path:inset(0 0 100%);transform:translateY(-6vh)}to{clip-path:inset(0)}}
+[data-scene=final] #verdict{font-size:min(8vh,5vw)}
+#sparks i{position:absolute;top:0;width:var(--w);height:var(--w);background:var(--c);border-radius:50%;animation:drift var(--t) ease-out var(--d) both}
+@keyframes drift{from{transform:translateY(105vh) scale(.5);opacity:0}22%{opacity:1}to{transform:translateY(5vh) translateX(4vw) scale(0);opacity:0}}
+[data-house="0"] #sparks i{background:#ff9932;box-shadow:0 0 2vh #ff3800;border-radius:100% 0;scale:.5 1.6}
+[data-house="1"] #sparks i{background:radial-gradient(ellipse,#24ef9766,transparent 70%);scale:8 4;animation-name:coil}
+@keyframes coil{0%{transform:translateY(24vh);opacity:0}35%{transform:translate(1vw,15vh);opacity:.8}70%{transform:translate(-1vw,7vh)}100%{transform:translateY(0);opacity:0}}
+[data-house="2"] #sparks i{background:#b4d7ff;clip-path:polygon(0 0,95% 0,50% 40%,100% 40%,10% 100%,35% 54%,0 54%);animation-direction:reverse;scale:.7 1.7}
+[data-house="3"] #sparks i{box-shadow:0 0 1.5vh #ffc53c;scale:.55}
+@media(prefers-reduced-motion:reduce){body * ,body *:before,body *:after{animation:none!important;transition:none!important}#candles i{transform:scale(var(--size))}}
+.television .tools{left:50%;right:auto}
+body:not([data-house]) #sparks{visibility:hidden}
+#sparks .mote{position:absolute;background:#fff2ad;width:.48vh;height:.48vh;border-radius:50%;box-shadow:0 0 .9vh .3vh #ffb82c99;animation:gather .95s ease-out both}
+@keyframes gather{from{transform:translate(var(--x),var(--y));opacity:0}55%{opacity:1}to{opacity:0}}
+body[data-scene=thinking] #sparks{visibility:visible}
+#hall:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 68%,#afdbff20,transparent 32%),radial-gradient(ellipse at 70% 70%,#ffe4ba15,transparent 28%);animation:mist 12s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-10%)}to{transform:translateX(10%)}}

@@ -18,6 +18,7 @@ async function registerVoice(on){
  $('sound').textContent=on?'Oprește vocea pe TV':'Activează vocea pe TV'
 }
 const tones=['#b63c38','#2b925a','#426bb3','#cc8b28']
+let meter,levels,voiceEnd=0
 let lastCall,ctx,clips,enabled=false,sources=[],revision=-1,first=true,lastHouse=0,lastLine=0
 function stop(){
  for(const s of sources)s.stop()
@@ -51,7 +52,13 @@ function music(on){
 function play(i,delay=0){
  if(!enabled)return
  const s=ctx.createBufferSource()
- s.buffer=clips[i];s.connect(ctx.destination);s.start(ctx.currentTime+delay)
+ if(!meter){
+  meter=ctx.createAnalyser();meter.fftSize=1024
+  levels=new Uint8Array(meter.fftSize)
+  meter.connect(ctx.destination)
+ }
+ voiceEnd=ctx.currentTime+delay+clips[i].duration
+ s.buffer=clips[i];s.connect(meter);s.start(ctx.currentTime+delay)
  sources.push(s)
  if(musicSource){
   const t=ctx.currentTime+delay
@@ -69,16 +76,44 @@ $('sound').onclick=async()=>{
   await registerVoice(!enabled)
   enabled=!enabled
   stop()
-  if(enabled)loadMusic();else music(false)
+  if(enabled)loadMusic();else{music(false);introUntil=0;if(finalVoice)speechSynthesis.cancel()}
 
   $('intro').hidden=!enabled
  }catch{$('sound').textContent='Reîncearcă activarea vocii'}
  finally{$('sound').disabled=false}
 }
-let introUntil=0
+let introUntil=0,finalUntil=0,phase,finalStart=0,finalVoice
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+for(const code of 'GSRH'){
+ const flag=new Image()
+ flag.src='/clasament/'+code+'.png';flag.alt=''
+ $('banners').append(flag)
+}
+for(let i=0;i<36;i++){
+ const c=document.createElement('i')
+ c.style.cssText='left:'+(i%2?66+Math.random()*33:Math.random()*34)+'%;top:'+(6+Math.random()*46)+'%;--delay:-'+Math.random()*5+'s;--size:'+(0.35+Math.random()*.85)
+ $('candles').append(c)
+}
+function finale(){
+ finalStart=Date.now();finalUntil=finalStart+10500
+ introUntil=0;stop()
+ if(!enabled)return
+ fanfare(3)
+ const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&/^ro[-_]/i.test(v.lang))
+ if(!voice)return
+ finalVoice=new SpeechSynthesisUtterance('Casele au fost alese. Destinele au fost pecetluite. Iar acum… să înceapă competiția pentru Cupa Caselor!')
+ Object.assign(finalVoice,{voice,lang:voice.lang,pitch:.74,rate:.93})
+ speechSynthesis.speak(finalVoice)
+}
+function finish(){
+ finalUntil=0
+ if(finalVoice){speechSynthesis.cancel();finalVoice=null}
+}
+window.speechSynthesis?.getVoices()
 $('intro').onclick=()=>{stop();play(12);introUntil=Date.now()+clips[12].duration*1000}
 $('replay').onclick=()=>{stop();play(state.h)}
-$('full').onclick=()=>document.documentElement.requestFullscreen()
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Ieși din ecran complet':'Ecran complet'})
 let songTimer
 function draw(v){
  if(first){
@@ -87,7 +122,12 @@ function draw(v){
   document.querySelector('main').hidden=false
   document.querySelector('nav').hidden=projection
  }
- const showHat=v.event.phase==='hat'||(v.at>0&&v.now-v.at<12500)
+ const next=v.event.phase
+ if(phase==='hat'&&next==='games'&&!v.question)finale()
+ phase=next
+ if(next!=='games'||v.question||(lastCall!==v.at&&lastCall!=null)||Date.now()>=finalUntil)finish()
+ const showHat=!v.question&&(phase==='hat'||finalUntil>0||(['games','pause'].includes(phase)&&v.at>0&&v.now-v.at<10000))
+ if(v.at!==lastCall&&lastCall!=null)introUntil=0
  if(projection){
   document.body.classList.toggle('television',!showHat)
   if(!$('cupTV').dataset.ready){$('cupTV').src='/clasament/?tv';$('cupTV').dataset.ready='1'}
@@ -116,41 +156,90 @@ function draw(v){
   if(first&&v.at&&v.now-v.at>=4900)lastHouse=lastLine=v.at
   first=false
  }
- $('totals').innerHTML=H.map((h,i)=>'<div style="--tone:'+tones[i]+'">'+h+'<b>'+v.counts[i]+'</b></div>').join('')
- $('count').textContent=v.total?v.counts.reduce((a,b)=>a+b,0)+' din '+v.total+' repartizați':'Ceremonia începe în curând'
- music(enabled&&v.event.phase==='hat')
+ const stamp=v.counts.join('-')
+ if($('totals').dataset.stamp!==stamp){
+  $('totals').dataset.stamp=stamp
+  $('totals').innerHTML=H.map((h,i)=>'<div style="--tone:'+tones[i]+'"><img alt="" src="/palaria/crest/'+'GSRH'[i]+'.webp"><span>'+h+'</span><b>'+v.counts[i]+'</b></div>').join('')
+ }
+ $('count').textContent=v.total?v.counts.reduce((a,b)=>a+b,0)+' / '+v.total+' repartizați':'Ceremonia începe în curând'
+ music(enabled&&(phase==='hat'||!!finalUntil))
  tick()
+}
+function formName(){
+ clearTimeout(cleanup)
+ $('sparks').replaceChildren()
+ if(reduced)return
+ const range=document.createRange()
+ range.selectNodeContents($('name'))
+ const rect=range.getBoundingClientRect?.()
+ if(!rect)return
+ for(let i=0;i<60;i++){
+  const mote=document.createElement('span')
+  mote.className='mote'
+  mote.style.cssText='left:'+(rect.x+Math.random()*rect.width)+'px;top:'+(rect.y+Math.random()*rect.height)+'px;--x:'+(Math.random()-.5)*68+'vw;--y:'+(Math.random()-.7)*48+'vh'
+  $('sparks').append(mote)
+ }
+}
+let hold=0,scene='',fire=0
+function lipSync(visible,speaking){
+ const talk=$('hatTalk'),idle=$('hatIdle')
+ if(!visible){$('figure').classList.remove('talking');if(!talk.paused)talk.pause();if(!idle.paused)idle.pause();hold=0;return}
+ if(idle.paused)idle.play().catch(()=>{})
+ if(speaking&&meter&&ctx.currentTime<voiceEnd){
+  meter.getByteTimeDomainData(levels)
+  if(levels.some(x=>Math.abs(x-128)>5))hold=Date.now()+175
+ }
+ const talking=speaking&&(!enabled||(!introUntil&&state.speaker&&state.speaker!==device)||hold>Date.now())
+ $('figure').classList.toggle('talking',talking)
+ if(talking&&talk.paused)talk.play().catch(()=>{})
+ if(!talking&&!talk.paused)talk.pause()
 }
 function tick(){
  if(!state)return
  const {n,at,label,h}=state,elapsed=Date.now()+offset-at
  const audible=!state.speaker||state.speaker===device
- const reveal=n>0&&elapsed>=4900&&h!=null,thinking=n>0&&!reveal
-
- $('replay').hidden=!enabled||!reveal
- $('name').textContent=n?label:'Pălăria magică'
- $('figure').classList.toggle('thinking',thinking)
- const talking=thinking||Date.now()<introUntil
- if($('figure').classList.contains('talking')!==talking){
-  $('figure').classList.toggle('talking',talking)
-  if(talking){$('hatTalk').currentTime=0;$('hatTalk').play().catch(()=>{})}else setTimeout(()=>$('hatTalk').pause(),400)
+ const end=finalUntil>0
+ const visible=!document.body.classList.contains('television')
+ const intro=visible&&!end&&Date.now()<introUntil
+ const active=visible&&!end&&!intro&&n>0&&elapsed<10000
+ const reveal=active&&elapsed>=4900&&h!=null,thinking=active&&!reveal
+ const current=!visible?'cup':end?'final':intro?'intro':reveal?'reveal':thinking?'thinking':'wait'
+ const age=Date.now()-finalStart
+ const changed=scene!==current
+ if(changed){
+  scene=current;document.body.dataset.scene=scene
+  if(scene==='final')fire=0
+  if(scene==='thinking')$('hatTalk').currentTime=0
  }
- if(!reveal&&$('hatIdle').paused)$('hatIdle').play().catch(()=>{})
- $('verdict').textContent=reveal?H[h]:thinking?'Să vedem…':''
- $('crest').hidden=reveal===false
- $('figure').firstElementChild.hidden=reveal
- document.body.style.setProperty('--glow',reveal?tones[h]:'#a34c0c')
- if(reveal&&elapsed<30000){if(document.body.dataset.house!==String(h))document.body.dataset.house=h}
+ if(end&&age>=fire*1450&&fire<6){
+  if(!reduced)magic.burst($('banners').children[fire%4],fire%4)
+  fire++
+ }
+ $('intro').hidden=!enabled||phase!=='hat'||!visible||end||active||intro
+ $('replay').hidden=!enabled||!reveal
+ $('opening').hidden=!intro||introUntil-Date.now()<20000
+ $('banners').hidden=!end
+ $('figure').hidden=end||!visible||!$('opening').hidden
+ $('name').textContent=end?(age<4000?'Casele au fost alese.':'Să înceapă competiția pentru'):intro?'Bun venit la Hopwarts!':active?label:'Pălăria magică'
+ $('name').classList.toggle('long',$('name').textContent.length>25)
+ if(changed&&thinking)formName()
+ $('figure').classList.toggle('thinking',thinking)
+ document.body.classList.toggle('suspense',thinking&&elapsed>3200)
+ lipSync(!$('figure').hidden&&!reveal,thinking||intro)
+ $('verdict').textContent=end?(age<4000?'Destinele au fost pecetluite.':'Cupa Caselor'):reveal?H[h]:''
+ $('crest').hidden=!reveal
+ $('hatLive').hidden=reveal
+ if(reveal){if(document.body.dataset.house!==String(h))document.body.dataset.house=h}
  else delete document.body.dataset.house
  if(reveal&&lastHouse!==at){
   lastHouse=at
-  if(elapsed<9000){if(audible)play(h,.25);if(elapsed<6000)fanfare(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
+  if(elapsed<9000){if(audible)play(h,.25);if(audible&&elapsed<6000)fanfare(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
  }
  if(reveal&&$('crest').dataset.house!==String(h)){
   $('crest').src='/palaria/crest/'+'GSRH'[h]+'.webp'
   $('crest').dataset.house=h
  }
- if(thinking&&elapsed>=3500&&lastRiser!==at){lastRiser=at;riser((4900-elapsed)/1000)}
+ if(audible&&thinking&&elapsed>=3500&&lastRiser!==at){lastRiser=at;riser((4900-elapsed)/1000)}
  if(audible&&thinking&&elapsed>=0&&lastLine!==at){
   lastLine=at
   const lines=[4,5,6,7,9,10,11,13,14,8],i=lines[(n-1)%lines.length]
@@ -212,6 +301,7 @@ function fanfare(h){
 }
 let lastRiser=0
 // Ploaie de steluțe în culoarea casei, la anunț.
+let cleanup
 function shower(h){
  const box=$('sparks');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  box.replaceChildren()
@@ -220,7 +310,7 @@ function shower(h){
   i.style.cssText='left:'+Math.random()*100+'%;--w:'+(1+Math.random()*2.4)+'vh;--t:'+(2.6+Math.random()*2.6)+'s;--d:'+Math.random()*1.6+'s;--c:'+(k%3?'#ffe9b0':magic.palette[h])
   box.append(i)
  }
- setTimeout(()=>box.replaceChildren(),7500)
+ clearTimeout(cleanup);cleanup=setTimeout(()=>box.replaceChildren(),7500)
 }
 // Butoanele apar doar când miști mouse-ul; pe TV ecranul rămâne curat.
 let idleTimer
