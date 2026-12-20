@@ -1,4 +1,5 @@
 <!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boggart · Hopwarts</title><link rel="stylesheet" href="/night.css"><script src="/night.js?v=15"></script>
+<link rel="stylesheet" href="/rooms/rooms.css?v=1"><script defer src="/rooms/rooms.js?v=1" data-room="boggart"></script>
 <link rel="stylesheet" href="/event.css?v=2">
 <script src="/guard.js?v=12"></script><main><header>Hopwarts ✦ Proba 09</header><h1>Boggart</h1>
 <small>Frica cea mai mare</small>
@@ -18,6 +19,7 @@ function draw(){
  if(!deck.length)deck=[...cards]
  const [prompt]=deck.splice(Math.floor(Math.random()*deck.length),1)
  card.textContent=prompt
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate?.([{opacity:.15,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280})
  score.textContent=hits+' / 5 ghicite · '+hits*30+' puncte'
  try{storage.setItem('fears',JSON.stringify(deck))}catch{/* Păstrăm biletele în memorie. */}
 }

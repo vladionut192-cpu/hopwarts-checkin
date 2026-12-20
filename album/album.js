@@ -195,6 +195,7 @@ async function run(op,fields={}){
    pageCards()
    const award=v.gain?'+1 punct pentru '+night.houses[v.cards.find(c=>c.k===v.me).house]:v.fresh===false?'Carte deja descoperită':v.album?.team>=v.album?.cap?'Carte nouă · plafon atins':'Schimb reușit'
    say(award);openCard(card,award)
+   if(v.fresh!==false)window.hopEffect?.('relic')
    if(v.gain)window.charm?.('win')
   }else if(op==='Cancel')show('')
   else if(op==='State'&&mode==='offer'&&!ticket){show('');say('Cod folosit sau expirat.')}

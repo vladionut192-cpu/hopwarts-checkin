@@ -49,9 +49,12 @@ function stroke(pts,color,width){
  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
 }
 const tau=2*Math.PI
+let previousFrame=-100
 function draw(t){
  requestAnimationFrame(draw)
  if(!guide||document.hidden||duel&&$('battle').hidden)return
+ if(!path.length&&!particles.length&&t-previousFrame<32)return
+ previousFrame=t
  ctx.setTransform(8,0,0,8,0,0)
  ctx.clearRect(0,0,100,100)
  if(still)t=0
@@ -145,6 +148,9 @@ pad.onpointerup=async e=>{
  mark=success?1:-1
  window.charm?.(success?'win':'fail')
  if(success)spark(...path.at(-1),55)
+ if(!still)pad.animate?.(success?[
+  {filter:'brightness(1)'},{filter:'brightness(1.48) drop-shadow(0 0 15px hsl('+((k*47+32)%360)+' 90% 65%))'},{filter:'brightness(1)'}
+ ]:[{opacity:1},{opacity:.36},{opacity:1}],{duration:success?680:360})
  const finished=completed.size===runes.length
  announce(!success?'Mai încearcă!':points?(finished?'Toate vrăjile învățate! +1 ✦':'+1 punct pentru casă'):capped?'Vrajă reușită! Casa ta are deja maximum de 60 de puncte.':'Vrajă reușită!',success?'yes':'no')
  const submitted=path

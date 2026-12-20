@@ -151,7 +151,7 @@ window.evening=(()=>{
   const to=by('recipient').value,body=by('letter').value.trim(),signed=by('postSigned').checked
   if(!to||!body){by('postMsg').textContent='Alege destinatarul și scrie un mesaj.';return}
   by('sendOwl').disabled=true
-  try{await api('owlSend',{to:Number(to),body,signed});by('postMsg').textContent='Bufnița a livrat mesajul.';by('letter').value='';sessionStorage.removeItem(stampKey+'draft');window.charm?.('mail')}
+  try{await api('owlSend',{to:Number(to),body,signed});window.hopEffect?.('flight');by('postMsg').textContent='Bufnița a livrat mesajul.';by('letter').value='';sessionStorage.removeItem(stampKey+'draft');window.charm?.('mail')}
   catch(e){by('postMsg').textContent=e.message}
   finally{by('sendOwl').disabled=false}
  }

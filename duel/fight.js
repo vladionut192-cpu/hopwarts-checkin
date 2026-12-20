@@ -15,6 +15,7 @@ const fight=(()=>{
  function render(v){
   match=v.match
   if(match?.id===closed)match=null
+  window.hopDuel?.(v,match)
   $('lobby').hidden=!!match
   $('challenge').hidden=!match||!!match.start||!!match.result
   $('battle').hidden=!match?.start||!!match.result

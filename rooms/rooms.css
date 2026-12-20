@@ -1,0 +1,128 @@
+/* One fixed, non-interactive scene behind the existing controls. */
+html body[data-room]{background:#090f1c;isolation:isolate;--shade:#060910b5;--light:#ffe4a3}
+body[data-room] #scenery{position:fixed;inset:-8px;z-index:-2;pointer-events:none;overflow:hidden;background:center center/cover no-repeat;transition:transform .35s ease-out}
+#scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04071154,transparent 17%,#05091444 34%,var(--shade) 84%),radial-gradient(ellipse at 50% 46%,#04091455,transparent 75%)}
+body[data-room] :is(main>h1,main>header,.eventLogo,#name,.games>h2,#guideTitle){text-shadow:0 2px 6px #000,0 0 15px #000}
+body[data-room] .vigil{display:none}
+#scenery i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffeeb8;box-shadow:0 0 7px #ffcd55;animation:drifting var(--pace) ease-in-out var(--lag) infinite}
+#scenery .bubble{width:7px;height:7px;background:#89f9b72a;box-shadow:inset 1px 1px 2px #c5fffa,0 0 8px #46e9bb}
+#scenery .snow{background:#fff;box-shadow:0 0 6px #bce7ff;animation-direction:reverse}
+#scenery .ember{background:#ffcb6e;box-shadow:0 0 7px 1px #ff7b13}
+#scenery .taper{width:4px;height:24px;background:linear-gradient(90deg,#8c6025,#ffdf94,#986324);box-shadow:none;border-radius:2px;animation:levitate var(--pace) ease-in-out var(--lag) alternate infinite}
+#scenery .taper:before,#app #clock:after{content:"";position:absolute;width:5px;height:10px;bottom:100%;left:0;background:#fff9cb;box-shadow:0 0 6px 2px #ffa927,0 0 18px 4px #ff990066;border-radius:90% 30% 65% 45%;animation:wick .4s ease-in-out alternate infinite}
+@keyframes wick{to{transform:skewX(10deg) scaleY(.78);opacity:.73}}
+@keyframes levitate{to{transform:translateY(-28px)}}
+@keyframes drifting{0%,100%{opacity:0}25%,65%{opacity:.9}to{transform:translate(16px,-25svh)}}
+body[data-room=cup] .games{background:linear-gradient(#08111ae6,#071122f5);padding:4px clamp(10px,3vw,20px) 25px;border-radius:14px;box-sizing:border-box}
+body[data-room=cup] .eventLogo{filter:drop-shadow(0 3px 6px #000)}
+body[data-room=cup] main article{filter:drop-shadow(0 4px 6px #0007)}
+@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+ body[data-room=cup] main article[data-house]{background:radial-gradient(ellipse at 50% 75%,#040915db,transparent 74%);text-shadow:0 2px 5px #000,0 0 7px #000}
+}
+body.commonRoom #app .welcome{margin-top:clamp(20px,7svh,85px)}
+body.commonRoom #portrait{filter:drop-shadow(0 6px 9px #0008)}
+body.commonRoom :is(#passPane,#portrait p,#portrait label,#capsuleLink){text-shadow:0 1px 5px #000,0 0 8px #040409}
+body[data-room=map] #evening #mapPane,body[data-room=post] #postPane{padding-top:clamp(26px,8svh,100px)}
+body[data-room=map] #mapPane .guide{background:linear-gradient(165deg,#1d130cf5,#100e12ef);padding:20px 14px;border-radius:9px;box-shadow:0 6px 20px #0006}
+body[data-room=map] #mapSheet:not(.sealed):after{content:"";position:absolute;left:25%;top:80%;width:2.4%;aspect-ratio:.6;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 45% 28%,#4d2012 0 36%,transparent 40%),radial-gradient(ellipse at 50% 82%,#4d2012 0 15%,transparent 19%);animation:steps 8s steps(1) infinite}
+@keyframes steps{0%,88%{opacity:0}12%{transform:translate(0,0);opacity:.7}21%{transform:translate(-90%,-115%) scaleX(-1);opacity:.8}30%{transform:translate(0,-230%);opacity:.72}39%{transform:translate(-90%,-345%) scaleX(-1);opacity:.75}48%{transform:translate(0,-460%);opacity:.76}57%{transform:translate(-90%,-575%) scaleX(-1);opacity:.77}66%{transform:translate(0,-690%);opacity:.65}75%{transform:translate(60%,-790%) rotate(35deg);opacity:.6}}
+body[data-room=post] #inbox,body[data-room=post] #postPane>p{text-shadow:0 1px 5px #000}
+body[data-room=post] #inbox details{text-shadow:none}
+body[data-room=menu] main{margin:clamp(65px,15svh,152px) auto 8px;width:min(94%,820px)}
+body[data-room=menu] main h1{text-shadow:none}
+body[data-room=menu] .item img{animation:brewHover 4s ease-in-out alternate infinite}
+body[data-room=menu] .item:nth-child(even) img{animation-delay:-2s}
+@keyframes brewHover{to{transform:translateY(-4px) rotate(1.5deg)}}
+body[data-room=quiz] #app{background:linear-gradient(125deg,#142c24ed,#091e1af5);padding:10px 12px 15px;border:3px double #b18445;border-radius:8px;box-shadow:0 0 0 4px #321f12,0 5px 16px #0009}
+body[data-room=quiz] #app h2{color:#fff7d9;font-size:clamp(20px,5.9vw,34px);line-height:1.18}
+body[data-room=quiz] #app .ans:not(.right,.wrong,.picked){background:linear-gradient(100deg,#44281a,#231912);border-color:#b68d5d;box-shadow:inset 0 0 0 2px #281609}
+body[data-room=quiz] #app #clock{position:relative;width:fit-content;margin:auto}
+body[data-room=quiz] #app #clock:before{content:"";position:absolute;left:-20px;bottom:4px;width:7px;height:calc(26px * var(--wax,1));background:linear-gradient(90deg,#a16b37,#fff1bc,#a56e2d);border-radius:1px}
+body[data-room=quiz] #app #clock:after{left:-19px;bottom:calc(4px + 26px * var(--wax,1))}
+body[data-room=spells] #pad,body[data-room=duel] #pad{border-radius:50%;box-shadow:0 0 24px #658bff38}
+body[data-room=spells] :is(#hud,#practice,#status),body[data-room=duel] main{text-shadow:0 1px 5px #000,0 0 8px #000}
+body[data-room=duel] #lobby,body[data-room=capsule] #compose,body[data-room=album] .intro{background:#090f1cd9;border-radius:12px;padding:12px;margin:12px auto}
+body[data-room=duel] #lobby{margin-top:min(22svh,170px)}
+#rivals{display:flex;justify-content:center;align-items:center;gap:6px;max-width:430px;margin:auto}
+#rivals figure{width:26%;margin:0}
+#rivals img{display:block;width:min(15vw,9svh);height:min(15vw,9svh);object-fit:contain;margin:auto}
+#rivals figcaption{font:600 13px/1.35 system-ui;overflow-wrap:anywhere}
+#rivals>div{display:flex;flex:1;align-items:center;margin-bottom:15px}
+#rivals i{width:50%;height:4px;box-shadow:0 0 8px 3px currentColor;background:white;border-radius:50%;transition:width .6s;animation:beam .55s infinite alternate}
+#rivals i:first-child{color:var(--left)}
+#rivals i:last-child{color:var(--right)}
+#rivals[data-win=left] i:first-child,#rivals[data-win=right] i:last-child{width:100%}
+#rivals[data-win=left] i:last-child,#rivals[data-win=right] i:first-child{width:0}
+@keyframes beam{to{transform:scaleY(.5)}}
+body[data-room=duel] #pad{width:min(94%,46svh)}
+body[data-room=album] main{padding-inline:10px;color:#ffedc5}
+body[data-room=album] main :is(h1,.intro,#notice,.pages,.pages button:not(.primary),.filter button:not(.primary)){color:#fff0d6;text-shadow:0 1px 5px #000}
+body[data-room=album] main .filter button[aria-pressed=true]{color:#ffdc8a;border-color:#ffc462}
+body[data-room=album] main .pages button:not(.primary){border-color:#e6c38a;background:#110d09}
+body[data-room=album] :is(#offer,#reader){background:#f7e3bb;color:#482912}
+body[data-room=album] .filter{background:#1c120fc9;border-radius:12px}
+body[data-room=album] #stamps{margin-block:8px}
+body[data-room=album] #collection{border:4px solid #562d17;box-shadow:0 0 0 2px #b38a45,0 6px 22px #000b;text-shadow:none}
+#stamps{display:flex;justify-content:center;gap:18px;margin:12px}
+#stamps span{display:grid;place-items:center;position:relative;width:38px;aspect-ratio:1;color:#d7c79e;background:#221a15;border:1px dashed #b79559;border-radius:50%;font:600 15px Georgia}
+#stamps .earned{background:radial-gradient(#9b2924,#681414);border:3px double #eec372;color:#fff4b7;box-shadow:0 0 11px #ffae3466}
+#stamps .earned:after{content:"✦";position:absolute;top:-10px;color:#ffe68d}
+body[data-room=album] #cardView[open]:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#fff5 50%,transparent 60%) 150% 0/300% 100%;animation:goldLeaf 1s .18s both}
+@keyframes goldLeaf{to{background-position:-50% 0}}
+body#lab[data-room] main{background:none;box-shadow:none;outline:0;border:0;color:#ffedc7;padding-inline:8px}
+body#lab[data-room] .top,body#lab[data-room] .stage,body#lab[data-room] #msg{text-shadow:0 1px 5px #000,0 0 12px #000;color:#ffe0a2}
+body#lab[data-room] .top small{color:#ffd988}
+body#lab[data-room] .top{background:#0b0b0d99;border:0;border-radius:12px}
+body#lab[data-room] .stage{margin:2svh auto}
+body#lab[data-room] #slots span{color:#ffdc95;background:#170f09ba;border-color:#e4b469}
+body#lab[data-room] :is(#pick,#timing,#result){padding:12px;color:#462513;background:linear-gradient(#fce9b857,#cb954750),url('/assets/pergament.webp') center/118% 119%,#edd09a;border-radius:9px;box-shadow:inset 0 0 20px #7538087a,0 6px 24px #0504098a}
+body#lab[data-room] #ingredients{row-gap:7px}
+body#lab[data-room] #ingredients button{box-shadow:inset 0 0 3px #8e531f66,0 3px #794621}
+body#lab[data-room] #ingredients [aria-pressed=true]{box-shadow:inset 0 0 0 2px #244f38,0 3px #673310}
+body#lab[data-room] #pot:before{border:0;outline:0;inset:70% 8% -10%;background:radial-gradient(ellipse,#ffe993,#ff7217 33%,transparent 70%);animation:firePot .45s alternate infinite}
+body#lab[data-room] #brew:after{content:"";position:absolute;inset:-180% 0 0;border-radius:50%;background:radial-gradient(ellipse,var(--liquid),transparent 70%);animation:vapor 2s infinite}
+@keyframes firePot{to{transform:scale(.91,1.3);opacity:.74}}
+@keyframes vapor{from{opacity:0}40%{opacity:.65}to{transform:translate(12px,-34px) scale(1.5);opacity:0}}
+body[data-room=boggart] main{perspective:800px}
+body[data-room=boggart] .panel{position:relative;isolation:isolate;background:#11091cd6;margin-top:min(19svh,150px);border:1px solid #bf985c;border-radius:8px}
+body[data-room=boggart] .panel:before,body[data-room=boggart] .panel:after{content:"";position:absolute;z-index:-1;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#381911,#24130f 14%,#43271b 17%);border:4px double #8a6138;box-shadow:inset 0 0 20px #130a03;transform-origin:left;transition:transform .5s,opacity .45s}
+body[data-room=boggart] .panel:after{inset:0 0 0 50%;transform-origin:right}
+body[data-room=boggart] .panel:has(~ #start[hidden]):before{transform:perspective(400px) rotateY(95deg);opacity:0}
+body[data-room=boggart] .panel:has(~ #start[hidden]):after{transform:perspective(400px) rotateY(-95deg);opacity:0}
+body[data-room=boggart] .panel:has(~ #start:not([hidden])){animation:rattle 5s infinite}
+body[data-room=boggart] main{text-shadow:0 2px 5px #000,0 0 9px #000}
+@keyframes rattle{90%,94%,98%{transform:translateX(0)}92%,96%{transform:translateX(2px)}}
+body[data-room=music] main{padding-inline:8px}
+body[data-room=music] .player:before{content:"";position:absolute;z-index:-1;left:55%;top:38%;width:62%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #bc905d;background:radial-gradient(circle,#d9af66 3%,#83231a 4% 24%,transparent 25%),repeating-radial-gradient(transparent 0 2px,#ffffff14 2px 3px),conic-gradient(#020306,#485066,#020306 28%,#020306 50%,#485066,#020306 78%);animation:vinyl 6s linear infinite}
+@keyframes vinyl{to{transform:rotate(360deg)}}
+body[data-room=music] #tracks article{margin:9px 0;padding:14px;color:#351e10;background:#f2d89d url('/assets/pergament.webp') center/116% 130%;border-radius:6px;box-shadow:0 3px 10px #0008}
+body[data-room=music] #tracks article :is(b,p,a,span){color:#482512}
+body[data-room=capsule] main>img{visibility:hidden;height:min(12svh,110px)}
+body[data-room=capsule] main{text-shadow:0 2px 5px #000}
+body[data-room=capsule] #compose{font-size:18px}
+.roomMagic{position:fixed;inset:0;z-index:110;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.roomMagic.flight img{width:min(38vw,180px);animation:flyOwl 1.6s both}
+@keyframes flyOwl{0%{transform:translate(-16vw,26svh) scale(.25);opacity:0}30%{opacity:1}to{transform:translate(40vw,-51svh) scale(.5) rotate(18deg);opacity:0}}
+.roomMagic.seal i{width:142px;height:92px;background:linear-gradient(35deg,#e1b976 49%,#fde0a3 50%);border:1px solid #996431;display:grid;place-items:center;animation:letterFold 1.94s both;box-shadow:0 0 50px #99bfff}
+.roomMagic.seal img{width:52px;animation:stamp .5s .55s both}
+@keyframes letterFold{0%{transform:rotateX(75deg) scale(1.6)}60%{transform:none}100%{transform:rotate(22deg) scale(0) translateY(-180px);opacity:0}}
+@keyframes stamp{from{transform:scale(2);opacity:0}}
+.roomMagic.relic i{position:absolute;width:4px;height:4px;border-radius:100%;background:#ffdc78;box-shadow:0 0 6px #ffb812;animation:discover 1s both}
+@keyframes discover{from{transform:rotate(var(--angle)) translateY(3vmin)}to{transform:rotate(var(--angle)) translateY(var(--reach));opacity:0}}
+@media(max-height:680px){
+ body[data-room=boggart] .panel,body[data-room=duel] #lobby{margin-top:12px}
+ body#lab[data-room] .stage{margin:5px auto}
+ body[data-room=map] #evening #mapPane,body[data-room=post] #postPane{padding-top:8px}
+}
+@media(min-aspect-ratio:1/1){body[data-room] #scenery{background-position:center 36%}}
+@media(prefers-reduced-motion:reduce){body[data-room] *,body[data-room] *:before,body[data-room] *:after{animation:none!important;transition:none!important}}
+body.stillRoom #scenery,body.stillRoom #scenery *,body.roomPaused #scenery *{animation-play-state:paused!important}
+body[data-room=boggart] #card:after{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse,#c3acea40,transparent 70%);opacity:0}
+body[data-room=boggart] .panel:has(~ #start[hidden]) #card:after{animation:escapeMist 1.15s ease-out}
+@keyframes escapeMist{from{opacity:1}to{opacity:0;transform:translateY(-28px) scale(1.12)}}
+body[data-room=capsule] .roomMagic.seal:before{content:"";position:absolute;width:60vmin;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#b1c8ff55 0deg,transparent 3deg 17deg);mask-image:radial-gradient(transparent 26%,black 51%,transparent 70%);animation:timeGate 2s both}
+@keyframes timeGate{0%,100%{opacity:0;transform:scale(.25)}50%{opacity:1;transform:rotate(130deg)}}
+body[data-room] #scenery:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 56%,#ecdebd73,transparent 60%);animation:roomMist .64s both}
+@keyframes roomMist{from{opacity:.83;transform:translateX(-22%)}to{opacity:0;transform:translateX(26%)}}
+body.stillRoom #scenery:before{display:none}
+@media(prefers-reduced-motion:reduce){body[data-room] #scenery:before{display:none}}
