@@ -158,6 +158,10 @@ function draw(v){
    const grid=line('div','')
    for(const [i,v] of (q.choices||[]).entries()){
     const item=line('p','ABCD'[i]+' · '+v+(done?'  ('+q.votes[i]+')':''),grid)
+    if(q.stage==='vote'&&domainArt[v]){
+     item.className='domain'
+     item.style.setProperty('--art','url(/quiz/domains/'+domainArt[v]+'.webp)')
+    }
     if(i===q.right){item.className='correct';item.textContent+=' ✓'}
     else if(i===q.winner)item.className='incorrect'
    }

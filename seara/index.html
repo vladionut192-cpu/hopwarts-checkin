@@ -8,7 +8,7 @@ header{margin:8px auto 16px}h1{font-size:clamp(34px,6vw,54px);line-height:1.04;f
 </style><link rel="stylesheet" href="/quiz/evening.css?v=31">
 <link rel="stylesheet" href="/night.css?v=10"><link rel="stylesheet" href="/assets/midnight.css"><link rel="stylesheet" href="/quiz/hall.css?v=19"><link rel="stylesheet" href="/quiz/welcome.css?v=1"><link rel="stylesheet" href="/assets/magic.css"><script src="/assets/magic.js"></script><script src="/night.js?v=15"></script>
 <link rel="stylesheet" href="/rooms/rooms.css?v=2"><script defer src="/rooms/rooms.js?v=1" data-room="seara"></script><script src="/flight.js?v=2"></script><main><header></header><div id="msg" role="status"></div><section hidden id="waiting"></section><section id="director" hidden></section><section id="app">Se pregătește sala…</section><aside hidden id="alert"></aside><section id="passport" aria-label="Portretul tău" hidden><section id="portrait" hidden></section><link rel="stylesheet" href="/card/portrait.css?v=16"><script src="/card/editor.js?v=18"></script><script src="/card/consent.js?v=17"></script><a hidden id="capsuleLink" href="/capsula/">Capsula timpului</a></section><section id="evening" hidden></section><script src="/vraji/scor.js?v=6"></script><link rel="stylesheet" href="/quiz/trail.css?v=35"><script src="/quiz/trail.js?v=38"></script><script src="/quiz/evening.js?v=34"></script><link rel="stylesheet" href="/dock.css"><nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=3"></script>
-<link rel="stylesheet" href="/quiz/director.css?v=33"><script src="/quiz/director.js?v=38"></script><footer><img src="/assets/hops_logo.webp" width="520" height="128" alt="Hops Gallery Beer Pub"></footer></main>
+<link rel="stylesheet" href="/quiz/director.css?v=33"><link rel="stylesheet" href="/quiz/domains.css?v=1"><script src="/quiz/domains.js?v=1"></script><script src="/quiz/director.js?v=38"></script><footer><img src="/assets/hops_logo.webp" width="520" height="128" alt="Hops Gallery Beer Pub"></footer></main>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),msg=$('#msg'),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const H=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint'],colors=['#bc4146','#459364','#537cc9','#dca035'],badge=i=>'<span class="badge" style="--bg:'+colors[i]+'"></span> ';
@@ -109,19 +109,29 @@ function draw(s){
  let html='<small>'+(admin?'Director':esc(s.label)+' · '+esc(s.house))+'</small>'
  if(!quiz)html='<div class="welcome"><img class="houseBanner" src="/quiz/banners/'+encodeURIComponent(s.house)+'.webp" alt=""><div class="welcomeText"><small>'+esc(s.house)+'</small><h1>Salut, '+esc(s.label)+'!</h1><a href="/clasament/">Cupa Caselor →</a></div></div>'
  else if(s.stage==='lobby'){
-  html+='<h2>Quizul Caselor</h2><p>Trei case aleg domeniul. A patra are 6 secunde să răspundă.</p><p>+25 corect · −15 greșit<br>0 la egalitate sau fără răspuns</p>'
+  html+=`<section class="quizRules">
+   <h2>Quizul Caselor</h2><p>16 runde · 4 pentru fiecare casă</p>
+   <ol>
+    <li><b>10 s</b><div><strong>Rivalii aleg domeniul</strong>Votezi când răspunde altă casă. Fiecare dintre cele trei case are un vot, decis de membrii ei.</div></li>
+    <li><b>3 s</b><div><strong>Pregătește-te</strong>Apare domeniul ales. Verifică dacă e rândul casei tale.</div></li>
+    <li><b>6 s</b><div><strong>Casa la rând răspunde</strong>Fiecare membru alege o singură dată. Contează doar varianta cu cele mai multe voturi.</div></li>
+   </ol>
+   <div class="quizScore"><span><b>+25</b>Corect</span><span><b>−15</b>Greșit</span><span><b>0</b>Egalitate sau fără răspuns</span></div>
+  </section>`
   html+=admin?controls(s)+resetBtn():'<p>Prima la răspuns · '+H[0]+'</p>'
  }else{
   const target=H[s.target],ours=s.house===target
   html+='<p class="roundTitle">'+(s.i+1)+' / '+s.total+' ✦ '+(ours?'Răspundeți voi':'Răspunde '+target)+'</p>'
   if(!done)html+='<div id="clock"></div><progress max="'+(voting?10:s.stage==='wait'?3:6)+'" value="0"></progress>'
-  if(voting)html+='<h2>'+(s.canPlay?'Alege domeniul pentru '+target:'Celelalte trei case aleg domeniul')+'</h2>'
+  if(voting)html+='<h2>'+(s.canPlay?'Alege domeniul':ours?'Rivalii aleg domeniul':'Vot pentru domeniu')+'</h2>'
   else html+='<small>'+esc(s.category)+'</small><h2>'+(s.stage==='wait'?(ours?'Pregătiți-vă!':'Urmează întrebarea'):esc(s.question))+'</h2>'
   if(s.choices){
    html+=s.choices.map((v,i)=>{
-    const cls=done?(s.right===i?'right':s.winner===i?'wrong':''):i===s.chosen?'picked':''
+    const art=voting&&domainArt[v]
+    const style=art?' style="--art:url(/quiz/domains/'+art+'.webp)"':''
+    const cls=(voting?'domain ':'')+(done?(s.right===i?'right':s.winner===i?'wrong':''):i===s.chosen?'picked':'')
     const content='<i>'+'ABCD'[i]+'</i><span>'+esc(v)+(done&&i===s.right?' ✓':'')+'</span>'+(done?'<b>'+s.votes[i]+'</b>':'')
-    return s.canPlay?'<button class="ans '+cls+'" '+(s.chosen!==undefined?'disabled':'')+' onclick="answer('+i+')">'+content+'</button>':'<div class="ans read '+cls+'">'+content+'</div>'
+    return s.canPlay?'<button class="ans '+cls+'"'+style+' '+(s.chosen!==undefined?'disabled':'')+' onclick="answer('+i+')">'+content+'</button>':'<div class="ans read '+cls+'"'+style+'>'+content+'</div>'
    }).join('')
    if(admin&&!done)html+='<p id="received">'+s.received+' voturi</p>'
    if(!done&&s.chosen!==undefined)html+='<p>Vot înregistrat ✓</p>'
