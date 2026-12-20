@@ -42,3 +42,10 @@ body:has(.quizRules) .vigil{display:none}
  #app .domain i{display:none}
  #app .domain.picked i{display:block;position:absolute;top:6px;right:6px;background:#ffdb8a}
 }
+#app .houseTurn{display:flex;align-items:center;justify-content:center;gap:15px;margin:18px auto 8px;padding:12px 0;text-align:left;background:linear-gradient(90deg,transparent,#080c1a70,transparent)}
+#app .houseTurn img{display:block;width:72px;height:72px;border-radius:50%;box-shadow:0 0 18px var(--tone),0 3px 8px #08071299}
+#app .houseTurn small{display:block;font:700 11px/1.5 system-ui;letter-spacing:2px;color:#ffda8b}
+#app .houseTurn strong{display:block;font-size:26px;line-height:1.2;color:#fff1cf}
+#app[data-stage=wait] .houseTurn{flex-direction:column;text-align:center}
+#app[data-stage=wait] .houseTurn img{width:min(42vw,180px);height:auto}
+#app[data-stage=vote] .houseTurn img{width:48px;height:48px}
