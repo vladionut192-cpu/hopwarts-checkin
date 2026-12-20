@@ -2,7 +2,7 @@
 html body[data-room]{background:#090f1c;isolation:isolate;--shade:#060910b5;--light:#ffe4a3}
 body[data-room] #scenery{position:fixed;inset:-8px;z-index:-2;pointer-events:none;overflow:hidden;background:center center/cover no-repeat;transition:transform .35s ease-out}
 #scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04071154,transparent 17%,#05091444 34%,var(--shade) 84%),radial-gradient(ellipse at 50% 46%,#04091455,transparent 75%)}
-body[data-room] :is(main>h1,main>header,.eventLogo,#name,.games>h2,#guideTitle){text-shadow:0 2px 6px #000,0 0 15px #000}
+body[data-room]:not([data-room=menu]) :is(main>h1,main>header,.eventLogo,#name,.games>h2,#guideTitle){text-shadow:0 2px 6px #000,0 0 15px #000}
 body[data-room] .vigil{display:none}
 #scenery i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffeeb8;box-shadow:0 0 7px #ffcd55;animation:drifting var(--pace) ease-in-out var(--lag) infinite}
 #scenery .bubble{width:7px;height:7px;background:#89f9b72a;box-shadow:inset 1px 1px 2px #c5fffa,0 0 8px #46e9bb}
@@ -22,14 +22,16 @@ body[data-room=cup] main article{filter:drop-shadow(0 4px 6px #0007)}
 body.commonRoom #app .welcome{margin-top:clamp(20px,7svh,85px)}
 body.commonRoom #portrait{filter:drop-shadow(0 6px 9px #0008)}
 body.commonRoom :is(#passPane,#portrait p,#portrait label,#capsuleLink){text-shadow:0 1px 5px #000,0 0 8px #040409}
-body[data-room=map] #evening #mapPane,body[data-room=post] #postPane{padding-top:clamp(26px,8svh,100px)}
+body[data-room=map] #evening #mapPane{padding-top:14px}
+body[data-room=post] #postPane{padding-top:0}
+body[data-room=post] #postPane .postForm{margin-top:14px}
 body[data-room=map] #mapPane .guide{background:linear-gradient(165deg,#1d130cf5,#100e12ef);padding:20px 14px;border-radius:9px;box-shadow:0 6px 20px #0006}
 body[data-room=map] #mapSheet:not(.sealed):after{content:"";position:absolute;left:25%;top:80%;width:2.4%;aspect-ratio:.6;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 45% 28%,#4d2012 0 36%,transparent 40%),radial-gradient(ellipse at 50% 82%,#4d2012 0 15%,transparent 19%);animation:steps 8s steps(1) infinite}
 @keyframes steps{0%,88%{opacity:0}12%{transform:translate(0,0);opacity:.7}21%{transform:translate(-90%,-115%) scaleX(-1);opacity:.8}30%{transform:translate(0,-230%);opacity:.72}39%{transform:translate(-90%,-345%) scaleX(-1);opacity:.75}48%{transform:translate(0,-460%);opacity:.76}57%{transform:translate(-90%,-575%) scaleX(-1);opacity:.77}66%{transform:translate(0,-690%);opacity:.65}75%{transform:translate(60%,-790%) rotate(35deg);opacity:.6}}
 body[data-room=post] #inbox,body[data-room=post] #postPane>p{text-shadow:0 1px 5px #000}
 body[data-room=post] #inbox details{text-shadow:none}
 body[data-room=menu] main{margin:clamp(65px,15svh,152px) auto 8px;width:min(94%,820px)}
-body[data-room=menu] main h1{text-shadow:none}
+body[data-room=menu] main>h1{text-shadow:none}
 body[data-room=menu] .item img{animation:brewHover 4s ease-in-out alternate infinite}
 body[data-room=menu] .item:nth-child(even) img{animation-delay:-2s}
 @keyframes brewHover{to{transform:translateY(-4px) rotate(1.5deg)}}
@@ -112,7 +114,7 @@ body[data-room=capsule] #compose{font-size:18px}
 @media(max-height:680px){
  body[data-room=boggart] .panel,body[data-room=duel] #lobby{margin-top:12px}
  body#lab[data-room] .stage{margin:5px auto}
- body[data-room=map] #evening #mapPane,body[data-room=post] #postPane{padding-top:8px}
+ body[data-room=map] #evening #mapPane{padding-top:8px}
 }
 @media(min-aspect-ratio:1/1){body[data-room] #scenery{background-position:center 36%}}
 @media(prefers-reduced-motion:reduce){body[data-room] *,body[data-room] *:before,body[data-room] *:after{animation:none!important;transition:none!important}}

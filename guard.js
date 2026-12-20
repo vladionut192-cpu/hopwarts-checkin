@@ -15,6 +15,18 @@
    if(!preview&&((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo)))){
     location.replace('/seara/');return
    }
+   const welcome=document.getElementById('menuWelcome')
+   if(welcome){
+    welcome.hidden=host||!night.houses.includes(v.house)||!v.label
+    if(!welcome.hidden){
+     const house=welcome.querySelector('small')
+     if(house.textContent!==v.house){
+      house.textContent=v.house
+      welcome.querySelector('img').src='/quiz/banners/'+encodeURIComponent(v.house)+'.webp'
+     }
+     welcome.querySelector('.greeting').textContent='Salut, '+v.label+'!'
+    }
+   }
    document.documentElement.classList.remove('checking','retrying')
    if(!host)night.update(e,v.now,v.scores)
    }catch(err){
