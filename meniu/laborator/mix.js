@@ -137,7 +137,8 @@ function track(recipe){
  dismiss.onclick=()=>track(null)
  $('clue').append(dismiss,title,hint(recipe))
 }
-const flask=art(14),paper=new Image()
+const flask=$('pot').firstElementChild,paper=new Image()
+const bottleSrc=r=>'art/flask-'+(r?recipes.indexOf(r):recipes.length)+'.webp'
 paper.src='/assets/pergament.webp'
 function renderBook(){
  $('list').replaceChildren()
@@ -149,7 +150,12 @@ function renderBook(){
   }
   const [name,ids]=recipe,entry=document.createElement('article'),title=document.createElement('strong')
   title.textContent=(found.has(recipe)?'✦ ':'◇ ')+name
-  entry.append(title)
+  const bottle=new Image()
+  bottle.className=found.has(recipe)?'bottle':'bottle silhouette'
+  bottle.alt=''
+  bottle.loading='lazy'
+  bottle.src=bottleSrc(recipe)
+  entry.append(bottle,title)
   if(difficulty(recipe)){
    const heat=document.createElement('small')
    heat.className='heat'
@@ -345,8 +351,8 @@ function finish(skip){
   }
  }
  $('again').textContent=newIngredient!==null?'Vezi ingredientele rare':'Prepară altă poțiune'
- $('pot').firstElementChild.alt='Poțiune'
- $('pot').firstElementChild.src=flask.src
+ flask.alt=secret?secret[0]:'Creație proprie'
+ flask.src=bottleSrc(secret)
  $('brew').hidden=true
  $('msg').textContent=fresh?'Rețetă descoperită!':secret?secret[0]:'Creație proprie'
  $('grade').textContent=skip?'Poțiunea e gata!':['Fum de ucenic','Abur fermecat','Esență rară','Elixir perfect'][hits]+' · '+hits+'/3'
@@ -368,8 +374,8 @@ const canvas=document.createElement('canvas')
 canvas.width=840;canvas.height=1050
 function render(){
  const title=$('title').value.trim(),g=canvas.getContext('2d')
- $('save').hidden=!title
- if(!title)return
+ $('save').hidden=!title||!flask.complete||!flask.naturalWidth
+ if($('save').hidden)return
  g.clearRect(0,0,840,1050)
  if(paper.naturalWidth)g.drawImage(paper,0,0,840,1050)
  else {g.fillStyle='#ffe0ab';g.fillRect(0,0,840,1050)}
@@ -378,7 +384,7 @@ function render(){
  function line(text,y,font,col='#48200d'){g.fillStyle=col;g.font=font;g.fillText(text,420,y,658)}
  line('H O P W A R T S   ✦   2 0 2 7',140,'bold 30px Georgia')
  line(title,258,'80px Caslon, Georgia','#752317')
- if(flask.naturalWidth)g.drawImage(flask,232,278,376,416)
+ g.drawImage(flask,212,278,416,416)
  line($('grade').textContent,752,'42px Caslon, Georgia','#752317')
  line(names([...chosen]),822,'bold 38px Georgia')
  line(found.has(final)?'✦ Maestru al poțiunilor ✦':'Laboratorul de poțiuni',892,'48px Caslon, Georgia')
@@ -387,7 +393,7 @@ function render(){
 }
 let redraw
 $('title').oninput=()=>{
- $('save').hidden=!$('title').value.trim()
+ if(!$('title').value.trim())$('save').hidden=true
  clearTimeout(redraw);redraw=setTimeout(render,250)
 }
 $('save').onclick=()=>{clearTimeout(redraw);render()}

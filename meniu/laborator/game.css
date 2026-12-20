@@ -108,3 +108,8 @@
 #lab #timing.failed h2{color:var(--ruby)}
 #lab #timing.failed img{filter:grayscale(1)}
 #lab #timing.failed #hit{background:linear-gradient(#29614a,#133f30)}
+
+#list article{display:flow-root}
+#list .bottle{float:right;width:clamp(64px,18vw,92px);aspect-ratio:1;margin:0 0 4px 6px;filter:drop-shadow(0 3px 2px #62370944)}
+#list .silhouette{filter:brightness(0);opacity:.24}
+#pot img[src*="flask-"]{display:block;aspect-ratio:1}
