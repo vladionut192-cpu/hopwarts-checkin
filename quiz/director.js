@@ -254,7 +254,8 @@ function nightView(s){
  if(admin)director(s)
  $('#waiting').hidden=!waiting
  $('#app').hidden=blocked
- $('#dock').hidden=!!admin||waiting||!['lobby','done'].includes(s.stage)
+ $('#dock').hidden=!!admin||waiting||quiz
+ $('main>footer').hidden=!admin&&quiz
  if(waiting){
   if(!$('#waiting iframe'))$('#waiting').innerHTML='<p role="status"></p><iframe title="Cupa și probele" src="/clasament/?asteptare"></iframe>'
   const note='Bun venit, '+s.label+'! '+(e.phase==='hat'?'Privește Pălăria pe televizor. Casa ta va apărea aici.':e.phase==='arrival'?'După ceremonie, casa ta va apărea aici.':'Cere gazdei să te repartizeze.')
@@ -294,7 +295,7 @@ function nightView(s){
   document.getElementById('duelLink').hidden=e.phase!=='games'
   $('#capsuleLink').hidden=!enabled||!!night.demo
   const key=[e.phase,e.current,!!enabled].join('/')
-  $('#alert').hidden=s.stage!=='lobby'
+  $('#alert').hidden=quiz||s.stage!=='lobby'
   if(key!==noticeKey){
    noticeKey=key
    $('#alert').innerHTML=enabled&&!night.demo&&!night.games.includes(e.current)&&!['pause','final'].includes(e.phase)?'<a href="/capsula/">Scrie-ți pentru 2027 →</a>':e.phase==='pause'?'Pauză · revenim în curând':e.phase==='final'?'<a href="/clasament/">Vezi clasamentul final →</a>':''
