@@ -3,14 +3,22 @@
 <title>Albumul vrăjitorilor · Hopwarts</title>
 <link rel="stylesheet" href="/night.css?v=10"><link rel="stylesheet" href="/event.css?v=2">
 <link rel="stylesheet" href="/dock.css"><link rel="stylesheet" href="/album/album.css?v=5">
-<script src="/night.js?v=15"></script>
-<link rel="stylesheet" href="/rooms/rooms.css?v=1"><script defer src="/rooms/rooms.js?v=1" data-room="album"></script><script src="/flight.js?v=2"></script><script src="/guard.js?v=12"></script>
+<script src="/night.js?v=60"></script>
+<link rel="stylesheet" href="/rooms/rooms.css?v=1"><script defer src="/rooms/rooms.js?v=1" data-room="album"></script><script src="/flight.js?v=2"></script><script src="/guard.js?v=60"></script>
 <main><h1>Albumul vrăjitorilor</h1>
 <div class="summary">
 <div class="progress"><span id="count">Se deschide albumul…</span><progress id="bar" aria-label="Cărți descoperite"></progress></div>
 <div class="totals" hidden><div><b id="earned"></b> contribuția ta</div><div><b id="teamScore"></b> <span id="team"></span></div></div></div>
 <p class="intro">Fiecare carte nouă aduce <b>+1 punct</b> casei tale. Limita este de 60 de puncte pe casă.</p>
 <div class="tools" id="actions"><button id="show" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4M14 20h2M20 14h2"/></svg>Codul meu</button><button id="scan" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg>Scanează</button></div>
+<details id="official" class="panel" hidden>
+<summary style="cursor:pointer;color:#ffda8b;font-size:21px">Fotografia casei · +30 p.</summary>
+<p id="photoState" role="status"></p>
+<div id="photoForm">
+<p>Adunați-vă pentru fotografia oficială. Cere acordul tuturor celor din poză. Doar organizatorii o pot descărca. Orice membru poate trimite prima fotografie.</p>
+<label class="primary" style="display:block;padding:12px;cursor:pointer">Alege o fotografie<input id="photoInput" type="file" accept="image/*" style="display:block;width:100%;margin-top:8px"></label>
+<img id="photoPreview" alt="Previzualizare" hidden style="width:100%;max-height:40vh;object-fit:contain">
+<button id="sendPhoto" class="primary" disabled>Trimite pentru casa mea</button></div></details>
 <section id="offer" hidden class="panel">
 <button id="make" class="primary">Generează codul</button>
 <div id="ticket" hidden><div id="qr"></div><strong id="digits"></strong><p id="expires"></p></div>
@@ -29,5 +37,5 @@
 <dialog id="cardView"><form method="dialog"><button>Închide</button></form><div id="prize" hidden></div><div id="bigCard"></div><h2 id="guest"></h2><p id="house"></p></dialog>
 <div id="msg" role="status"></div>
 </main>
-<script src="/album/qr.js"></script><script src="/album/album.js?v=6"></script>
+<script src="/album/qr.js"></script><script src="/album/album.js?v=60"></script>
 <nav hidden id="dock" aria-label="Meniul serii"></nav><script src="/dock.js?v=3"></script></html>

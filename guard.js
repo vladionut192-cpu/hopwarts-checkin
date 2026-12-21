@@ -11,6 +11,10 @@
    const e=v.event
    const host=!!v.codes
    const preview=host&&page==='gringotts'&&new URLSearchParams(location.search).has('preview')
+   if(!host&&v.house&&e.current===4){
+    document.documentElement.classList.remove('checking','retrying')
+    night.update(e,v.now,v.scores);return
+   }
    if(page==='duel'&&(host||e.phase!=='games')||page==='album'&&host){location.replace('/seara/');return}
    if(!preview&&((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo)))){
     location.replace('/seara/');return

@@ -135,7 +135,55 @@ $('collection').addEventListener('touchend',e=>{
  if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1)
  touch=null
 },{passive:true})
+let prepared,uploading=false,photoSeq=0
+function official(ready){
+ if(!$('official')||night.demo)return
+ $('official').hidden=false
+ $('photoForm').hidden=ready
+ $('official').querySelector('summary').textContent=ready?'Fotografia casei · +30 p. ✓':'Fotografia casei · +30 p.'
+ if(ready)$('photoState').textContent='Fotografie primită. Casa a câștigat 30 de puncte.'
+ else if($('photoState').textContent.startsWith('Fotografie primită'))$('photoState').textContent=''
+}
+if($('photoInput'))$('photoInput').onchange=async()=>{
+ const file=$('photoInput').files[0],seq=++photoSeq
+ prepared=null;$('sendPhoto').disabled=true;$('photoPreview').hidden=true
+ if(!file)return
+ const url=URL.createObjectURL(file)
+ try{
+  $('photoState').textContent='Pregătim fotografia…'
+  const img=new Image();img.src=url;await img.decode()
+  if(seq!==photoSeq)return
+  const factor=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight)),canvas=document.createElement('canvas')
+  canvas.width=Math.round(img.naturalWidth*factor);canvas.height=Math.round(img.naturalHeight*factor)
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.88))
+  if(seq!==photoSeq)return
+  if(!blob)throw Error()
+  prepared=blob
+  const preview=$('photoPreview')
+  if(preview.src)URL.revokeObjectURL(preview.src)
+  preview.src=URL.createObjectURL(blob);preview.hidden=false
+  $('photoState').textContent='Verifică fotografia înainte de trimitere.'
+  $('sendPhoto').disabled=false
+ }catch{$('photoState').textContent='Imaginea nu a putut fi deschisă. Încearcă un JPG.'}
+ finally{URL.revokeObjectURL(url)}
+}
+if($('sendPhoto'))$('sendPhoto').onclick=async()=>{
+ if(!prepared||uploading||night.demo)return
+ uploading=true;$('sendPhoto').disabled=$('photoInput').disabled=true
+ const form=new FormData()
+ form.append('op','housePhoto');form.append('token',token);form.append('photo',prepared,'casa.jpg')
+ $('photoState').textContent='Se trimite…'
+ try{
+  const response=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:form})
+  const data=await response.json()
+  if(!response.ok)throw Error(data.error)
+  prepared=null;official(true);window.charm?.('win')
+ }catch(err){$('photoState').textContent=err.message;await run('State')}
+ finally{uploading=false;$('photoInput').disabled=false;$('sendPhoto').disabled=!prepared}
+}
 function render(v){
+ if(v.album)official(v.album.official)
  latest=v
  $('count').textContent=v.cards.length+' / '+v.total+' cărți'
  $('bar').max=v.total;$('bar').value=v.cards.length

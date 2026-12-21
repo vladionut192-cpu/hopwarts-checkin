@@ -22,17 +22,29 @@ window.night=(()=>{
  }
  // Banda de repetiție apare o singură dată, nu și în ferestrele încorporate.
  if(demo&&window.top===window.self)document.documentElement.classList.add('rehearsal')
- const available=(e,i)=>e.phase==='games'&&games.includes(i)&&!e.done.includes(i)&&(i!==4||e.current===4)
+ const available=(e,i)=>e.phase==='games'&&games.includes(i)&&(e.current!==4||i===4)&&!e.done.includes(i)&&(i!==4||e.current===4)
  function status(e,i){return e.done.includes(i)?'Finalizată':e.current===i?'În desfășurare':available(e,i)?'Joacă liber':e.phase==='final'?'Închisă':e.phase==='pause'?'Pauză':'Urmează'}
  const label=e=>games.includes(e.current)?names[e.current]:phases[e.phase]
  let event,delta=0,scene='',overlay
  function update(e,now,scores){
+  if(!(e.midnight&&now<e.midnight+14000)&&e.current===4&&player()&&!sessionStorage.hostKey&&window.top===window.self&&!location.pathname.startsWith('/seara')&&!location.pathname.startsWith('/quiz')&&!location.search.includes('tv')){
+   let modal=document.getElementById('summon')
+   if(!modal){
+    modal=document.createElement('dialog');modal.id='summon'
+    modal.style.cssText='max-width:min(90vw,460px);text-align:center;background:#142037;color:#fff2ce;border:2px solid #e3b970;padding:30px;border-radius:20px'
+    const label=document.createElement('h2');label.textContent=e.tie?'Moarte subită':'Quizul Caselor'
+    const link=document.createElement('a');link.href='/seara/';link.textContent='Intră în Sala Mare →';link.style.cssText='display:block;background:#ffdc94;color:#301c0e;padding:15px;border-radius:10px;font:700 18px system-ui'
+    modal.append(label,'Consiliul Caselor vă convoacă!',document.createElement('br'),document.createElement('br'),link)
+    modal.oncancel=ev=>ev.preventDefault();document.body.append(modal);if(modal.showModal)modal.showModal();else{modal.open=true;modal.style.position='fixed';modal.style.zIndex='100000'}
+   }
+  }else document.getElementById('summon')?.remove()
   window.dispatchEvent(new CustomEvent('hopnight',{detail:{...e,scores,serverNow:now}}))
   event={...e,scores};delta=now-Date.now();show()
  }
  function show(){
   if(!event)return
   const t=Date.now()+delta,e=event
+  if(e.targetTime&&t>=e.targetTime-60000)e.midnight=e.targetTime
   let content='',key=''
   if(e.phase==='final'&&e.scores){
    const elapsed=t-e.finalAt
@@ -47,12 +59,16 @@ window.night=(()=>{
    }
   }else if(e.midnight&&t<e.midnight+14000){
    const n=Math.ceil((e.midnight-t)/1000)
+   document.getElementById('summon')?.remove()
+   document.querySelectorAll('dialog[open]').forEach(d=>d.close?.())
    key='midnight'+Math.max(0,n)
-   content=n>0?'<small>Revelion la Hopwarts</small><h1>'+n+'</h1>':'<h1>La mulți ani, Hopwarts!</h1><p>✦ 2027 ✦</p>'
+   content=n>10?'<small>Revelion la Hopwarts</small><h1>'+(n===60?'01:00':'00:'+String(n).padStart(2,'0'))+'</h1><p>Pregătiți paharele!</p>':n>0?'<small>Revelion la Hopwarts</small><h1>'+n+'</h1>':'<h1>La mulți ani, Hopwarts!</h1><p>✦ 2027 ✦</p>'
   }
   if(key===scene)return
   scene=key
   if(!overlay){overlay=document.createElement('section');overlay.id='celebrate';document.body.append(overlay)}
+  overlay.style.zIndex='2147483647'
+  overlay.style.pointerEvents=key?'auto':'none'
   overlay.hidden=!key
   overlay.innerHTML=content
   if(key&&(!key.startsWith('midnight')||key==='midnight0')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

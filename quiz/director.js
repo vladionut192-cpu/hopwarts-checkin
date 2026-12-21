@@ -68,6 +68,8 @@ async function announceOne(k,hat,name){
 }
 function nextStep(s,o){
  const {e,phase,game,live,hat,remaining,hatLocked,quizDone,midnightLive,finalAt}=o
+ if(e.tie)return ['Moarte subită','Doar casele la egalitate răspund. Dacă nimeni nu nimerește, toate rămân în joc.']
+ if(midnightLive)return ['La mulți ani!','Jocul se reia după numărătoare.']
  if(phase==='closed')return ['Porțile sunt închise','Când încep să sosească invitații, deschide intrarea. Telefoanele lor vor afișa lista de nume.']
  if(phase==='arrival')return ['Primirea invitaților',s.count+' din '+s.codes.length+' invitați și-au ales numele pe telefon. Când sala e pregătită, pornește ceremonia Pălăriei.']
  if(phase==='hat'){
@@ -92,10 +94,11 @@ function director(s){
  const quizDone=live&&game===4&&s.total&&s.i+1===s.total&&s.end&&now>=s.end
  const finalFrom=e.midnight?e.midnight+14000:0,finalLocked=now<=finalFrom
  const midnightLive=!!e.midnight&&finalLocked
- const key=JSON.stringify([e,s.codes,hat,hatLocked,quizDone,finalLocked,s.scores,s.eligible,s.safe,s.count])
+ const warning=e.targetTime&&now>=e.targetTime-300000&&now<e.targetTime
+ const key=JSON.stringify([warning,e,s.tiebreak&&s.stage,s.photos,s.upcoming,s.codes,hat,hatLocked,quizDone,finalLocked,s.scores,s.eligible,s.safe,s.count])
  if(panelKey===key)return
  panelKey=key
- const draft=['team','delta','searchGuest','directorMsg','newGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
+ const draft=['stepScore','team','delta','searchGuest','directorMsg','newGuest'].map(id=>[id,$('#'+id)?.value,document.activeElement?.id===id])
  const box=$('#director'),keep=[...box.querySelectorAll('details[open]')].map(n=>n.id)
  const btn=(action,text,cls='',disabled=false)=>'<button data-command="'+action+'"'+(cls?' class="'+cls+'"':'')+(disabled?' disabled':'')+'>'+text+'</button>'
  const toggle=(action,text,on,disabled=false,help='')=>'<button role="switch" aria-checked="'+on+'" data-command="'+action+'" '+(disabled?'disabled':'')+'><span>'+text+(help?'<small>'+help+'</small>':'')+'</span></button>'
@@ -111,7 +114,8 @@ function director(s){
   const name=s.codes.find(c=>Number(c[0])===id)?.[1],h=hat.shown[j]
   return '<div class="row">'+esc(name)+' · '+(H[h]||'…')+(h!=null?'<button data-repeat="'+h+'" '+(hatLocked?'disabled':'')+'>Repetă</button>':'')+'</div>'
  }).reverse().join('')
- const finalBtn=finalLocked?'<button data-command="final" class="primary danger" disabled>'+wait(finalFrom,'Premierea se poate porni în # s')+'</button>':btn('final','Închide Cupa și începe premierea','primary danger')
+ const tied=s.scores.filter(v=>v===Math.max(...s.scores)).length>1
+ const finalBtn=finalLocked?'<button data-command="final" class="primary danger" disabled>'+wait(finalFrom,'Premierea se poate porni în # s')+'</button>':btn('final',tied?'Egalitate · pornește departajarea':'Închide Cupa și începe premierea','primary danger')
  let actions=''
  if(phase==='arrival'||phase==='closed')actions=toggle('doors','Intrarea invitaților',phase==='arrival',false,phase==='arrival'?'Deschisă · telefoanele pot alege un nume':'Închisă')+(phase==='arrival'?btn('ceremony','Pornește ceremonia Pălăriei','primary'):'<p class="hint">Deschide întâi intrarea. Ceremonia se pornește după ce sosesc invitații.</p>')
  if(phase==='hat')actions=roster+(hat.seen.length?toggle('games','Ceremonia Pălăriei',true,hatLocked,'Oprește-o ca să deschizi jocurile'):'')
@@ -123,7 +127,7 @@ function director(s){
    actions+='<details id="skipStep"><summary>Anulează proba</summary><p class="hint">Proba se închide fără punctele automate. Punctele manuale rămân.</p>'+btn('skip','Încheie fără scor automat','danger')+'</details>'
   }else{
    if(phase==='games'&&!e.done.includes(4)&&!midnightLive)actions+=btn('start','Pornește Quizul Caselor','primary')
-   if(!e.midnight)actions+=btn('midnight','Pornește numărătoarea de Anul Nou',e.done.includes(4)?'primary':'')
+   if(night.demo&&!e.midnight)actions+=btn('midnight','Pornește numărătoarea de Anul Nou',e.done.includes(4)?'primary':'')
    if(e.midnight)actions+=finalBtn
    actions+=toggle(phase==='games'?'pause':'resume','Pauză',phase==='pause',false,phase==='pause'?'Activă · telefoanele așteaptă':'Oprește jocurile pentru câteva minute')
    if(list)actions+='<details id="late"><summary>Invitați întârziați · '+remainingList.length+'</summary>'+roster+'</details>'
@@ -136,12 +140,18 @@ function director(s){
    btn('frost','Înghețul umbrelor')+btn('rain','Ploaia de aur · 20 s')+btn('eclipse','Eclipsă · Lumos')+
    '<input id="directorMsg" maxlength="220" aria-label="Mesajul Directorului" placeholder="Mesaj pentru toată sala">'+btn('message','Trimite pe ecrane'))+'</details>'
  }
- if(s.undo&&['games','pause'].includes(phase)){
+ if(e.tie){
+  actions=(s.stage==='done'?btn('tieNext',s.survivors.length===1?'Validează +1 și începe premierea':'Următoarea întrebare de departajare','primary'):'<p>Departajare în curs…</p>')+btn('tieCancel','Revino în pauză')
+ }
+ if(warning)actions='<p class="now">Pregătiți paharele! La 23:59 pornește automat numărătoarea. Ultima rundă poate începe înainte de 23:58:36.</p>'+actions
+ else if(!night.demo&&!final&&!e.midnight)actions+='<p class="hint">Numărătoare automată la 23:59 · ora României</p>'
+ if(phase==='hat'&&s.upcoming?.length)actions='<p>Se pregătesc · '+s.upcoming.map(esc).join(' · ')+'</p>'+actions
+ if(!live&&s.undo&&['games','pause'].includes(phase)){
   const changes=s.undo.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')
   actions+='<details id="undoScore"><summary>Corectează ultimul punctaj manual</summary>'+btn('undo','Anulează · '+changes)+'</details>'
  }
  const order=[0,1,2,3].sort((a,b)=>s.scores[b]-s.scores[a])
- const scores=night.houses.map((h,k)=>'<b data-h="'+k+'"><i></i>'+h+' <strong>'+s.scores[k]+'</strong>'+(order[0]===k&&s.scores[k]?'<em>locul 1</em>':'')+'</b>').join('')
+ const scores=night.houses.map((h,k)=>'<b data-h="'+k+'"><i></i>'+h+' <strong>'+s.scores[k]+'</strong>'+(s.scores[order[0]]===s.scores[k]&&s.scores[k]?'<em>locul 1</em>':'')+'</b>').join('')
  const ledger=s.ledger.slice().reverse().map(v=>'<p>'+(v.step?night.names[v.step]:'Corecție')+' · '+(v.auto?'Validare':'Manual')+'<br>'+v.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')+'</p>').join('')
  const test=night.demo?'<p class="hint">Ești în repetiție. Nimic din ce faci aici nu atinge seara reală.</p><a target="_blank" rel="noopener" href="/seara/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția de la zero')+btn('exit','Revino la seara reală'):'<p class="hint">Exersează toată seara cu date fictive, fără să atingi scorurile reale.</p>'+btn('demo','Intră în repetiție')
  // Antetul, pașii serii și „ce urmează” stau deasupra blocului quizului.
@@ -155,11 +165,12 @@ function director(s){
  '<div class="now"><small>Acum</small><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p></div>'+
  '<div class="tally">'+s.count+' / '+s.codes.length+' conectați · '+s.assigned+' repartizați</div>'
  box.innerHTML='<div class="panel">'+actions+'<p id="dirStatus" role="status"'+(note?'':' hidden')+'>'+esc(note)+'</p></div>'+
- (['games','pause','final'].includes(phase)?'<h3 class="label">Cupa Caselor · în timp real</h3><div class="scores">'+scores+'</div>'+(live&&game===4&&!quizDone?'<p class="hint">Punctele quizului apar după ultima întrebare.</p>':''):'')+
- (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case'+(s.safe.order?.length?' · '+s.safe.order.map(h=>night.houses[h]).join(', '):'')+'</summary><a class="entry" href="/jocuri/gringotts/?preview">Vezi animația seifului</a><p>O cifră e pe medalion și una în Camera Secretelor de pe hartă. Ascunde celelalte două în bar.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong><p>În decor · '+esc(s.safe.engraving)+' · Hartă · '+esc(s.safe.mapDigit)+'</p><p>De ascuns în bar · '+esc(s.safe.code.replace(s.safe.engraving,'').replace(s.safe.mapDigit,'').split('').sort().join(' · '))+'</p></details>'+night.houses.map((name,i)=>{const k=(s.safe.order||[]).indexOf(i);return '<p>'+name+(s.safe.unlocked[i]?' · ✓ locul '+(k+1)+' · +'+([150,100,75,50][k]??150)+' puncte':' · Seif închis')+'</p>'}).join('')+'</details>':'')+
+ (['games','pause','final'].includes(phase)?'<h3 class="label">Cupa Caselor · în timp real</h3><div class="scores">'+scores+'</div>'+(live&&!e.tie&&game===4&&!quizDone?'<p class="hint">Punctele quizului apar după ultima întrebare.</p>':''):'')+
+ (s.safe?'<details id="safe"><summary>Gringotts · '+s.safe.unlocked.filter(Boolean).length+' / 4 case'+(s.safe.order?.length?' · '+s.safe.order.map(h=>night.houses[h]).join(', '):'')+'</summary><a class="entry" href="/jocuri/gringotts/?preview">Vezi animația seifului</a><p>O cifră e pe medalion și una în Camera Secretelor de pe hartă. Ascunde celelalte două în bar.</p><details id="showSafe"><summary>Arată codul '+(night.demo?'de repetiție':'serii')+'</summary><strong style="font:32px Georgia;letter-spacing:.25em">'+esc(s.safe.code)+'</strong><p>În decor · '+esc(s.safe.engraving)+' · Hartă · '+esc(s.safe.mapDigit)+'</p><p>De ascuns în bar · '+esc(s.safe.code.replace(s.safe.engraving,'').replace(s.safe.mapDigit,'').split('').sort().join(' · '))+'</p></details>'+night.houses.map((name,i)=>{const k=(s.safe.order||[]).indexOf(i);return '<p>'+name+(s.safe.unlocked[i]?' · ✓ locul '+(k+1)+' · +'+([100,80,65,50][k]??100)+' puncte':' · Seif închis')+'</p>'}).join('')+'</details>':'')+
  (!final?'<details id="addGuest"><summary>Adaugă un invitat neanunțat</summary><p class="hint">Apare imediat în lista de pe telefoane și în lista Pălăriei. Casa se alege automat, ca să rămână echilibrate.</p><input id="newGuest" maxlength="40" autocomplete="off" aria-label="Numele invitatului" placeholder="Numele complet">'+btn('guestAdd','Adaugă invitatul')+'</details>':'')+
  (past?'<details id="announced"><summary>Repartizați · '+hat.seen.length+'</summary>'+past+'</details>':'')+
- (phase==='games'?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful, vrăjile, duelurile, albumul și bila aurie se calculează automat.</p><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Puncte, inclusiv negative">'+btn('adjust','Aplică punctajul')+'</details>':'')+
+ (!night.demo&&s.photos?.some(Boolean)?'<details id="housePhotos"><summary>Fotografii oficiale</summary>'+s.photos.map((yes,h)=>yes?'<p>'+H[h]+' · +30</p><button data-photo="'+h+'">Descarcă fotografia</button>'+(!final&&!live?'<button data-remove="'+h+'">Șterge poza și retrage 30 p.</button>':''):'').join('')+'</details>':'')+
+ (phase==='games'&&!live?'<details id="manual"><summary>Punctaj manual și corecții</summary><p>Quizul, seiful, vrăjile, duelurile, albumul și bila aurie se calculează automat.</p><p>Introdu totalul brut al probei o singură dată. 150 brut = 100 în Cupă. Corecțiile se aplică direct.</p><select aria-label="Proba" id="stepScore">'+[2,3,5,6,7,9,0].map(k=>'<option value="'+k+'">'+(k?night.names[k]:'Corecție liberă')+'</option>').join('')+'</select><select aria-label="Casa" id="team">'+night.houses.map((h,k)=>'<option value="'+k+'">'+h+'</option>').join('')+'</select><input id="delta" type="number" placeholder="Scor brut sau corecție">'+btn('adjust','Aplică punctajul')+'</details>':'')+
  '<details id="extras"><summary>Mai multe opțiuni</summary><details id="history"><summary>Ultimele scoruri</summary>'+(ledger||'<p>Încă nimic.</p>')+'</details><details id="people"><summary>Prezență și telefoane</summary>'+s.codes.map(([id,n,on])=>'<div class="row">'+esc(n)+(on?(!live&&!final?'<button onclick="release('+id+')">Deblochează</button>':' ✓'):' · neconectat')+'</div>').join('')+'</details>'+
  (!night.demo?'<a href="/capsula/">Expeditorul capsulei</a> · <a href="/director/portrete/">Portrete aprobate</a>':'')+'<div class="panel practice">'+test+'</div></details>'
  for(const [id,value,focused] of draft){
@@ -186,6 +197,21 @@ function director(s){
  box.onclick=async ev=>{
   const target=ev.target.closest('button')
   if(!target||target.disabled)return
+  if(target.dataset.photo!=null||target.dataset.remove!=null){
+   const remove=target.dataset.remove!=null,h=Number(target.dataset.remove??target.dataset.photo)
+   if(remove&&!confirm('Ștergi fotografia casei '+H[h]+' și retragi cele 30 de puncte?'))return
+   const data=new FormData()
+   for(const [k,v] of Object.entries({admin,rev:e.rev,house:h,op:remove?'houseRemove':'houseDownload'}))data.append(k,v)
+   target.disabled=true
+   try{
+    const r=await fetch('https://hopwarts-api.vladionut192.workers.dev/cards',{method:'POST',body:data})
+    if(!r.ok)throw Error((await r.json()).error)
+    if(!remove){
+     const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=H[h]+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    }
+   }catch(err){setNote(err.message)}finally{target.disabled=false}
+   return
+  }
   if(target.dataset.person!=null){
    if(search)search.value=''
    return announceOne(Number(target.dataset.person),hat,target.textContent)
@@ -224,9 +250,14 @@ function director(s){
    if(!Number.isInteger(fields.delta)||!fields.delta||Math.abs(fields.delta)>1000)return setNote('Introdu un număr întreg între −1000 și 1000, diferit de zero.')
    prompt=night.houses[fields.house]+' · '+(fields.delta>0?'+':'')+fields.delta+' puncte?'
   }
+  if(action==='adjust'&&Number($('#stepScore').value)){
+   if(fields.delta<1||fields.delta>150)return setNote('Scorul brut trebuie să fie între 1 și 150.')
+   fields.action='physical';fields.step=Number($('#stepScore').value);fields.raw=fields.delta
+   prompt=night.names[fields.step]+' · '+H[fields.house]+' · '+fields.raw+' brut → '+Math.round(fields.raw*100/150)+' puncte în Cupă?'
+  }
   if(action==='skip')prompt='Închizi definitiv proba fără a prelua rezultatul automat? Punctele manuale rămân.'
   if(action==='midnight')prompt='Pornești numărătoarea? La repetiție durează 12 secunde. În ultimul minut din 2026 se sincronizează cu ora 00:00.'
-  if(action==='final')prompt='Blochezi definitiv punctajele și începi premierea pe toate ecranele?'
+  if(action==='final')prompt='Cheamă invitații în Pașaport. Închizi punctajul? Dacă e egalitate pe primul loc, începe imediat departajarea în Pașaport. Altfel începe premierea.'
   if(action==='ceremony')prompt='Pornești ceremonia Pălăriei? Telefoanele invitaților vor aștepta casa.'
   if(action==='games')prompt='Închei ceremonia și deschizi jocurile? Doar quizul va aștepta startul tău.'
   if(action==='finish')prompt=game===4?'Validezi quizul? Punctele intră în Cupă și jocurile libere se redeschid.':'Validezi punctajul și închei proba „'+night.names[game]+'”?'
@@ -237,6 +268,7 @@ function director(s){
   setNote('Se salvează…',true)
   try{
    await api(['demoReset','guestAdd'].includes(action)?action:'control',fields)
+   if(action==='adjust'&&$('#delta'))$('#delta').value=''
    if(action==='message'&&$('#directorMsg'))$('#directorMsg').value=''
    if(action==='demoReset')return location.reload()
    if(action==='guestAdd'){$('#newGuest').value='';setNote(fields.name+' a fost adăugat. Își poate alege numele pe telefon.')}

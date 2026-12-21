@@ -151,13 +151,13 @@ function draw(v){
     parent.append(el)
     return el
    }
-   line('small','Runda '+(q.i+1)+' / '+q.total+'  ✦  Răspunde '+H[q.target])
+   line('small',q.tiebreak?q.houses.map(h=>H[h]).join(' · '):'Runda '+(q.i+1)+' / '+q.total+'  ✦  Răspunde '+H[q.target])
    if(!done)line('b','').id='tvTime'
    if(q.category)line('small',q.category)
    line('h1',q.stage==='vote'?'Trei case aleg domeniul':q.stage==='wait'?'Pregătiți-vă!':q.question)
    const grid=line('div','')
    for(const [i,v] of (q.choices||[]).entries()){
-    const item=line('p','ABCD'[i]+' · '+v+(done?'  ('+q.votes[i]+')':''),grid)
+    const item=line('p','ABCD'[i]+' · '+v+(done&&!q.tiebreak?'  ('+q.votes[i]+')':''),grid)
     if(q.stage==='vote'&&domainArt[v]){
      item.className='domain'
      item.style.setProperty('--art','url(/quiz/domains/'+domainArt[v]+'.webp)')
@@ -165,7 +165,8 @@ function draw(v){
     if(i===q.right){item.className='correct';item.textContent+=' ✓'}
     else if(i===q.winner)item.className='incorrect'
    }
-   if(done)line('h2',(q.winner==null?(q.received?'Egalitate':'Fără răspuns'):H[q.target]+' a ales '+'ABCD'[q.winner])+' · '+(q.delta>0?'+':'')+q.delta+' p.')
+   if(done&&q.tiebreak)line('h2',q.survivors.length===1?H[q.survivors[0]]+' · +1 la validare':'Continuă · '+q.survivors.map(h=>H[h]).join(' · '))
+   else if(done)line('h2',(q.winner==null?(q.received?'Egalitate':'Fără răspuns'):H[q.target]+' a ales '+'ABCD'[q.winner])+' · '+(q.delta>0?'+':'')+q.delta+' p.')
 
   }
   night.update(v.event,v.now,v.scores)
@@ -183,6 +184,7 @@ function draw(v){
   $('totals').innerHTML=H.map((h,i)=>'<div style="--tone:'+tones[i]+'"><img alt="" src="/palaria/crest/'+'GSRH'[i]+'.webp"><span>'+h+'</span><b>'+v.counts[i]+'</b></div>').join('')
  }
  $('count').textContent=v.total?v.counts.reduce((a,b)=>a+b,0)+' / '+v.total+' repartizați':'Ceremonia începe în curând'
+ if($('upNext'))$('upNext').textContent=v.next?.length?'Se pregătesc  ✦  '+v.next.join('  ·  '):''
  music(enabled&&(phase==='hat'||!!finalUntil))
  tick()
 }
