@@ -14,37 +14,13 @@ function doGet() {
     .setTitle("Hopwarts Check-in · Revelion 2027");
 }
 
-// Apelat din formular prin google.script.run
-function salveaza(data) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sh = ss.getSheetByName(TAB);
-    if (!sh) {
-      sh = ss.insertSheet(TAB);
-      sh.appendRow(COLOANE);
-      sh.setFrozenRows(1);
-      sh.getRange(1, 1, 1, COLOANE.length).setFontWeight("bold").setBackground("#f1e4c3");
-    }
-    data = data || {};
-    data.trimis = new Date();
-    // telefonul ca text, ca să nu-și piardă 0-ul din față
-    if (data.telefon) data.telefon = "'" + String(data.telefon);
-    sh.appendRow(COLOANE.map(function (c) { return data[c] === undefined ? "" : data[c]; }));
-    return "ok";
-  } finally {
-    lock.releaseLock();
-  }
+// Înscrieri închise. Nu scriem în foaie nici din formulare deja deschise.
+function salveaza() {
+  throw new Error("Lista pentru Revelion s-a închis.");
 }
 
-// Formularul trimite aici (CONFIG.SCRIPT_URL din index.html)
-// Răspunde cu datele de plată ținute în Project Settings > Script properties (IBAN), ca să nu stea în cod.
-function doPost(e) {
-  salveaza(JSON.parse(e.postData.contents));
-  const props = PropertiesService.getScriptProperties();
-  const iban = props.getProperty("IBAN") || "";
-  const telefon = props.getProperty("TELEFON_REVOLUT") || "";
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, iban: iban, telefon: telefon }))
-    .setMimeType(ContentService.MimeType.JSON);
+function doPost() {
+  return ContentService.createTextOutput(JSON.stringify({
+    ok: false, closed: true, message: "Lista pentru Revelion s-a închis."
+  })).setMimeType(ContentService.MimeType.JSON);
 }
