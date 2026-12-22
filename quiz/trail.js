@@ -18,10 +18,10 @@ window.mountBarMap=(pane,key)=>{
   <h2 id="guideTitle">Regulamentul serii</h2>
   <h3>Programul de Revelion</h3>
   <ol>
-   <li><time>21:00–21:30</time><div><b>Sosirea la Hopwarts</b>Scanează codul QR de pe bilet, alege-ți numele și descoperă probele în Cupă.</div></li>
-   <li><time>22:00</time><div><b>Ceremonia Pălăriei</b>Când îți auzi numele, pune-ți pălăria. Vei găsi casa ta în Pașaport. După ceremonie încep jocurile!</div></li>
-   <li><time>00:00</time><div><b>La mulți ani!</b>Numărăm împreună ultimele secunde din 2026. După miezul nopții poți scrie în Capsula timpului. Jocurile continuă până la 03:00.</div></li>
-   <li><time>03:00</time><div><b>Decernarea Cupei</b>Casa cu cele mai multe puncte câștigă. Urmează premiile, diplomele și scrisorile.</div></li>
+   <li><time>19:00–21:00</time><div><b>Sosirea invitaților</b>Scanează codul QR de pe bilet, alege-ți numele și descoperă probele în Cupă.</div></li>
+   <li><time>21:00</time><div><b>Ceremonia Pălăriei</b>Când îți auzi numele, pune-ți pălăria. Vei găsi casa ta în Pașaport. După ceremonie încep jocurile!</div></li>
+   <li><time>00:00</time><div><b>La mulți ani!</b>Numărăm împreună ultimele secunde din 2026. După miezul nopții poți scrie în Capsula timpului. Jocurile continuă până la 01:00.</div></li>
+   <li><time>01:00</time><div><b>Decernarea Cupei</b>Casa cu cele mai multe puncte câștigă. Urmează premiile, diplomele și scrisorile.</div></li>
   </ol>
   <div class="notice">Orele sunt orientative. Anunțăm probele și quizul la microfon.</div>
   <details><summary>Puncte pe telefon</summary>
