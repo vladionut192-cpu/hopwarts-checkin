@@ -152,7 +152,14 @@ window.night=(()=>{
     key='awards'+step
     const points=tiers[step],leaders=sorted.filter(i=>e.scores[i]===points)
     const rank=1+e.scores.filter(n=>n>points).length
-    content=step<0?'<h1>Decernarea premiilor</h1>':'<small>'+(rank===1?'✦ Cupa Caselor ✦':'Locul '+rank)+'</small><div class="winners">'+leaders.map(i=>'<div class="flag" style="--pos:'+i*100/3+'%"></div>').join('')+'</div><h1>'+leaders.map(i=>houses[i]).join(' · ')+'</h1><p>'+points+' puncte</p>'
+    const tint=['#b62036','#12845b','#295fb6','#c48b22']
+    const seals=leaders.map(i=>'<img src="/palaria/crest/'+'GSRH'[i]+'.webp" alt="" style="--glow:'+tint[i]+'">').join('')
+    const names=leaders.map(i=>'<span>'+houses[i]+'</span>').join(' ')
+    content=step<0?'<h1>Decernarea premiilor</h1>':
+     '<section class="prize" style="--light:'+(leaders.length===1?tint[leaders[0]]:'#ba8034')+'">'+
+     '<small>✦ '+(rank===1?'Cupa Caselor':'Locul '+rank)+' ✦</small>'+
+     (rank===1?'<img class="goldCup" src="/assets/trophy.svg" alt="">':'')+
+     '<div class="winners">'+seals+'</div><h1>'+names+'</h1><p>'+points+(Math.abs(points)===1?' punct':' puncte')+'</p></section>'
    }
   }
   if(key===scene)return
@@ -178,7 +185,7 @@ window.night=(()=>{
 ;(()=>{
  if(sessionStorage.hostKey||window.self!==window.top||/tv|asteptare/.test(location.search))return
  const css=document.createElement('link')
- css.rel='stylesheet';css.href='/afterdark.css?v=2';document.head.append(css)
+ css.rel='stylesheet';css.href='/afterdark.css?v=3';document.head.append(css)
  const still=matchMedia('(prefers-reduced-motion: reduce)')
  let panel,active,skew=0,loop,previous
  const key='hop-party-'+(night.demo?'test':'live')
@@ -190,9 +197,9 @@ window.night=(()=>{
   if(still.matches||document.hidden||!document.body)return
   const h=Number(document.body.dataset.house??sessionStorage.hopColor)
   const [glyph,color]=[['✦','#ff855b'],['∿','#76f6bf'],['❧','#8ccaff'],['✧','#ffe585']][h]||['✦','#ffe8ac']
-  for(let i=0;i<16;i++){
+  for(let i=0;i<10;i++){
    const dot=document.createElement('i');dot.className='nightSpark';dot.textContent=glyph
-   dot.style.cssText='color:'+color+';left:'+Math.random()*98+'%;top:'+(48+Math.random()*48)+'%;animation-delay:'+i*12+'ms'
+   dot.style.cssText='color:'+color+';left:'+(i%2?98:2)+'%;top:'+(48+Math.random()*48)+'%;animation-delay:'+i*12+'ms'
    document.body.append(dot);setTimeout(()=>dot.remove(),1100)
   }
  }

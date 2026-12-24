@@ -18,7 +18,6 @@ body:has(.quizRules) .vigil{display:none}
 .quizScore span:first-child b{color:#97ecc2}
 .quizScore span:nth-child(2) b{color:#ffa59a}
 #app[data-stage=vote] #clock{font:700 22px/1.2 system-ui;display:inline-block;width:3em;vertical-align:middle}
-#app[data-stage=vote] #clock:after{content:' s'}
 #app[data-stage=vote] progress{width:calc(100% - 75px);vertical-align:middle}
 #app[data-stage=vote] h2{margin:10px auto 14px}
 #app[data-stage=vote] .ans.domain,#quizTV .domain{
@@ -54,3 +53,52 @@ body:has(.quizRules) .vigil{display:none}
 #app[data-stage=wait] .houseTurn{flex-direction:column;text-align:center}
 #app[data-stage=wait] .houseTurn img{width:min(42vw,180px);height:auto}
 #app[data-stage=vote] .houseTurn img{width:48px;height:48px}
+
+/* Ecrane de telefon */
+body #unveil{
+ background:radial-gradient(ellipse at 50% 32%,var(--house,#754c23),transparent 57%),linear-gradient(#04071680,#060910f5 73%),url(/palaria/sala.webp) center/cover;
+ text-shadow:0 2px 6px black;text-align:center;gap:10px
+}
+#unveil .welcomeMedal{width:min(52vw,31svh);border-radius:50%;box-shadow:0 0 0 2px #ffd17a,0 0 40px #ffbd425c}
+#unveil h1,#unveil p{margin:6px auto}
+#app .scoreMedal{border-radius:50%;flex:none;box-shadow:0 0 0 1px #e6ba71}
+body[data-room=quiz] #app[data-stage=vote] #clock{min-width:3em;font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-room=quiz] #app[data-stage=vote] progress{width:calc(100% - 102px);margin-left:8px}
+#app[data-stage=vote] .ans.domain:before{inset:0;background:linear-gradient(90deg,#090f1d 34%,#090f1ddb 52%,#090f1d99 64%,transparent 84%),var(--art) center right/66% auto no-repeat}
+#app[data-stage=vote] .domain span{text-shadow:0 1px 4px #000;min-width:0;text-wrap:pretty}
+#app[data-stage=vote] .ans.domain.picked{background:#171523;color:#fff4cb}
+@media(prefers-reduced-motion:no-preference){#unveil .welcomeMedal{animation:prizeRise .6s both}}
+
+/* Proiecție */
+#quizTV:not([hidden]){
+ position:relative;isolation:isolate;align-content:center;justify-items:center;gap:1.9vh;
+ padding:4vh 5vw;box-sizing:border-box;
+ background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(--quizTone) 42%,transparent),transparent 58%),linear-gradient(#040817af,#050918ef),url(/palaria/sala.webp) center/cover;
+ text-shadow:0 .35vh 1vh #000;color:#fff3d4
+}
+.television #upNext{display:none}
+#quizTV .tvSeals{display:flex;gap:2vw;justify-content:center}
+#quizTV .tvSeals img{width:min(12vh,13vw);border-radius:50%;box-shadow:0 0 0 .25vh #edc372,0 0 6vh var(--quizTone)}
+#quizTV #tvTime{
+ position:absolute;right:4vw;top:6vh;width:14vh;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+ font:700 4.7vh system-ui;font-variant-numeric:tabular-nums;
+ background:radial-gradient(closest-side,#0b0e1b 88%,transparent 90%),conic-gradient(currentColor var(--remaining),#fff1c32b 0);
+ box-shadow:0 0 3vh #0008;color:#ffe19b
+}
+#quizTV #tvTime.urgent{color:#ff9979}
+#quizTV small{max-width:74%;text-wrap:balance;letter-spacing:.04em}
+#quizTV h1,#quizTV h2{max-width:96%;text-wrap:balance;line-height:1.12}
+#quizTV[data-stage=wait]:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#05091799,#050917dd),var(--sceneArt) center/cover}
+#quizTV[data-stage=wait] .tvSeals img{width:min(29vh,18vw)}
+#quizTV[data-stage=wait] h1{font-size:8vh}
+#quizTV[data-stage=wait] small:last-of-type{font-size:4.7vh;color:#fff6dd}
+#quizTV[data-stage=wait] #tvTime{position:static;width:17vh;font-size:6vh}
+#quizTV p:not(.domain){display:grid;place-items:center;min-height:11vh;border:3px double #d6aa61;background:linear-gradient(105deg,#30233aef,#101934ef);box-shadow:inset 0 0 2vh #0006;color:#ffefcf;font-size:3.5vh}
+#quizTV p.correct:not(.domain){background:#105638;border-color:#96ebad}
+#quizTV p.incorrect:not(.domain){background:#742838;border-color:#ffaf98}
+#quizTV p.domain{margin:0}
+#quizTV[data-stage=done] h2{font-size:5vh}
+@media(prefers-reduced-motion:no-preference){
+ #quizTV[data-stage=wait] .tvSeals{animation:sealBreath 2s ease-in-out infinite alternate}
+ @keyframes sealBreath{to{transform:scale(1.05);filter:brightness(1.15)}}
+}

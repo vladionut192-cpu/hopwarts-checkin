@@ -86,3 +86,35 @@ body .socialLinks a[hidden]{display:none}
  #newYear .nyArc{transition:stroke-dasharray .45s linear}
  @keyframes nyRise{from{transform:scale(.75);opacity:0}}
 }
+
+/* Cupa Caselor – podiumul comun pentru telefoane și proiecție */
+#celebrate{
+ isolation:isolate;place-items:center;grid-template-columns:100%;padding:0;
+ background:linear-gradient(#06091475,#040817be 65%,#060814f2),url(/palaria/sala.webp) center/cover
+}
+#celebrate .prize{
+ position:relative;display:grid;justify-items:center;gap:2svh;width:100%;text-shadow:0 3px 10px #000;
+ background:radial-gradient(ellipse closest-side,var(--light),transparent 100%)
+}
+#celebrate .prize:before{
+ content:"";position:absolute;inset:-25vh 0;z-index:-1;
+ background:radial-gradient(ellipse,#060816ef,transparent 71%)
+}
+#celebrate i{z-index:-1}
+#celebrate small,#celebrate p{margin:0;color:#ffe29e;font:700 clamp(16px,min(5vw,4vh),60px)/1.2 system-ui;letter-spacing:.1em}
+#celebrate .goldCup{height:min(24svh,42vw);width:auto;filter:drop-shadow(0 0 2vh #ffbe4777)}
+#celebrate .winners{position:relative;gap:2vw;padding:0 4vw 3.5svh}
+#celebrate .winners:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3svh;border-radius:50%;background:linear-gradient(#d09d49,#3a1c0c 30%,#100c11 75%,#c88a37);border:1px solid #ffdc92;box-shadow:0 .8vh 0 #120d0b,0 1vh 0 #bc8436}
+#celebrate .winners img{width:min(27svh,46vw);border-radius:50%;box-shadow:0 0 0 2px #ffd78b,0 0 6vh var(--glow)}
+#celebrate .winners:has(img:nth-child(2)) img{width:min(21svh,34vw)}
+#celebrate .winners:has(img:nth-child(3)) img{width:min(19svh,20vw)}
+#celebrate h1{margin:1svh auto;font-size:min(11vw,10svh);color:#fff3ce;display:flex;flex-wrap:wrap;justify-content:center;gap:1vh 3vw}
+#celebrate h1:has(span:nth-child(2)){font-size:min(7vw,6.6svh);max-width:96vw}
+#celebrate h1 span{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ #celebrate .goldCup,#celebrate .winners img{animation:prizeRise .65s ease-out both}
+ @keyframes prizeRise{from{transform:translateY(3vh) scale(.8);opacity:0}}
+}
+@media(max-aspect-ratio:1/1){
+ #celebrate h1:has(span:nth-child(4)){display:grid;grid-template-columns:repeat(2,1fr);column-gap:5vw}
+}

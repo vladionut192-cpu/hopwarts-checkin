@@ -1,7 +1,7 @@
 html.checking:after{content:'';position:fixed;inset:0;background:#091322 url('/clasament/revelion.svg') center/min(64vw,300px) auto no-repeat;z-index:5000;pointer-events:none}
 html.checking.retrying:before{content:'Reconectare…';position:fixed;top:68%;left:0;width:100%;text-align:center;color:#ffda90;font:18px Georgia;z-index:5001}
-.nightSpark{position:fixed;z-index:4200;pointer-events:none;font:20px Georgia;text-shadow:0 0 8px currentColor;animation:nightRise .8s both}
-@keyframes nightRise{0%{opacity:0}25%{opacity:1}100%{opacity:0;transform:translate(18px,-120px) rotate(110deg)}}
+.nightSpark{position:fixed;translate:-50% 0;z-index:1;pointer-events:none;font:20px Georgia;text-shadow:0 0 8px currentColor;animation:nightRise .8s both}
+@keyframes nightRise{0%{opacity:0}25%{opacity:.55}100%{opacity:0;transform:translate(0,-120px) rotate(110deg)}}
 #nightShow{position:fixed;inset:0;border:none;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;color:#ffdf98;text-align:center;background:radial-gradient(ellipse,#192941ed,#030814fa);overflow:hidden;isolation:isolate}
 #nightShow[open]{display:grid;place-items:center}
 #nightShow::backdrop{background:#01061099}

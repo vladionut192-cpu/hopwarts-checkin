@@ -139,6 +139,11 @@ function draw(v){
   if(v.question){
    const q=v.question
    const tv=$('quizTV'),done=q.stage==='done'
+   tv.dataset.stage=q.stage
+   const teams=q.tiebreak?q.houses:[q.target]
+   tv.style.setProperty('--quizTone',teams.length===1?tones[teams[0]]:'#ac803a')
+   const art=domainArt[q.category]
+   tv.style.setProperty('--sceneArt',art?'url(/quiz/domains/'+art+'.webp)':'url(/palaria/sala.webp)')
    tv.replaceChildren()
    const line=(tag,text,parent=tv)=>{
     const el=document.createElement(tag)
@@ -146,11 +151,18 @@ function draw(v){
     parent.append(el)
     return el
    }
+   const seals=line('section','')
+   seals.className='tvSeals'
+   for(const h of teams){
+    const img=document.createElement('img')
+    img.alt='';img.src='/palaria/crest/'+'GSRH'[h]+'.webp'
+    seals.append(img)
+   }
    line('small',q.tiebreak?q.houses.map(h=>H[h]).join(' · '):'Runda '+(q.i+1)+' / '+q.total+'  ✦  Răspunde '+H[q.target])
    if(!done)line('b','').id='tvTime'
    if(q.category)line('small',q.category)
    line('h1',q.stage==='vote'?'Trei case aleg domeniul':q.stage==='wait'?'Pregătiți-vă!':q.question)
-   const grid=line('div','')
+   const grid=q.choices?.length?line('div',''):null
    for(const [i,v] of (q.choices||[]).entries()){
     const item=line('p','ABCD'[i]+' · '+v+(done&&!q.tiebreak?'  ('+q.votes[i]+')':''),grid)
     if(q.stage==='vote'&&domainArt[v]){
@@ -234,7 +246,12 @@ function tick(){
  if(state.question&&$('tvTime')){
   const q=state.question
   const stop=q.stage==='vote'?q.voteEnd:q.stage==='wait'?q.start:q.end
-  $('tvTime').textContent=Math.max(0,Math.ceil((stop-Date.now()-offset)/1000))+' s'
+  const left=Math.max(0,(stop-Date.now()-offset)/1000)
+  const duration=q.stage==='vote'?10:q.stage==='wait'?(q.tiebreak&&!q.i?15:3):q.sec
+  const timer=$('tvTime')
+  timer.textContent=Math.ceil(left)+' s'
+  timer.style.setProperty('--remaining',Math.min(1,left/(duration||8))*360+'deg')
+  timer.classList.toggle('urgent',left<=3)
  }
  const {n,at,label,h}=state,elapsed=Date.now()+offset-at
  const audible=!state.speaker||state.speaker===device
