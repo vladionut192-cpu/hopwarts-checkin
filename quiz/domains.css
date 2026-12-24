@@ -1,4 +1,9 @@
 body:has(.quizRules) .vigil{display:none}
+#app:has(> .quizRules){
+ max-width:512px;margin-inline:auto;padding:14px clamp(10px,3vw,16px) 6px;
+ background:linear-gradient(145deg,#16111aeb,#080e19e6);
+ border:1px solid #e8c48266;border-radius:14px;box-shadow:0 6px 22px #0006;
+}
 #app .quizRules{max-width:480px;margin:auto}
 #app .quizRules h2{margin:12px auto 4px;font-size:clamp(30px,7vw,40px)}
 #app .quizRules p{font:500 14px/1.35 system-ui;color:#ffdfaa;margin:0 auto 15px}
@@ -6,7 +11,7 @@ body:has(.quizRules) .vigil{display:none}
 .quizRules li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #f1c17955;font:400 15px/1.38 system-ui;color:#ffefd6}
 .quizRules li b{font:700 17px/1 system-ui;text-align:center;border:1px solid #dfb573aa;border-radius:50%;background:#130d1c55;color:#ffda8b;padding:16px 0}
 .quizRules li strong{display:block;font-size:17px;margin-bottom:3px;color:#fff4d1}
-.quizScore{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:start;background:#070a16a6;border:1px solid #e8c48266;border-radius:12px;padding:13px 0;margin:5px 0 16px}
+.quizScore{display:grid;grid-template-columns:1fr 1.55fr 1fr;align-items:start;background:#070a16a6;border:1px solid #e8c48266;border-radius:12px;padding:13px 0;margin:5px 0 16px}
 .quizScore span{font:600 13px/1.3 system-ui;padding:0 4px}
 .quizScore span+span{border-left:1px solid #ebb96944}
 .quizScore b{display:block;font:700 26px/1.2 system-ui;margin-bottom:4px;color:#ffdf96}
