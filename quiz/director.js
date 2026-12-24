@@ -94,7 +94,7 @@ function director(s){
  const quizDone=live&&game===4&&s.total&&s.i+1===s.total&&s.end&&now>=s.end
  const finalFrom=e.midnight?e.midnight+14000:0,finalLocked=now<=finalFrom
  const midnightLive=!!e.midnight&&finalLocked
- const warning=e.targetTime&&now>=e.targetTime-300000&&now<e.targetTime
+ const warning=e.targetTime&&now>=e.targetTime-900000&&now<e.targetTime
  const key=JSON.stringify([warning,e,s.tiebreak&&s.stage,s.photos,s.upcoming,s.codes,hat,hatLocked,quizDone,finalLocked,s.scores,s.eligible,s.safe,s.count])
  if(panelKey===key)return
  panelKey=key
@@ -143,8 +143,8 @@ function director(s){
  if(e.tie){
   actions=(s.stage==='done'?btn('tieNext',s.survivors.length===1?'Validează +1 și începe premierea':'Următoarea întrebare de departajare','primary'):'<p>Departajare în curs…</p>')+btn('tieCancel','Revino în pauză')
  }
- if(warning)actions='<p class="now">Pregătiți paharele! La 23:59 pornește automat numărătoarea. Ultima rundă poate începe înainte de 23:58:36.</p>'+actions
- else if(!night.demo&&!final&&!e.midnight)actions+='<p class="hint">Numărătoare automată la 23:59 · ora României</p>'
+ if(warning)actions='<p class="now">Numărătoarea a început. La 23:59 apare pe tot ecranul tuturor invitaților. Ultima rundă poate începe înainte de 23:58:36.</p>'+actions
+ else if(!night.demo&&!final&&!e.midnight)actions+='<p class="hint">Numărătoare automată la 23:45 · ora României</p>'
  if(phase==='hat'&&s.upcoming?.length)actions='<p>Se pregătesc · '+s.upcoming.map(esc).join(' · ')+'</p>'+actions
  if(!live&&s.undo&&['games','pause'].includes(phase)){
   const changes=s.undo.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')
@@ -256,7 +256,7 @@ function director(s){
    prompt=night.names[fields.step]+' · '+H[fields.house]+' · '+fields.raw+' brut → '+Math.round(fields.raw*100/150)+' puncte în Cupă?'
   }
   if(action==='skip')prompt='Închizi definitiv proba fără a prelua rezultatul automat? Punctele manuale rămân.'
-  if(action==='midnight')prompt='Pornești numărătoarea? La repetiție durează 12 secunde. În ultimul minut din 2026 se sincronizează cu ora 00:00.'
+  if(action==='midnight')prompt='Pornești numărătoarea? La repetiție durează 12 secunde. În seara de Revelion pornește automat la 23:45.'
   if(action==='final')prompt='Cheamă invitații în Pașaport. Închizi punctajul? Dacă e egalitate pe primul loc, începe imediat departajarea în Pașaport. Altfel începe premierea.'
   if(action==='ceremony')prompt='Pornești ceremonia Pălăriei? Telefoanele invitaților vor aștepta casa.'
   if(action==='games')prompt='Închei ceremonia și deschizi jocurile? Doar quizul va aștepta startul tău.'

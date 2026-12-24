@@ -41,10 +41,107 @@ window.night=(()=>{
   window.dispatchEvent(new CustomEvent('hopnight',{detail:{...e,scores,serverNow:now}}))
   event={...e,scores};delta=now-Date.now();show()
  }
+ // The server provides the absolute target even before the last-minute game lock.
+ const projection=location.pathname.startsWith('/tv/')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let clock,clockMode='',lastSecond,animation,expanded=false,preloaded=false
+ function fireworks(canvas){
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return
+  const colors=['#ffd375','#fff4cf','#63e6cb','#ff856a','#83bfff']
+  let sparks=[],next=0,last=0,burst=0
+  function frame(now){
+   animation=requestAnimationFrame(frame)
+   if(now-last<30)return
+   const dt=Math.min(.06,(now-last)/1000);last=now
+   const w=canvas.clientWidth,h=canvas.clientHeight
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   ctx.clearRect(0,0,w,h)
+   ctx.globalCompositeOperation='lighter'
+   if(now>=next){
+    const x=(burst%2?.78:.22)*w+(Math.random()-.5)*w*.22,y=h*(.12+Math.random()*.55)
+    for(let i=0;i<92;i++){
+     const a=i*2.4,speed=(.06+Math.random()*.29)*Math.min(w,h)
+     sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:1+Math.random()*.85,color:i%4?colors[burst%5]:colors[1]})
+    }
+    burst++;next=now+380+Math.random()*240
+   }
+   for(const p of sparks){
+    ctx.globalAlpha=Math.min(1,p.life)*(.6+Math.random()*.4)
+    ctx.strokeStyle=p.color;ctx.lineWidth=Math.max(1.35,h/510)
+    ctx.beginPath();ctx.moveTo(p.x-p.vx*.085,p.y-p.vy*.085)
+    p.x+=p.vx*dt;p.y+=p.vy*dt
+    p.vx*=1-dt*1.35;p.vy+=dt*(h*.14-p.vy*1.35)
+    ctx.lineTo(p.x,p.y);ctx.stroke();p.life-=dt
+   }
+   sparks=sparks.filter(p=>p.life>0)
+  }
+  animation=requestAnimationFrame(frame)
+ }
+ function countdown(e,t){
+  const target=e.targetTime||e.midnight
+  const left=target-t
+  const active=target&&e.phase!=='final'&&left<=900000&&left>-(projection?60000:14000)
+  if(!active){
+   if(clock){clock.remove();clock=null;clockMode='';expanded=false;cancelAnimationFrame(animation)}
+   return
+  }
+  if(!clock){
+   clock=document.createElement('section');clock.id='newYear'
+   document.body.append(clock)
+  }
+  const n=Math.ceil(left/1000)
+  const compact=n>60&&(!projection||e.current===4)&&!expanded
+  const mode=compact?'mini':n<=0?'greeting':n<=10?'last':'dial'
+  if(mode!==clockMode){
+   clockMode=mode;lastSecond=null;clock.className=mode
+   cancelAnimationFrame(animation)
+   if(!compact){
+    document.getElementById('summon')?.remove()
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close?.())
+   }
+   if(compact){
+    clock.innerHTML='<button type="button" aria-label="Deschide numărătoarea de Anul Nou">✦ 2027 · <time></time></button>'
+    clock.firstChild.onclick=()=>{expanded=true;show()}
+   }else if(mode==='greeting'){
+    clock.innerHTML='<canvas aria-hidden="true"></canvas><div class="nyWish"><div>La mulți ani, Hopwarts!</div><strong>2027</strong></div>'
+    if(!motion.matches)fireworks(clock.firstChild)
+   }else{
+    clock.innerHTML=`<div class="nyFace">
+     <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="189" stroke-width=".6"/>
+      <circle cx="200" cy="200" r="181" stroke-width="8" pathLength="120" stroke-dasharray=".1 .9"/>
+      <circle cx="200" cy="200" r="177" stroke-width="16" pathLength="12" stroke-dasharray=".026 .974"/>
+      <circle cx="200" cy="200" r="162" stroke-width=".6"/>
+      <circle class="nyArc" cx="200" cy="200" r="189" pathLength="900" transform="rotate(-90 200 200)"/>
+     </svg>
+     <div class="nyLabel">HOPWARTS</div><time role="timer"></time>
+     <div class="nyYear">✦ 2027 ✦</div>
+    </div><div class="nyToast"></div>`
+    if(expanded&&n>60){
+     const close=document.createElement('button');close.textContent='Minimizează'
+     close.onclick=()=>{expanded=false;show()};clock.append(close)
+    }
+   }
+  }
+  if(lastSecond===n||n<=0)return
+  lastSecond=n
+  const digits=clock.querySelector('time')
+  digits.textContent=mode==='last'?n:[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
+  if(compact)return
+  if(n<=60)clock.querySelector('button')?.remove()
+  clock.querySelector('.nyArc').style.strokeDasharray=(n<=60?n*15:n)+' 900'
+  clock.querySelector('.nyToast').textContent=n<=10?'Numărăm împreună!':n<=60?'Pregătiți paharele!':'Până la miezul nopții'
+  if(mode==='last'&&!motion.matches)digits.animate?.([{transform:'scale(1.24)',opacity:.55},{transform:'scale(1)',opacity:1}],{duration:480,easing:'ease-out'})
+ }
  function show(){
   if(!event)return
   const t=Date.now()+delta,e=event
-  if(e.targetTime&&t>=e.targetTime-60000)e.midnight=e.targetTime
+  if(!preloaded&&(e.midnight||e.targetTime&&t>=e.targetTime-960000)){
+   preloaded=true
+   const bg=new Image();bg.src='/assets/new-year.webp'
+  }
+  countdown(e,t)
   let content='',key=''
   if(e.phase==='final'&&e.scores){
    const elapsed=t-e.finalAt
@@ -57,12 +154,6 @@ window.night=(()=>{
     const rank=1+e.scores.filter(n=>n>points).length
     content=step<0?'<h1>Decernarea premiilor</h1>':'<small>'+(rank===1?'✦ Cupa Caselor ✦':'Locul '+rank)+'</small><div class="winners">'+leaders.map(i=>'<div class="flag" style="--pos:'+i*100/3+'%"></div>').join('')+'</div><h1>'+leaders.map(i=>houses[i]).join(' · ')+'</h1><p>'+points+' puncte</p>'
    }
-  }else if(e.midnight&&t<e.midnight+14000){
-   const n=Math.ceil((e.midnight-t)/1000)
-   document.getElementById('summon')?.remove()
-   document.querySelectorAll('dialog[open]').forEach(d=>d.close?.())
-   key='midnight'+Math.max(0,n)
-   content=n>10?'<small>Revelion la Hopwarts</small><h1>'+(n===60?'01:00':'00:'+String(n).padStart(2,'0'))+'</h1><p>Pregătiți paharele!</p>':n>0?'<small>Revelion la Hopwarts</small><h1>'+n+'</h1>':'<h1>La mulți ani, Hopwarts!</h1><p>✦ 2027 ✦</p>'
   }
   if(key===scene)return
   scene=key
@@ -71,7 +162,7 @@ window.night=(()=>{
   overlay.style.pointerEvents=key?'auto':'none'
   overlay.hidden=!key
   overlay.innerHTML=content
-  if(key&&(!key.startsWith('midnight')||key==='midnight0')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(key&&!motion.matches){
    for(let j=0;j<68;j++){
     const dot=document.createElement('i'),a=j*2.4,r=12+Math.random()*54
     dot.style.cssText='--x:'+Math.cos(a)*r+'vmin;--y:'+Math.sin(a)*r+'vmin;animation-delay:'+Math.random()*1.7+'s;background:'+['#ffdb84','#a7dede','#ec7356'][j%3]
