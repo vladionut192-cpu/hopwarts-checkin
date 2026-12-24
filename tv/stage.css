@@ -17,7 +17,7 @@ body[data-house="2"]{--tone:#458eff}
 body[data-house="3"]{--tone:#ffb128}
 #aura{opacity:0;transition:opacity .65s;background:radial-gradient(ellipse at 50% 32%,var(--tone,#98682d),transparent 58%);mix-blend-mode:screen}
 body[data-house] #aura{opacity:.54}
-#figure,#opening,#banners{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);height:44vh;width:min(78vw,78vh)}
+#figure,#opening{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);height:44vh;width:min(78vw,78vh)}
 #hatLive,#hatLive video{position:absolute;inset:0;width:100%;height:100%}
 #hatLive{mask-image:radial-gradient(ellipse 42% 60%,#000 66%,transparent 99%);-webkit-mask-image:radial-gradient(ellipse 42% 60%,#000 66%,transparent 99%)}
 #hatLive video{object-fit:contain;filter:brightness(1.25) contrast(1.06)}
@@ -46,13 +46,17 @@ body[data-house] #aura{opacity:.54}
 .idle{cursor:none}
 #opening{object-fit:contain;animation:logo 5.4s both}
 @keyframes logo{0%,100%{opacity:0;filter:blur(10px)}30%,80%{opacity:1;filter:none}}
-#banners{display:flex;justify-content:center;gap:2vw;top:28%;width:92%}
-#banners img{height:100%;max-width:20%;object-fit:contain;animation:unfold 1.35s both}
-#banners img:nth-child(2){animation-delay:.15s}
-#banners img:nth-child(3){animation-delay:.3s}
-#banners img:nth-child(4){animation-delay:.45s}
-@keyframes unfold{from{clip-path:inset(0 0 100%);transform:translateY(-6vh)}to{clip-path:inset(0)}}
-[data-scene=final] #verdict{font-size:min(8vh,5vw)}
+/* Finale uses the same four colour crests and live counts as the ceremony. */
+[data-scene=final] #hall:after{opacity:1;background:linear-gradient(transparent,#030810b8 39%,#040815ce 73%,transparent)}
+[data-scene=final] #live{inset:0}
+[data-scene=final] #upNext{display:none}
+[data-scene=final] #totals{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(88vw,146vh);gap:2vw;grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-scene=final] #totals div{flex-direction:column;gap:1vh;padding:0;border:0;background:none;font-size:min(3.35vw,5.2vh);line-height:1.1;text-shadow:0 2px 6px #000}
+[data-scene=final] #totals img{width:min(17vw,24vh);aspect-ratio:1;margin-bottom:1.2vh;box-shadow:0 0 0 .22vh #ffdf97,0 0 0 .65vh #382312,0 0 4vh var(--tone),0 1vh 2vh #0009}
+[data-scene=final] #totals b{font-size:min(3.5vw,4.2vh);line-height:1}
+[data-scene=final] #name{top:57%;font-size:min(4.5vh,4.6vw)}
+[data-scene=final] #verdict{top:64%;font-size:min(9vh,6vw)}
+[data-scene=final] #count{position:absolute;bottom:13%;width:100%;margin:0;color:#ffe4ae;font-size:min(2.4vh,2.7vw)}
 #sparks i{position:absolute;top:0;width:var(--w);height:var(--w);background:var(--c);border-radius:50%;animation:drift var(--t) ease-out var(--d) both}
 @keyframes drift{from{transform:translateY(105vh) scale(.5);opacity:0}22%{opacity:1}to{transform:translateY(5vh) translateX(4vw) scale(0);opacity:0}}
 [data-house="0"] #sparks i{background:#ff9932;box-shadow:0 0 2vh #ff3800;border-radius:100% 0;scale:.5 1.6}

@@ -84,11 +84,6 @@ $('sound').onclick=async()=>{
 }
 let introUntil=0,finalUntil=0,phase,finalStart=0,finalVoice
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-for(const code of 'GSRH'){
- const flag=new Image()
- flag.src='/clasament/'+code+'.png';flag.alt=''
- $('banners').append(flag)
-}
 for(let i=0;i<36;i++){
  const c=document.createElement('i')
  c.style.cssText='left:'+(i%2?66+Math.random()*33:Math.random()*34)+'%;top:'+(6+Math.random()*46)+'%;--delay:-'+Math.random()*5+'s;--size:'+(0.35+Math.random()*.85)
@@ -257,13 +252,12 @@ function tick(){
   if(scene==='thinking')$('hatTalk').currentTime=0
  }
  if(end&&age>=fire*1450&&fire<6){
-  if(!reduced)magic.burst($('banners').children[fire%4],fire%4)
+  if(!reduced)magic.burst($('totals').children[fire%4]?.querySelector('img'),fire%4)
   fire++
  }
  $('intro').hidden=!enabled||phase!=='hat'||!visible||end||active||intro
  $('replay').hidden=!enabled||!reveal
  $('opening').hidden=!intro||introUntil-Date.now()<20000
- $('banners').hidden=!end
  $('figure').hidden=end||!visible||!$('opening').hidden
  $('name').textContent=end?(age<4000?'Casele au fost alese.':'Să înceapă competiția pentru'):intro?'Bun venit la Hopwarts!':active?label:'Pălăria magică'
  $('name').classList.toggle('long',$('name').textContent.length>25)
