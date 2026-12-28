@@ -27,10 +27,10 @@ window.mountBarMap=(pane,key)=>{
   <details><summary>Puncte pe telefon</summary>
    <div class="notice">Punctele tale se adună în <a href="/clasament/">Cupa Caselor</a>. Limitele de mai jos sunt pentru întreaga casă.</div>
    <dl>
-    <dt>Quizul Caselor <span>max. 100 p.</span></dt>
-    <dd>Deschide Pașaportul. Fiecare casă răspunde de 4 ori. În 10 secunde, celelalte trei case aleg domeniul, fiecare cu un vot decis de membrii ei. La egalitate sau fără vot decide ordinea trasă la sorți. După numărătoare, doar casa la rând are 8 secunde să răspundă. Prima alegere a fiecăruia e definitivă. Varianta cu cele mai multe voturi aduce +25 p. dacă e corectă sau −15 p. dacă e greșită. Dacă nimeni din casă nu răspunde, casa pierde 15 p. La egalitate între răspunsuri se acordă 0 p. La egalitate pe primul loc la premiere, casele aflate la egalitate răspund simultan în 8 secunde. Cele care nimeresc merg mai departe. Dacă toate ratează, repetă. Câștigătoarea primește 1 punct.</dd>
-    <dt><a href="/jocuri/gringotts/">Gringotts</a> <span>max. 100 p.</span></dt>
-    <dd>Căutați patru cifre în bar și în aplicație. Folosiți fiecare cifră o dată, inclusiv zero la început dacă e cazul. O greșeală blochează casa 5 secunde. Un coleg deschide seiful pentru toți. În ordinea reușitei, casele câștigă 100, 80, 65 și 50 de puncte.</dd>
+    <dt>Quizul Caselor <span>max. 160 p.</span></dt>
+    <dd>Deschide Pașaportul. Fiecare casă răspunde de 4 ori. În 10 secunde, celelalte trei case aleg domeniul, fiecare cu un vot decis de membrii ei. La egalitate sau fără vot decide ordinea trasă la sorți. După numărătoare, doar casa la rând are 8 secunde să răspundă. Prima alegere a fiecăruia e definitivă. Varianta cu cele mai multe voturi aduce +40 p. dacă e corectă sau −15 p. dacă e greșită. Dacă nimeni din casă nu răspunde, casa pierde 15 p. La egalitate între răspunsuri se acordă 0 p. La egalitate pe primul loc la premiere, casele aflate la egalitate răspund simultan în 8 secunde. Cele care nimeresc merg mai departe. Dacă toate ratează, repetă. Câștigătoarea primește 1 punct.</dd>
+    <dt><a href="/jocuri/gringotts/">Gringotts</a> <span>max. 150 p.</span></dt>
+    <dd>Căutați patru cifre în bar și în aplicație. Folosiți fiecare cifră o dată, inclusiv zero la început dacă e cazul. O greșeală blochează casa 5 secunde. Un coleg deschide seiful pentru toți. În ordinea reușitei, casele câștigă 150, 120, 90 și 60 de puncte.</dd>
     <dt><a href="/album/">Albumul vrăjitorilor</a> <span>max. 60 p.</span></dt>
     <dd>Scanează codul unui invitat sau introdu cele 8 cifre. Apăreți în ambele albume și primiți câte 1 punct fiecare la prima întâlnire. Dacă sunteți colegi, casa primește 2 puncte. Puteți continua colecția și după atingerea limitei.</dd>
     <dt><a href="/jocuri/vraji/">Atelierul de vrăji</a> <span>max. 60 p.</span></dt>
@@ -45,7 +45,7 @@ window.mountBarMap=(pane,key)=>{
    </dl>
   </details>
   <details><summary>Probele din sală</summary>
-   <div class="notice">Organizatorii trec scorurile în Cupă. Scorurile brute de mai jos se transformă proporțional în puncte de Cupă. 150 brut înseamnă 100 în Cupă, iar 75 înseamnă 50.</div>
+   <div class="notice">Fiecare punct câștigat intră în Cupă. Organizatorii înregistrează până la 150 de puncte pe casă la fiecare probă.</div>
    <dl>
     <dt>Free Dobby</dt><dd>3 jucători au câte 3 aruncări de la 2 metri. Fiecare șosetă trecută prin țintă aduce 10 puncte. Cine reușește toate cele 3 aruncări mai aduce 20.</dd>
     <dt>Pin the Nose on Voldemort</dt><dd>3 jucători legați la ochi au câte o încercare, ghidați de colegi prin voce. Până la 2 cm de țintă primiți 50 de puncte, peste 2 până la 5 cm primiți 30, iar peste 5 până la 10 cm primiți 10. Mai departe, zero.</dd>
