@@ -15,9 +15,9 @@
     document.documentElement.classList.remove('checking','retrying')
     night.update(e,v.now,v.scores);return
    }
-   if(page==='duel'&&(host||e.phase!=='games')||page==='album'&&host){location.replace('/seara/');return}
+   if(page==='duel'&&(host||e.phase!=='games')||page==='album'&&host){location.replace('/');return}
    if(!preview&&((!host&&!v.house)||(step&&!night.available(e,step))||(page==='capsula'&&!host&&(!e.midnight||v.now<e.midnight||night.demo)))){
-    location.replace('/seara/');return
+    location.replace('/');return
    }
    const welcome=document.getElementById('menuWelcome')
    if(welcome){
@@ -35,7 +35,7 @@
    if(!host)night.update(e,v.now,v.scores)
    }catch(err){
    if(err.name==='TimeoutError'||err.name==='AbortError'||err instanceof TypeError||!navigator.onLine||err instanceof SyntaxError){document.documentElement.classList.add('retrying');return}
-   location.replace('/seara/')}
+   location.replace('/')}
   finally{checking=false}
  }
  window.addEventListener("online",guard)

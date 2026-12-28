@@ -1,5 +1,5 @@
 ;(()=>{
- const page=(p=>p[0]==='jocuri'?p[1]:p[0])(location.pathname.split('/').filter(Boolean))
+ const page=['/','/index.html'].includes(location.pathname)?'seara':(p=>p[0]==='jocuri'?p[1]:p[0])(location.pathname.split('/').filter(Boolean))
  if(!['seara','clasament','meniu','album'].includes(page)||sessionStorage.hostKey||window.self!==window.top||/tv|asteptare/.test(location.search))return
  let timer,ball,pending=false,allowed=false,player='',full=false
  const dueKey='hopwarts-flight-'+(night.demo?'test':'live')

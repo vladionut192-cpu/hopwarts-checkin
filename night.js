@@ -11,7 +11,7 @@ window.night=(()=>{
  const names=['Porțile Hopwarts','Repartizarea pe case','Free Dobby','Pin the Nose','Quizul Caselor','Poțiunea Polisucc','Wingardium Leviosa','Rufe fermecate','Gringotts','Boggart','Miezul nopții','Capsula timpului','Atelierul de vrăji']
  const games=[2,3,4,5,6,12,7,8,9]
  const houses=['Gryffindraft','SlytherIPA','Ravenclager','Hufflepint']
- const routes={4:'/seara/',8:'/jocuri/gringotts/',9:'/jocuri/boggart/',12:'/jocuri/vraji/'}
+ const routes={4:'/',8:'/jocuri/gringotts/',9:'/jocuri/boggart/',12:'/jocuri/vraji/'}
  const phases={closed:'Porți închise',arrival:'Primirea invitaților',hat:'Ceremonia Pălăriei',games:'Competiția',pause:'Pauză',final:'Decernarea premiilor'}
  const url='https://hopwarts-api.vladionut192.workers.dev/play'
  async function ask(op,data={}){
@@ -27,13 +27,13 @@ window.night=(()=>{
  const label=e=>games.includes(e.current)?names[e.current]:phases[e.phase]
  let event,delta=0,scene='',overlay
  function update(e,now,scores){
-  if(!(e.midnight&&now<e.midnight+14000)&&e.current===4&&player()&&!sessionStorage.hostKey&&window.top===window.self&&!location.pathname.startsWith('/seara')&&!location.pathname.startsWith('/quiz')&&!location.search.includes('tv')){
+  if(!(e.midnight&&now<e.midnight+14000)&&e.current===4&&player()&&!sessionStorage.hostKey&&window.top===window.self&&!['/','/index.html'].includes(location.pathname)&&!location.pathname.startsWith('/quiz')&&!location.search.includes('tv')){
    let modal=document.getElementById('summon')
    if(!modal){
     modal=document.createElement('dialog');modal.id='summon'
     modal.style.cssText='max-width:min(90vw,460px);text-align:center;background:#142037;color:#fff2ce;border:2px solid #e3b970;padding:30px;border-radius:20px'
     const label=document.createElement('h2');label.textContent=e.tie?'Moarte subită':'Quizul Caselor'
-    const link=document.createElement('a');link.href='/seara/';link.textContent='Intră în Sala Mare →';link.style.cssText='display:block;background:#ffdc94;color:#301c0e;padding:15px;border-radius:10px;font:700 18px system-ui'
+    const link=document.createElement('a');link.href='/';link.textContent='Intră în Sala Mare →';link.style.cssText='display:block;background:#ffdc94;color:#301c0e;padding:15px;border-radius:10px;font:700 18px system-ui'
     modal.append(label,'Consiliul Caselor vă convoacă!',document.createElement('br'),document.createElement('br'),link)
     modal.oncancel=ev=>ev.preventDefault();document.body.append(modal);if(modal.showModal)modal.showModal();else{modal.open=true;modal.style.position='fixed';modal.style.zIndex='100000'}
    }
@@ -206,7 +206,7 @@ window.night=(()=>{
  document.addEventListener('DOMContentLoaded',()=>{
   const post=document.querySelector('#dock [data-page="post"]')
   if(post&&Number(sessionStorage.hopUnread)>0)post.dataset.unread=sessionStorage.hopUnread
-  if(location.pathname==='/seara/'){
+  if(['/','/index.html'].includes(location.pathname)){
    const f=()=>{if(!document.hidden&&navigator.onLine)for(const src of ['/quiz/bar.svg?v=2','/quiz/taverna.webp','/gringotts/depths.webp','/assets/owl.webp','/clasament/medalioane.webp']){const img=new Image();img.fetchPriority='low';img.src=src}}
    if(!navigator.connection?.saveData)setTimeout(f,3000)
   }

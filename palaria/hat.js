@@ -3,7 +3,7 @@ const projection=params.has('proiectie')||location.search==='?tv'
 if(projection)window.opener=null
 function leaveCeremony(){
  document.querySelector('main').hidden=true
- location.replace('/seara/')
+ location.replace('/')
 }
 function accessError(e){
  if(e.message==='Sesiune expirată.'){sessionStorage.removeItem('hostKey');sessionStorage.removeItem('testNight');location.replace('/director/?expirat');return}
