@@ -1,0 +1,23 @@
+#barOpen{display:block;width:100%;margin:6px auto 15px;min-height:50px;border:1px solid #d5ab61;background:linear-gradient(115deg,#154039,#10201f);color:#ffe3a3;font:700 17px/1.35 system-ui;padding:12px;border-radius:9px}
+#barShifts{width:min(94vw,490px);max-width:96vw;max-height:88dvh;margin:auto;padding:0;border:1px solid #d5ab61;border-radius:14px;background:#101b28;color:#fff4dc;text-align:left;font:16px/1.42 system-ui;box-shadow:0 12px 48px #000b}
+#barShifts[open]{display:flex;flex-direction:column}
+#barShifts::backdrop{background:#010710d9}
+#barShifts header,#barShifts .barLine{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#barShifts header{background:#192e36;padding:10px 16px}
+#barShifts h2{color:#ffdc91;margin:0;font:30px var(--book,Georgia)}
+#barShifts .barScroll{padding:0 14px 14px;overflow:auto;overscroll-behavior:contain}
+#barHelp,#barStatus{font:15px/1.5 system-ui;color:#f6e5c4;margin:12px 2px}
+#barRows section{background:#1b2839;border:1px solid #ad8b535e;padding:12px;border-radius:9px;margin:9px 0}
+#barRows .mine{background:#173832;border-color:#76c49c}
+#barRows strong{font:700 19px system-ui;font-variant-numeric:tabular-nums}
+#barRows span,#barRows h3{color:#ffda8a;font:600 15px system-ui}
+#barRows h3{text-align:center;margin:20px auto}
+#barRows b{color:#acffcd}
+#barRows .barPerson{padding-top:7px;overflow-wrap:anywhere}
+#barShifts button{display:inline-block;width:auto;margin:0;padding:9px 13px;border:1px solid #be995a;background:#13202c;border-radius:7px;color:#ffdfa8;font:600 15px system-ui;min-height:44px}
+#barRows button{margin-top:9px}
+#barRows button[data-op=barJoin]{background:#ffda8a;color:#301e13;width:100%}
+#barRows button:disabled{opacity:.5}
+#barStatus:not(:empty){padding:8px 14px;background:#233b42;margin:0}
+#barStatus:empty{display:none}
+#barShifts header{margin:0;letter-spacing:normal;text-transform:none}
