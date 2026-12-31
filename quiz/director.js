@@ -41,7 +41,7 @@ function say(clips,i,delay){
  audio.connect(voiceContext.destination)
  audio.start(voiceContext.currentTime+Math.max(0,delay))
 }
-const hatFree=hat=>Math.max(until,hat.at+7600)
+const hatFree=hat=>Math.max(until,hat.at+(hat.revealMs||4900)+2700)
 async function announceOne(k,hat,name){
  if(busy)return setNote('Se salvează comanda anterioară…')
  if(waitingForRev>=hat.rev)return setNote('Se confirmă anunțul anterior. Încearcă din nou într-o secundă.')
@@ -51,13 +51,21 @@ async function announceOne(k,hat,name){
  document.querySelectorAll('[data-person]').forEach(b=>b.disabled=true)
  setNote('Se trimite '+name+' la Pălărie…',true)
  try{
+  await hatAudio.load()
   const v=await api('hatOne',{k,rev:hat.rev})
   waitingForRev=hat.rev
-  until=v.at+7600
+  until=v.at+(v.revealMs||4900)+2700
   setNote('')
   if(v.speaker==='local'){
    const clips=await voice
    if(!clips){setNote('Repartizarea a fost salvată, dar vocea nu a pornit. Poți repeta anunțul din lista celor repartizați.');return}
+   if(v.voice){
+    const line=await hatAudio.decode(voiceContext,v.voice)
+    const start=Math.max(0,(v.at-serverNow())/1000)
+    say([line],0,start)
+    say(clips,v.h,Math.max(start+line.duration+.35,(v.at+v.revealMs-serverNow())/1000))
+    return
+   }
    const delay=(v.at-Date.now()-offset)/1000,i=hatLines[(v.n-1)%hatLines.length]
    if(delay+4.8>clips[i].duration)say(clips,i,delay)
    else if(delay+4.8>clips[8].duration)say(clips,8,delay)
@@ -87,6 +95,7 @@ function nextStep(s,o){
  return ['Competiția','Quizul s-a încheiat, iar jocurile libere continuă. La miezul nopții pornește numărătoarea.']
 }
 function director(s){
+ if(s.event.phase==="hat"&&admin)hatAudio.load().catch(()=>{})
  const e=s.event,phase=e.phase,game=e.current,live=night.games.includes(game),final=phase==='final'
  const hat=s.hat||{seen:[],shown:[],rev:0,at:0}
  const now=serverNow()

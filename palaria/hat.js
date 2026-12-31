@@ -73,6 +73,7 @@ $('sound').onclick=async()=>{
   $('sound').disabled=true
   $('sound').textContent='Se pregătește vocea…'
   clips??=await Promise.all(Array.from({length:15},async(_,i)=>ctx.decodeAudioData(await (await fetch('/palaria/audio/'+i+'.mp3?v=2')).arrayBuffer())))
+  if(!enabled)await hatAudio.load()
   await registerVoice(!enabled)
   enabled=!enabled
   stop()
@@ -121,7 +122,7 @@ function draw(v){
  if(phase==='hat'&&next==='games'&&!v.question)finale()
  phase=next
  if(next!=='games'||v.question||(lastCall!==v.at&&lastCall!=null)||Date.now()>=finalUntil)finish()
- const showHat=!v.question&&(phase==='hat'||finalUntil>0||(['games','pause'].includes(phase)&&v.at>0&&v.now-v.at<10000))
+ const showHat=!v.question&&(phase==='hat'||finalUntil>0||(['games','pause'].includes(phase)&&v.at>0&&v.now-v.at<(v.revealMs||4900)+5100))
  if(v.at!==lastCall&&lastCall!=null)introUntil=0
  if(projection){
   document.body.classList.toggle('television',!showHat)
@@ -182,7 +183,7 @@ function draw(v){
  if(version!==revision){
   revision=version
   if(v.at!==lastCall){lastHouse=lastLine=0;stop();lastCall=v.at}
-  if(first&&v.at&&v.now-v.at>=4900)lastHouse=lastLine=v.at
+  if(first&&v.at&&v.now-v.at>=(v.revealMs||4900))lastHouse=lastLine=v.at
   first=false
  }
  const stamp=v.counts.join('-')
@@ -254,12 +255,13 @@ function tick(){
   timer.classList.toggle('urgent',left<=3)
  }
  const {n,at,label,h}=state,elapsed=Date.now()+offset-at
+ const revealMs=state.revealMs||4900,shotStart=revealMs-1700
  const audible=!state.speaker||state.speaker===device
  const end=finalUntil>0
  const visible=!document.body.classList.contains('television')
  const intro=visible&&!end&&Date.now()<introUntil
- const active=visible&&!end&&!intro&&n>0&&elapsed<10000
- const reveal=active&&elapsed>=4900&&h!=null,thinking=active&&!reveal
+ const active=visible&&!end&&!intro&&n>0&&elapsed<revealMs+5100
+ const reveal=active&&elapsed>=revealMs&&h!=null,thinking=active&&!reveal
  const current=!visible?'cup':end?'final':intro?'intro':reveal?'reveal':thinking?'thinking':'wait'
  const age=Date.now()-finalStart
  const changed=scene!==current
@@ -280,12 +282,12 @@ function tick(){
  $('name').classList.toggle('long',$('name').textContent.length>25)
  if(changed&&thinking)formName()
  $('figure').classList.toggle('thinking',thinking)
- document.body.classList.toggle('suspense',thinking&&elapsed>3200)
- const verdictShot=active&&elapsed>=3200&&elapsed<5900
- const funny=thinking&&n%3===0&&elapsed>=0&&elapsed<3200
+ document.body.classList.toggle('suspense',thinking&&elapsed>shotStart)
+ const verdictShot=active&&elapsed>=shotStart&&elapsed<revealMs+1000
+ const funny=thinking&&n%3===0&&elapsed>=0&&elapsed<shotStart
  const suspense=thinking&&elapsed<0
  const acting=expression(verdictShot?'hatVerdict':funny?'hatFunny':suspense?'hatSuspense':null,
-  at,verdictShot?elapsed-3200:suspense?elapsed+1200:elapsed)
+  at,verdictShot?elapsed-shotStart:suspense?elapsed+1200:elapsed)
  const medal=reveal&&(!acting||!$('crest').hidden)
  lipSync(!$('figure').hidden&&!medal,!acting&&(thinking||intro))
  $('verdict').textContent=end?(age<4000?'Destinele au fost pecetluite.':'Cupa Caselor'):reveal?H[h]:''
@@ -295,15 +297,25 @@ function tick(){
  else delete document.body.dataset.house
  if(reveal&&lastHouse!==at){
   lastHouse=at
-  if(elapsed<9000){if(audible)play(h,.25);if(audible&&elapsed<6000)fanfare(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
+  if(elapsed<revealMs+4100){if(audible)play(h,.25);if(audible&&elapsed<revealMs+1700)fanfare(h);magic.burst($('figure'),h);setTimeout(()=>magic.burst($('verdict'),h),350);shower(h)}
  }
  if(reveal&&$('crest').dataset.house!==String(h)){
   $('crest').src='/palaria/crest/'+'GSRH'[h]+'.webp'
   $('crest').dataset.house=h
  }
- if(audible&&thinking&&elapsed>=3500&&lastRiser!==at){lastRiser=at;riser((4900-elapsed)/1000)}
- if(audible&&thinking&&elapsed>=0&&lastLine!==at){
+ if(audible&&thinking&&elapsed<revealMs&&elapsed>=revealMs-(state.voice?550:1400)&&lastRiser!==at){lastRiser=at;riser((revealMs-elapsed)/1000)}
+ if(audible&&thinking&&elapsed>=(state.voice?-2200:0)&&lastLine!==at){
   lastLine=at
+  if(state.voice){
+   if(enabled)hatAudio.decode(ctx,state.voice).then(clip=>{
+    if(!enabled||state.at!==at||lastCall!==at)return
+    const delay=(at-Date.now()-offset)/1000
+    if(delay+revealMs/1000<clip.duration)return
+    clips[15]=clip
+    play(15,Math.max(0,delay))
+   }).catch(()=>{$('sound').textContent='Replică indisponibilă'})
+   return
+  }
   const lines=[4,5,6,7,9,10,11,13,14,8],i=lines[(n-1)%lines.length]
   if(enabled&&elapsed+clips[i].duration*1000<4850)play(i)
   else if(enabled&&elapsed+clips[8].duration*1000<4850)play(8)
