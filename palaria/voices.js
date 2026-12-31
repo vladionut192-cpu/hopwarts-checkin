@@ -14,7 +14,7 @@ const hatAudio=(()=>{
  async function decode(ctx,[start,length,ms]){
   const data=await load()
   const clip=await ctx.decodeAudioData(data.slice(start,start+length))
-  if(Math.abs(clip.duration*1000-ms)>250)throw Error('Durată incorectă.')
+  if(Math.abs(clip.duration*1000-ms)>1000)throw Error('Durată incorectă.')
   return clip
  }
  // Replicile personale sunt înregistrate cu ~3 dB mai încet decât numele caselor.

@@ -61,7 +61,7 @@ async function announceOne(k,hat,name){
    const clips=await voice
    if(!clips){setNote('Repartizarea a fost salvată, dar vocea nu a pornit. Poți repeta anunțul din lista celor repartizați.');return}
    if(v.voice){
-    const line=await hatAudio.decode(voiceContext,v.voice)
+    const line=await hatAudio.decode(voiceContext,v.voice).catch(()=>{setNote('Replica personală nu s-a încărcat. Reîncarcă pagina.');return clips[8]})
     const start=Math.max(0,(v.at-serverNow())/1000)
     say([line],0,start,hatAudio.gain)
     say(clips,v.h,Math.max(start+line.duration+.35,(v.at+v.revealMs-serverNow())/1000))

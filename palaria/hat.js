@@ -316,7 +316,11 @@ function tick(){
     if(skip>clip.duration-1)return
     clips[15]=clip
     play(15,Math.max(0,delay),skip,hatAudio.gain)
-   }).catch(()=>{$('sound').textContent='Replică indisponibilă'})
+   }).catch(()=>{
+    // Fără replica personală se aude una generală, nu liniște până la casă.
+    $('sound').textContent='Replică personală indisponibilă. Reîncarcă pagina.'
+    if(enabled&&state.at===at&&Date.now()+offset-at<revealMs-clips[8].duration*1000)play(8,Math.max(0,(at-Date.now()-offset)/1000))
+   })
    return
   }
   const lines=[4,5,6,7,9,10,11,13,14,8],i=lines[(n-1)%lines.length]
