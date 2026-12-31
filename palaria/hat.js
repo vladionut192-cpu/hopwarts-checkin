@@ -49,7 +49,7 @@ function music(on){
   setTimeout(()=>{try{src.stop()}catch{}},3000)
  }
 }
-function play(i,delay=0){
+function play(i,delay=0,skip=0,gain=1){
  if(!enabled)return
  const s=ctx.createBufferSource()
  if(!meter){
@@ -57,13 +57,14 @@ function play(i,delay=0){
   levels=new Uint8Array(meter.fftSize)
   meter.connect(ctx.destination)
  }
- voiceEnd=ctx.currentTime+delay+clips[i].duration
- s.buffer=clips[i];s.connect(meter);s.start(ctx.currentTime+delay)
+ voiceEnd=ctx.currentTime+delay+clips[i].duration-skip
+ const level=ctx.createGain();level.gain.value=gain
+ s.buffer=clips[i];s.connect(level).connect(meter);s.start(ctx.currentTime+delay,skip)
  sources.push(s)
  if(musicSource){
   const t=ctx.currentTime+delay
   musicGain.gain.setTargetAtTime(MUSIC*.3,t,.12)
-  musicGain.gain.setTargetAtTime(MUSIC,t+clips[i].duration+.3,.5)
+  musicGain.gain.setTargetAtTime(MUSIC,t+clips[i].duration-skip+.3,.5)
  }
 }
 $('sound').onclick=async()=>{
@@ -310,9 +311,11 @@ function tick(){
    if(enabled)hatAudio.decode(ctx,state.voice).then(clip=>{
     if(!enabled||state.at!==at||lastCall!==at)return
     const delay=(at-Date.now()-offset)/1000
-    if(delay+revealMs/1000<clip.duration)return
+    // Dacă TV-ul a aflat târziu, sare peste început ca replica să se termine înaintea casei.
+    const skip=Math.max(0,clip.duration+.1-delay-revealMs/1000)
+    if(skip>clip.duration-1)return
     clips[15]=clip
-    play(15,Math.max(0,delay))
+    play(15,Math.max(0,delay),skip,hatAudio.gain)
    }).catch(()=>{$('sound').textContent='Replică indisponibilă'})
    return
   }

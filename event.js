@@ -31,7 +31,9 @@ function connect(operation,render,options={}){
   if(!document.hidden)await refresh()
   const q=state?.question
   const stop=q?.stage==='vote'?q.voteEnd:q?.stage==='wait'?q.start:q?.end
-  setTimeout(poll,q&&q.stage!=='done'&&!document.hidden?Math.min(1200,Math.max(100,stop-Date.now()-offset+15)):1400)
+  // Cere casa exact când serverul o dezvăluie, nu la următoarea verificare.
+  const reveal=state?.revealMs&&state.h==null?state.at+state.revealMs-Date.now()-offset+15:0
+  setTimeout(poll,q&&q.stage!=='done'&&!document.hidden?Math.min(1200,Math.max(100,stop-Date.now()-offset+15)):reveal>0?Math.min(1400,Math.max(60,reveal)):1400)
  }
  setTimeout(poll,1400)
  return refresh

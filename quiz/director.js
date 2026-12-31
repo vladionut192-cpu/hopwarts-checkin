@@ -35,10 +35,11 @@ async function readyVoice(){
  }
  return recordings
 }
-function say(clips,i,delay){
+function say(clips,i,delay,gain=1){
  const audio=voiceContext.createBufferSource()
  audio.buffer=clips[i]
- audio.connect(voiceContext.destination)
+ const level=voiceContext.createGain();level.gain.value=gain
+ audio.connect(level).connect(voiceContext.destination)
  audio.start(voiceContext.currentTime+Math.max(0,delay))
 }
 const hatFree=hat=>Math.max(until,hat.at+(hat.revealMs||4900)+2700)
@@ -62,7 +63,7 @@ async function announceOne(k,hat,name){
    if(v.voice){
     const line=await hatAudio.decode(voiceContext,v.voice)
     const start=Math.max(0,(v.at-serverNow())/1000)
-    say([line],0,start)
+    say([line],0,start,hatAudio.gain)
     say(clips,v.h,Math.max(start+line.duration+.35,(v.at+v.revealMs-serverNow())/1000))
     return
    }
@@ -83,7 +84,7 @@ function nextStep(s,o){
  if(phase==='hat'){
   if(!remaining)return ['Toți au fost repartizați','Oprește ceremonia ca să deschizi jocurile pe toate telefoanele.']
   if(hatLocked)return ['Pălăria anunță…','Așteaptă să termine, apoi alege următorul nume. Au mai rămas '+remaining+'.']
-  return ['Ceremonia Pălăriei','Apasă pe numele invitatului care urcă la Pălărie. Anunțul durează aproximativ 8 secunde. Au mai rămas '+remaining+'.']
+  return ['Ceremonia Pălăriei','Apasă pe numele invitatului care urcă la Pălărie. Anunțul durează între 8 și 20 de secunde. Au mai rămas '+remaining+'.']
  }
  if(phase==='final')return ['Premierea a început','Scorurile sunt blocate și clasamentul final apare pe toate ecranele.']
  if(phase==='pause')return ['Pauză','Telefoanele arată „Revenim în curând”. Oprește pauza ca să reiei competiția.']

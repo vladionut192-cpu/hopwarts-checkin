@@ -18,5 +18,6 @@ const hatAudio=(()=>{
   if(Math.abs(clip.duration*1000-ms)>250)throw Error('Durată incorectă.')
   return clip
  }
- return {load,decode}
+ // Replicile personale sunt înregistrate cu ~3 dB mai încet decât numele caselor.
+ return {load,decode,gain:1.3}
 })()
