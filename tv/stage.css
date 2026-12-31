@@ -75,3 +75,16 @@ body[data-scene=thinking] #sparks{visibility:visible}
 
 #hatLive .expression{opacity:0;transition:opacity .15s ease}
 #hatLive .expression.on{opacity:1}
+
+/* Keep the caption between the guest name and the live standings. */
+:is([data-scene=thinking],[data-scene=intro]) #name{top:49%;font-size:min(6.6vh,4.6vw)}
+:is([data-scene=thinking],[data-scene=intro]) #name.long{font-size:min(5.1vh,3.5vw)}
+#hatCaption{
+ position:absolute;z-index:4;top:68%;left:50%;transform:translate(-50%,-50%);
+ box-sizing:border-box;width:max-content;max-width:94vw;margin:0;
+ padding:1.2vh 2.2vw;border-radius:1.4vh;border:1px solid #e6bb666e;
+ background:rgb(6 9 16 / 94%);box-shadow:0 .6vh 2vh #0007;
+ color:#fff9e9;font:650 min(4.65vh,4.15vw)/1.21 system-ui,sans-serif;
+ text-align:center;text-wrap:balance;letter-spacing:normal;text-shadow:0 2px 3px #000
+}
+#hatCaption[hidden],.television #hatCaption{display:none}

@@ -49,6 +49,40 @@ function music(on){
   setTimeout(()=>{try{src.stop()}catch{}},3000)
  }
 }
+const generalLines=[4,5,6,7,9,10,11,13,14,8]
+const phrases={
+ 4:'Hmm… ce avem noi aici?',
+ 5:'Interesant… foarte interesant.',
+ 6:'Văd curaj, dar și multă sete!',
+ 7:'Hmm… greu, greu de tot. Dar știu!',
+ 8:'Hmm… să vedem.',
+ 9:'Ooo… te știu eu pe tine!',
+ 10:'O minte ascuțită și un pahar gol.',
+ 11:'Nu te mai mișca. Mă concentrez.',
+ 13:'Foarte șiret!',
+ 14:'Hmm… deștept, dar urât.'
+}
+const welcomeCues=[[0,'Bine ați venit la Hopwarts!'],[5800,'Eu sunt Pălăria Magică.'],[10100,'Hmm… am văzut multe capete,'],[14900,'dar și mai multe halbe!'],[18500,'Apropiați-vă pe rând,'],[21800,'să vă citesc gândurile.']]
+let spoken=null
+function subtitle({intro,thinking,elapsed,revealMs}){
+ const el=$('hatCaption')
+ let text=''
+ if(!state.question&&intro){
+  const pos=(ctx.currentTime-introStart)*1000
+  text=welcomeCues.findLast(([ms])=>pos>=ms)?.[1]||''
+ }else if(!state.question&&thinking&&elapsed<revealMs){
+  const timed=spoken&&spoken.at===state.at&&enabled
+  const pos=timed?(ctx.currentTime-spoken.start)*1000:elapsed
+  const general=timed?spoken.general:(!state.voice&&generalLines[(state.n-1)%generalLines.length])
+  if(pos>=0){
+   if(general)text=phrases[general]
+   else text=state.captions?.findLast(([ms])=>pos>=ms)?.[1]||''
+  }
+ }
+ if(el.textContent!==text)el.textContent=text
+ el.hidden=!text
+}
+
 function play(i,delay=0,skip=0,gain=1){
  if(!enabled)return
  const s=ctx.createBufferSource()
@@ -60,6 +94,8 @@ function play(i,delay=0,skip=0,gain=1){
  voiceEnd=ctx.currentTime+delay+clips[i].duration-skip
  const level=ctx.createGain();level.gain.value=gain
  s.buffer=clips[i];s.connect(level).connect(meter);s.start(ctx.currentTime+delay,skip)
+ if(i===12)introStart=ctx.currentTime+delay
+ if(i===15||phrases[i])spoken={at:state.at,start:ctx.currentTime+delay-skip,general:i===15?null:i}
  sources.push(s)
  if(musicSource){
   const t=ctx.currentTime+delay
@@ -84,7 +120,7 @@ $('sound').onclick=async()=>{
  }catch{$('sound').textContent='Reîncearcă activarea vocii'}
  finally{$('sound').disabled=false}
 }
-let introUntil=0,finalUntil=0,phase,finalStart=0,finalVoice
+let introStart=0,introUntil=0,finalUntil=0,phase,finalStart=0,finalVoice
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 for(let i=0;i<36;i++){
  const c=document.createElement('i')
@@ -263,6 +299,7 @@ function tick(){
  const intro=visible&&!end&&Date.now()<introUntil
  const active=visible&&!end&&!intro&&n>0&&elapsed<revealMs+5100
  const reveal=active&&elapsed>=revealMs&&h!=null,thinking=active&&!reveal
+ subtitle({intro,thinking,elapsed,revealMs})
  const current=!visible?'cup':end?'final':intro?'intro':reveal?'reveal':thinking?'thinking':'wait'
  const age=Date.now()-finalStart
  const changed=scene!==current
@@ -323,7 +360,7 @@ function tick(){
    })
    return
   }
-  const lines=[4,5,6,7,9,10,11,13,14,8],i=lines[(n-1)%lines.length]
+  const i=generalLines[(n-1)%generalLines.length]
   if(enabled&&elapsed+clips[i].duration*1000<4850)play(i)
   else if(enabled&&elapsed+clips[8].duration*1000<4850)play(8)
  }
