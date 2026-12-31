@@ -163,7 +163,7 @@ function director(s){
  const order=[0,1,2,3].sort((a,b)=>s.scores[b]-s.scores[a])
  const scores=night.houses.map((h,k)=>'<b data-h="'+k+'"><i></i>'+h+' <strong>'+s.scores[k]+'</strong>'+(s.scores[order[0]]===s.scores[k]&&s.scores[k]?'<em>locul 1</em>':'')+'</b>').join('')
  const ledger=s.ledger.slice().reverse().map(v=>'<p>'+(v.step?night.names[v.step]:'Corecție')+' · '+(v.auto?'Validare':'Manual')+'<br>'+v.points.map((n,k)=>n?night.houses[k]+' '+(n>0?'+':'')+n:'').filter(Boolean).join(' · ')+'</p>').join('')
- const test=night.demo?'<p class="hint">Ești în repetiție. Nimic din ce faci aici nu atinge seara reală.</p><a target="_blank" rel="noopener" href="/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția de la zero')+btn('exit','Revino la seara reală'):'<p class="hint">Exersează toată seara cu date fictive, fără să atingi scorurile reale.</p>'+btn('demo','Intră în repetiție')
+ const test=night.demo?'<p class="hint">Ești în repetiție. Invitații și replicile Pălăriei sunt cele reale, dar nimic din ce faci aici nu atinge seara reală.</p><a target="_blank" rel="noopener" href="/#repetitie='+s.demoKey+'">Deschide un telefon fictiv ↗</a><br>'+btn('demoReset','Reia repetiția de la zero')+btn('exit','Revino la seara reală'):'<p class="hint">Exersează toată seara cu invitații și replicile reale, fără să atingi scorurile reale.</p>'+btn('demo','Intră în repetiție')
  // Antetul, pașii serii și „ce urmează” stau deasupra blocului quizului.
  let top=$('#dirTop')
  if(!top){top=document.createElement('section');top.id='dirTop';$('main').insertBefore(top,$('#msg'))}

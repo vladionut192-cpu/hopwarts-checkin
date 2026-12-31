@@ -15,7 +15,7 @@ window.night=(()=>{
  const phases={closed:'Porți închise',arrival:'Primirea invitaților',hat:'Ceremonia Pălăriei',games:'Competiția',pause:'Pauză',final:'Decernarea premiilor'}
  const url='https://hopwarts-api.vladionut192.workers.dev/play'
  async function ask(op,data={}){
-  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,demo,...data}),signal:AbortSignal.timeout(10000)})
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({op,demo,...(demo==='host'&&op==='cup'?{admin:sessionStorage.hostKey}:{}),...data}),signal:AbortSignal.timeout(10000)})
   const v=await res.json()
   if(v.error)throw Error(v.error)
   return v

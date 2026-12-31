@@ -2,7 +2,6 @@
 const hatAudio=(()=>{
  let pending
  function load(){
-  if(night.demo)return Promise.resolve(null)
   return pending??=fetch('https://hopwarts-api.vladionut192.workers.dev/hat-audio',{
    method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({admin}),signal:AbortSignal.timeout(30000)
   }).then(async r=>{
